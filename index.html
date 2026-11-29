@@ -3865,7 +3865,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=intro-top-actions-1">
+    <link rel="stylesheet" href="./game-art.css?v=intro-top-actions-2">
 
 </head>
 
@@ -3970,7 +3970,7 @@
                     <span class="intro-top-btn-label" id="intro-help-label">특수볼 가이드</span>
                 </button>
                 <button type="button" id="intro-skin-btn" class="intro-skin-btn" onclick="openSkinModal()" aria-label="컬렉션">
-                    <span class="intro-top-btn-label" id="intro-skin-label">✦ 컬렉션</span>
+                    <span class="intro-top-btn-label" id="intro-skin-label">컬렉션</span>
                 </button>
                 <button id="intro-settings-btn" class="intro-settings-btn" onclick="openSettingsModal()" aria-label="Settings">
                     <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -5924,8 +5924,8 @@
             setTxt('skin-modal-subtitle', t.skinModalSubtitle);
             const introRankLabels = { ko: '랭킹', en: 'RANKING', ja: 'ランキング', 'zh-TW': '排行榜', es: 'RANKING' };
             setTxt('intro-ranking-btn', introRankLabels[lang] || 'RANKING');
-            const introSkinLabels = { ko: '✦ 컬렉션', en: '✦ SKINS', ja: '✦ コレクション', 'zh-TW': '✦ 收藏', es: '✦ COLECCIÓN' };
-            setTxt('intro-skin-label', introSkinLabels[lang] || '✦ SKINS');
+            const introSkinLabels = { ko: '컬렉션', en: 'SKINS', ja: 'コレクション', 'zh-TW': '收藏', es: 'COLECCIÓN' };
+            setTxt('intro-skin-label', introSkinLabels[lang] || 'SKINS');
             const introSkinBtn = document.getElementById('intro-skin-btn');
             if (introSkinBtn) {
                 introSkinBtn.title = t.skinModalTitle || '컬렉션';

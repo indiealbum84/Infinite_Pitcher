@@ -422,19 +422,19 @@ html[lang="zh-TW"] {
 #intro-screen .intro-top-actions .intro-skin-btn {
     width: auto;
     min-width: 112px;
-    padding: 0 22px;
+    padding: 0 24px;
     color: var(--showa-paper);
     background: var(--showa-green);
-    font: 900 30px/1 var(--font-game);
+    font: 900 37px/1 var(--font-game);
     white-space: nowrap;
 }
 #intro-screen .intro-top-actions .intro-help-btn {
     width: auto;
     min-width: 112px;
-    padding: 0 22px;
+    padding: 0 24px;
     color: var(--showa-ink);
     background: var(--showa-gold);
-    font: 900 30px/1 var(--font-game);
+    font: 900 37px/1 var(--font-game);
     white-space: nowrap;
     text-align: center;
 }
