@@ -1595,9 +1595,11 @@ html[lang="zh-TW"] {
     border: 0;
     background: transparent;
     backdrop-filter: none;
+    justify-content: center;
     align-items: flex-start;
 }
 #play-hud .battle-hud-box {
+    flex: 0 0 calc((100% - 7 * 8px) / 8);
     padding: 26px 4px 4px;
     min-height: 0;
     height: auto;

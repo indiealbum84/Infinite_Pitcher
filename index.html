@@ -988,7 +988,7 @@
             display: none;
             flex-direction: row;
             flex-wrap: nowrap;
-            justify-content: space-between;
+            justify-content: center;
             align-items: stretch;
             gap: 3px;
             padding: 3px 4px;
@@ -1001,7 +1001,7 @@
 
         .battle-hud-box {
             position: relative;
-            flex: 1 1 0;
+            flex: 0 0 calc((100% - 7 * 3px) / 8);
             min-width: 0;
             background: #ffffff;
             color: var(--palette-ink);
@@ -1123,12 +1123,10 @@
             letter-spacing: 0;
         }
 
-        /* 내 번호 박스: 눈에 확 띄는 강조 테두리 + 배경 */
+        /* 내 번호 박스: 눈에 확 띄는 강조 테두리 + 배경 (크기는 타 플레이어와 동일) */
         .battle-hud-box.me {
             background-color: var(--palette-yellow) !important;
-            border: 2.5px solid var(--showa-red) !important;
-            outline: 2px solid var(--palette-yellow);
-            transform: scale(1.03);
+            border: 1.5px solid var(--showa-red) !important;
             z-index: 2;
         }
 
@@ -3198,6 +3196,7 @@
         }
 
         .battle-hud-box {
+            flex: 0 0 calc((100% - 7 * 8px) / 8);
             padding: 25px 4px 4px;
             min-height: 0;
             border-radius: 12px;
@@ -3247,8 +3246,7 @@
         }
 
         .battle-hud-box.me {
-            border-width: 4px !important;
-            outline-width: 3px;
+            border-width: 3px !important;
             box-shadow: 0 4px 0 var(--palette-ink);
         }
 
