@@ -3059,7 +3059,9 @@ html[lang="zh-TW"] {
     padding-left: 20px;
     display: grid;
     gap: 8px;
-    font: 700 14px/1.45 var(--font-game);
+    font: 700 14px/1.48 var(--font-game);
+    word-break: keep-all;
+    overflow-wrap: break-word;
 }
 .friend-help-note {
     margin: 4px 0 0;
@@ -3067,7 +3069,9 @@ html[lang="zh-TW"] {
     border-radius: 4px;
     background: #e5f1ed;
     color: #245a55;
-    font: 700 12.5px/1.4 var(--font-game);
+    font: 700 12.5px/1.45 var(--font-game);
+    word-break: keep-all;
+    overflow-wrap: break-word;
 }
 #friend-join-dialog .comic-popup-actions,
 #friend-help-dialog .comic-popup-actions { border: 0; }
