@@ -6589,7 +6589,7 @@
         function startSoloPractice() {
             if (gameState !== 'INTRO') return;
             if (!requireInitialPlayerProfile(startSoloPractice)) return;
-            leaveBattleRoom(true);
+            leaveBattleRoom(false);
             stopQuickMatchTimer(false);
             battleMode = false;
             battleStarted = false;
@@ -13026,7 +13026,7 @@
                     quickMatchDeadline: null
                 });
             }
-            leaveBattleRoom(true);
+            leaveBattleRoom(false);
             const listEl = document.getElementById('battle-player-list');
             if (listEl) listEl.innerHTML = '';
             updateQuickMatchUI();
@@ -14128,7 +14128,7 @@
                 localStorage.setItem(W8_BATTLE_GUIDE_DONE_KEY, '1');
             } catch (e) {}
             if (typeof updateIntroGuideUI === 'function') updateIntroGuideUI();
-            leaveBattleRoom(true);
+            leaveBattleRoom(false);
             stopQuickMatchTimer(false);
             saveBattleNickname(permanentName);
             document.getElementById('intro-screen').classList.add('hidden');
@@ -14163,7 +14163,7 @@
             const permanentName = getSavedPlayerName();
 
             battleViewMode = 'friend';
-            leaveBattleRoom(true);
+            leaveBattleRoom(false);
             saveBattleNickname(permanentName);
             document.getElementById('intro-screen').classList.add('hidden');
             const battleScreen = document.getElementById('battle-screen');
@@ -15363,7 +15363,7 @@
             exitConfirmPaused = false;
             const exitModal = document.getElementById('exit-confirm-modal');
             if (exitModal) exitModal.classList.add('hidden');
-            leaveBattleRoom(true);
+            leaveBattleRoom(false);
             stopQuickMatchTimer(false);
             battleMode = false;
             battleStarted = false;
