@@ -226,18 +226,23 @@ html[lang="zh-TW"] {
     position: absolute;
     inset: 415px auto auto 38px;
     width: max-content;
-    max-width: 620px;
+    max-width: 540px;
+    box-sizing: border-box;
     margin: 0;
     padding: 17px 27px;
     text-align: left;
     font-size: 36px;
     line-height: 1.28;
+    overflow-wrap: break-word;
     border-radius: 22px;
     border-width: 6px;
     transform: none;
     background: var(--showa-paper);
     box-shadow: 5px 6px 0 var(--showa-ink);
     pointer-events: none;
+}
+:lang(ko) #intro-screen .speech-bubble {
+    word-break: keep-all;
 }
 
 #intro-screen .speech-bubble.quote-only {
