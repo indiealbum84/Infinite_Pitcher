@@ -6,14 +6,14 @@
 
 | 언어 | 코드 | 메인 타이틀 (앱/스토어명) | 풀 타이틀 (초특훈! 포함) | 비고 |
 | :--- | :--- | :--- | :--- | :--- |
-| 🇺🇸 English | `en` | **Infinity Pitching** | **Infinity Pitching** | 게임 화면과 영문 앱 이름에 사용 |
+| 🇺🇸 English | `en` | **Infinite Pitching** | **Infinite Pitching** | 게임 화면과 영문 앱 이름에 사용 |
 | 🇰🇷 한국어 | `ko` | **무한피칭** | **초특훈! 무한피칭** | 직관적이고 입에 붙는 원제 |
 | 🇯🇵 日本語 | `ja` | **無限ピッチング** | **超特訓！無限ピッチング** | 타이틀 로고(`title.png`) 원안 유지 |
 | 🇹🇼 繁體中文 | `zh-TW` | **無限投球** | **超特訓！無限投球** | 번체권 야구 팬에게 가장 자연스러운 표현 |
 | 🇪🇸 Español | `es` | **Lanzamiento Infinito** | **¡Súper Entreno! Lanzamiento Infinito** | 스페인어 야구 표준 표현 (`Lanzamiento` = 투구/피치) |
 
 ## 2. 표기 참고 사항
-- **`Infinity Pitching`**은 공통 영문 로고 표기입니다.
+- **`Infinite Pitching`**은 공통 영문 로고 표기입니다.
 - **스페인어 여는 느낌표 (`¡`)**:
   - `¡Súper Entreno!` 맨 앞의 `¡`는 알파벳 `i` 오타가 아니라 스페인어 정식 감탄문 문장부호입니다.
   - 로고 이미지나 스토어 제목에서 디자인상 깔끔함을 우선할 경우 앞의 `¡`를 생략해 **`Súper Entreno! Lanzamiento Infinito`** 로 표기할 수 있습니다.

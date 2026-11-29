@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Infinity Pitching</string>
-    <string name="title_activity_main">Infinity Pitching</string>
+    <string name="app_name">Infinite Pitching</string>
+    <string name="title_activity_main">Infinite Pitching</string>
     <string name="package_name">games.project108.infinitepitch</string>
     <string name="custom_url_scheme">games.project108.infinitepitch</string>
 </resources>

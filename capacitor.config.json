@@ -1,6 +1,6 @@
 {
   "appId": "games.project108.infinitepitch",
-  "appName": "Infinity Pitching",
+  "appName": "Infinite Pitching",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
