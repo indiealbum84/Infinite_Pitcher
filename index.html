@@ -13938,7 +13938,11 @@
                             hostId: nextHostId,
                             hostDisconnected: false
                         };
+                        const myP = battlePlayers && battlePlayers[playerId];
                         updates['players/' + playerId + '/disconnected'] = true;
+                        if (battleStarted && (!myP || !myP.done)) {
+                            updates['players/' + playerId + '/quit'] = true;
+                        }
                         updates['players/' + playerId + '/isHost'] = false;
                         updates['players/' + nextHostId + '/isHost'] = true;
                         battleRef.child(roomId).update(updates);
@@ -13947,7 +13951,10 @@
                         if (myP && myP.done) {
                             battleRef.child(roomId + '/players/' + playerId + '/disconnected').set(true);
                         } else if (battleMode) {
-                            battleRef.child(roomId + '/players/' + playerId + '/disconnected').set(true);
+                            battleRef.child(roomId + '/players/' + playerId).update({
+                                disconnected: true,
+                                ...(battleStarted ? { quit: true } : {})
+                            });
                         } else {
                             battleRef.child(roomId + '/players/' + playerId).remove();
                         }
@@ -14508,7 +14515,7 @@
                 Object.keys(players).forEach(pid => {
                     const p = players[pid];
                     if (p && p.disconnected && !p.done) {
-                        finishBattlePlayerById(pid, Number(p.score || 0));
+                        finishBattlePlayerById(pid, Number(p.score || 0), true);
                     }
                 });
             }
@@ -14837,6 +14844,9 @@
             battleRatingProcessed = false;
             lastBattleResultRatingData = null;
             recordBattleMatchPlayed();
+            if (isWorldBattleRules()) {
+                try { localStorage.setItem(PENDING_BATTLE_QUIT_PENALTY_KEY, '1'); } catch (e) {}
+            }
             clearBattleResultListener();
             clearRematchListener();
             battleMode = true;
@@ -14903,7 +14913,7 @@
             finishBattlePlayerById(battlePlayerId, finalScore);
         }
 
-        function finishBattlePlayerById(targetPlayerId, finalScore) {
+        function finishBattlePlayerById(targetPlayerId, finalScore, isQuit = false) {
             const roomId = battleRoomId;
             if (!roomId || !targetPlayerId) return;
             const finishedAt = getEstimatedServerTimeMs();
@@ -14916,19 +14926,21 @@
                 const total = ids.length;
                 const doneCount = ids.filter(id => players[id].done).length;
                 const finishOrder = doneCount + 1;
+                const markedQuit = Boolean(players[targetPlayerId].quit || isQuit);
 
                 players[targetPlayerId] = {
                     ...players[targetPlayerId],
                     score: Math.max(Number(players[targetPlayerId].score || 0), Number(finalScore) || 0),
                     done: true,
+                    ...(markedQuit ? { quit: true } : {}),
                     finishOrder,
-                    rank: 0,
+                    rank: markedQuit ? MAX_BATTLE_PLAYERS : 0,
                     finishedAt
                 };
 
                 const remainingIds = ids.filter(id => !players[id].done);
                 const maxDoneScore = ids
-                    .filter(id => players[id].done)
+                    .filter(id => players[id].done && !players[id].quit)
                     .reduce((m, id) => Math.max(m, Number(players[id].score || 0)), -1);
                 const shouldEndRoom = remainingIds.length === 0 || (
                     remainingIds.length === 1 &&
@@ -14947,8 +14959,9 @@
                         };
                     }
 
-                    // 모든 플레이어(봇 포함)를 최종 점수 내림차순 + 올림픽식 공동 순위로 확정
-                    const rankedAll = [...ids].sort((a, b) => {
+                    // 탈주자는 전원 공동 8위, 비탈주자는 1~(N-탈주자수)위로 순위 확정
+                    const quitIds = ids.filter(id => Boolean(players[id].quit));
+                    const activeIds = ids.filter(id => !players[id].quit).sort((a, b) => {
                         const scoreDiff = Number(players[b].score || 0) - Number(players[a].score || 0);
                         if (scoreDiff !== 0) return scoreDiff;
                         const orderDiff = Number(players[b].finishOrder || 0) - Number(players[a].finishOrder || 0);
@@ -14957,7 +14970,7 @@
                     });
                     let prevScore = null;
                     let currentRank = 1;
-                    rankedAll.forEach((pid, idx) => {
+                    activeIds.forEach((pid, idx) => {
                         const sc = Number(players[pid].score || 0);
                         if (idx === 0) {
                             currentRank = 1;
@@ -14969,6 +14982,9 @@
                             players[pid].wins = Math.max(0, Number(players[pid].wins || 0)) + 1;
                         }
                         prevScore = sc;
+                    });
+                    quitIds.forEach(pid => {
+                        players[pid].rank = MAX_BATTLE_PLAYERS;
                     });
 
                     room.status = 'ended';
@@ -15076,11 +15092,13 @@
 
         function confirmedBattleRank(player, players, ended = false) {
             if (!player || (!player.done && !ended)) return 0;
+            if (player.quit) return MAX_BATTLE_PLAYERS;
             if (ended && Number(player.rank) > 0) return Number(player.rank);
+            const activePlayers = players.filter(other => !other.quit);
             const score = Number(player.score) || 0;
             // An active opponent can still turn a tie or lower score into a higher score.
-            if (!ended && players.some(other => !other.done && (Number(other.score) || 0) <= score)) return 0;
-            return 1 + players.filter(other => (Number(other.score) || 0) > score).length;
+            if (!ended && activePlayers.some(other => !other.done && (Number(other.score) || 0) <= score)) return 0;
+            return 1 + activePlayers.filter(other => (Number(other.score) || 0) > score).length;
         }
 
         function renderBattleScoreCards(players, ranks, isEnded, copy, stats) {
@@ -15164,6 +15182,7 @@
             ranks.set(me.id, myRank);
             const tied = myRank > 0 && players.some(player => player.id !== me.id && (ended || player.done) && Number(player.score) === myScore);
             const sorted = [...players].sort((a, b) => {
+                if (!!a.quit !== !!b.quit) return a.quit ? 1 : -1;
                 if (!ended && !!a.done !== !!b.done) return a.done ? 1 : -1;
                 if (!ended && !a.done) return a.slot - b.slot;
                 return Number(b.score || 0) - Number(a.score || 0) ||
@@ -15366,6 +15385,9 @@
             exitConfirmPaused = false;
             const exitModal = document.getElementById('exit-confirm-modal');
             if (exitModal) exitModal.classList.add('hidden');
+            if (isWorldBattleRules() && battleStarted && !battleRatingProcessed) {
+                applyBattleResultRating(MAX_BATTLE_PLAYERS, { ignoreRookieShield: true });
+            }
             leaveBattleRoom(false);
             stopQuickMatchTimer(false);
             battleMode = false;
@@ -15390,12 +15412,19 @@
             if (!fadingResult) playTitleBgm();
         }
 
-        function applyBattleResultRating(rank) {
+        const PENDING_BATTLE_QUIT_PENALTY_KEY = 'infinitePitcherPendingQuitPenalty_v1';
+
+        function clearPendingBattleQuitPenalty() {
+            try { localStorage.removeItem(PENDING_BATTLE_QUIT_PENALTY_KEY); } catch (e) {}
+        }
+
+        function applyBattleResultRating(rank, options = {}) {
             if (battleRatingProcessed || !rank || rank <= 0) return null;
             battleRatingProcessed = true;
+            clearPendingBattleQuitPenalty();
             const prevRating = getBattleRating();
             const playedMatches = Math.max(1, Number((typeof getBattleStats === 'function' ? getBattleStats().matches : 1) || 1));
-            const rookieShieldActive = playedMatches <= ROOKIE_SHIELD_MATCHES;
+            const rookieShieldActive = !options.ignoreRookieShield && playedMatches <= ROOKIE_SHIELD_MATCHES;
             const rawDelta = BATTLE_RANK_DELTAS[rank] !== undefined ? BATTLE_RANK_DELTAS[rank] : 0;
             const delta = (rookieShieldActive && rawDelta < 0) ? 0 : rawDelta;
             const newRating = saveBattleRating(prevRating + delta);
@@ -15424,6 +15453,14 @@
             };
             return lastBattleResultRatingData;
         }
+
+        try {
+            if (localStorage.getItem(PENDING_BATTLE_QUIT_PENALTY_KEY) === '1') {
+                applyBattleResultRating(MAX_BATTLE_PLAYERS, { ignoreRookieShield: true });
+                battleRatingProcessed = false;
+                lastBattleResultRatingData = null;
+            }
+        } catch (e) {}
 
         function exitBattle(forceRemoveRoom = false) {
             if (typeof hideDeathFreezeBanner === 'function') hideDeathFreezeBanner();
