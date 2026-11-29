@@ -4594,17 +4594,19 @@
                             sfxBuffers[key] = buf;
                             if (key === 'countdown') {
                                 let firstAttack = 0;
-                                const maxScan = Math.min(buf.length, Math.floor(buf.sampleRate * 0.15));
+                                const maxScan = Math.min(buf.length, Math.floor(buf.sampleRate * 0.25));
                                 for (let ch = 0; ch < buf.numberOfChannels; ch++) {
                                     const data = buf.getChannelData(ch);
                                     for (let i = 0; i < maxScan; i++) {
-                                        if (Math.abs(data[i]) > 0.015) {
+                                        if (Math.abs(data[i]) > 0.06) {
                                             if (firstAttack === 0 || i < firstAttack) firstAttack = i;
                                             break;
                                         }
                                     }
                                 }
-                                if (firstAttack > 0) sfxStartOffsets[key] = firstAttack / buf.sampleRate;
+                                if (firstAttack > 0) {
+                                    sfxStartOffsets[key] = Math.max(0, firstAttack / buf.sampleRate - 0.002);
+                                }
                             }
                             if (key === 'bgm_title' && typeof ensureTitleBgmOnIntro === 'function') {
                                 ensureTitleBgmOnIntro();
@@ -7386,7 +7388,7 @@
             let count = 3;
             const mySessionId = gameSessionId;
             fadeTitleBgm(5000);
-            if (isResultBgmPlaying()) fadeResultBgm(1200);
+            if (isResultBgmPlaying()) fadeResultBgm(450);
 
             const cleanupCountdownListeners = () => {
                 countdownScreen.removeEventListener('click', startCountdownTick);
@@ -7403,6 +7405,7 @@
                 countdownText.style.fontSize = '';
                 countdownText.style.whiteSpace = '';
                 cleanupCountdownListeners();
+                if (isResultBgmPlaying()) fadeResultBgm(120);
                 countdownScreen.style.pointerEvents = 'none';
                 countdownScreen.dataset.waiting = 'false';
 
