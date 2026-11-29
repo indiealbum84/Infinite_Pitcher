@@ -3964,19 +3964,21 @@
         </div>
 
         <div id="intro-screen" class="screen hidden">
-            <button type="button" id="intro-ranking-btn" onclick="toggleIntroRanking()">RANKING</button>
-            <button id="intro-settings-btn" class="intro-settings-btn" onclick="openSettingsModal()" aria-label="Settings">
-                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="3"></circle>
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                </svg>
-            </button>
-            <button type="button" id="intro-skin-btn" class="intro-skin-btn" onclick="openSkinModal()" aria-label="Skins">
-                <span aria-hidden="true">✦</span>
-            </button>
-            <button type="button" id="intro-help-btn" class="intro-help-btn" onclick="openSpecialGuideModal()" aria-label="특수볼 가이드" title="특수볼 가이드">
-                <span aria-hidden="true">?</span>
-            </button>
+            <button type="button" id="intro-ranking-btn" onclick="toggleIntroRanking()">랭킹</button>
+            <div class="intro-top-actions">
+                <button type="button" id="intro-help-btn" class="intro-help-btn" onclick="openSpecialGuideModal()" aria-label="특수볼 가이드" title="특수볼 가이드">
+                    <span class="intro-top-btn-label" id="intro-help-label">특수볼<br>가이드</span>
+                </button>
+                <button type="button" id="intro-skin-btn" class="intro-skin-btn" onclick="openSkinModal()" aria-label="컬렉션">
+                    <span class="intro-top-btn-label" id="intro-skin-label">✦ 컬렉션</span>
+                </button>
+                <button id="intro-settings-btn" class="intro-settings-btn" onclick="openSettingsModal()" aria-label="Settings">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+            </div>
 
             <h2 id="intro-title" class="game-title" lang="en" tabindex="-1"><img src="./images/showa-infinity-pitch-title.webp" alt="Infinity Pitch" width="1150" height="411"></h2>
             <div class="speech-bubble" id="intro-bubble">
@@ -5920,6 +5922,10 @@
             setTxt('settings-close-btn', t.settingsClose);
             setTxt('skin-modal-title', t.skinModalTitle.replace(/^\S+\s/, ''));
             setTxt('skin-modal-subtitle', t.skinModalSubtitle);
+            const introRankLabels = { ko: '랭킹', en: 'RANKING', ja: 'ランキング', 'zh-TW': '排行榜', es: 'RANKING' };
+            setTxt('intro-ranking-btn', introRankLabels[lang] || 'RANKING');
+            const introSkinLabels = { ko: '✦ 컬렉션', en: '✦ SKINS', ja: '✦ コレクション', 'zh-TW': '✦ 收藏', es: '✦ COLECCIÓN' };
+            setTxt('intro-skin-label', introSkinLabels[lang] || '✦ SKINS');
             const introSkinBtn = document.getElementById('intro-skin-btn');
             if (introSkinBtn) {
                 introSkinBtn.title = t.skinModalTitle || '컬렉션';
@@ -8708,6 +8714,17 @@
                 setEl('sg-desc-' + k, pack.tips[k]);
             });
             const helpBtn = document.getElementById('intro-help-btn');
+            const helpLabel = document.getElementById('intro-help-label');
+            const introHelpLabels = {
+                ko: '특수볼<br>가이드',
+                en: 'Special<br>Balls',
+                ja: '特殊球<br>ガイド',
+                'zh-TW': '特殊球<br>指南',
+                es: 'Bolas<br>esp.'
+            };
+            if (helpLabel) {
+                helpLabel.innerHTML = introHelpLabels[currentLang] || introHelpLabels.ko;
+            }
             if (helpBtn) {
                 helpBtn.title = pack.title;
                 helpBtn.setAttribute('aria-label', pack.title);

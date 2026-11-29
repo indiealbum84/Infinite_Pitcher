@@ -400,24 +400,46 @@ html[lang="zh-TW"] {
     transform: translate(3px, 5px);
     box-shadow: 3px 4px 0 var(--showa-ink);
 }
-#intro-screen :is(.intro-settings-btn, .intro-skin-btn, .intro-help-btn) {
-    width: 112px;
+.intro-top-actions {
+    position: absolute;
+    top: calc(36px + var(--safe-top));
+    right: 36px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+#intro-screen .intro-top-actions :is(.intro-settings-btn, .intro-skin-btn, .intro-help-btn) {
+    position: static;
     height: 108px;
     background: var(--showa-paper);
     color: var(--showa-ink);
 }
-#intro-screen .intro-skin-btn {
-    right: 169px;
+#intro-screen .intro-top-actions .intro-settings-btn {
+    width: 112px;
+    flex-shrink: 0;
+}
+#intro-screen .intro-top-actions .intro-skin-btn {
+    width: auto;
+    min-width: 112px;
+    padding: 0 22px;
     color: var(--showa-paper);
     background: var(--showa-green);
-    font-size: 57px;
+    font: 900 32px/1.08 var(--font-game);
+    white-space: nowrap;
 }
-#intro-screen .intro-help-btn {
-    right: 302px;
+#intro-screen .intro-top-actions .intro-help-btn {
+    width: auto;
+    min-width: 132px;
+    padding: 0 20px;
     color: var(--showa-ink);
     background: var(--showa-gold);
-    font-size: 56px;
-    font-weight: 900;
+    font: 900 28px/1.12 var(--font-game);
+    text-align: center;
+}
+#intro-screen .intro-top-btn-label {
+    display: inline-block;
+    line-height: 1.12;
 }
 #intro-ranking-btn {
     background: var(--showa-ink);
