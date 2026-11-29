@@ -2801,7 +2801,7 @@ html[lang="zh-TW"] {
 }
 #friend-join-open {
     bottom: 0;
-    background-image: url('./images/showa-friend-join.webp?v=pitch-to-catcher');
+    background-image: url('./images/showa-friend-join.webp?v=standard-fielding');
     background-position: 50% 44%;
     clip-path: polygon(0 17%, 100% 0, 100% 100%, 0 100%);
 }
