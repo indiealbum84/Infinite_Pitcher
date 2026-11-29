@@ -3865,7 +3865,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=hud-flag-art-3">
+    <link rel="stylesheet" href="./game-art.css?v=intro-top-actions-1">
 
 </head>
 
@@ -3967,7 +3967,7 @@
             <button type="button" id="intro-ranking-btn" onclick="toggleIntroRanking()">랭킹</button>
             <div class="intro-top-actions">
                 <button type="button" id="intro-help-btn" class="intro-help-btn" onclick="openSpecialGuideModal()" aria-label="특수볼 가이드" title="특수볼 가이드">
-                    <span class="intro-top-btn-label" id="intro-help-label">특수볼<br>가이드</span>
+                    <span class="intro-top-btn-label" id="intro-help-label">특수볼 가이드</span>
                 </button>
                 <button type="button" id="intro-skin-btn" class="intro-skin-btn" onclick="openSkinModal()" aria-label="컬렉션">
                     <span class="intro-top-btn-label" id="intro-skin-label">✦ 컬렉션</span>
@@ -8716,14 +8716,14 @@
             const helpBtn = document.getElementById('intro-help-btn');
             const helpLabel = document.getElementById('intro-help-label');
             const introHelpLabels = {
-                ko: '특수볼<br>가이드',
-                en: 'Special<br>Balls',
-                ja: '特殊球<br>ガイド',
-                'zh-TW': '特殊球<br>指南',
-                es: 'Bolas<br>esp.'
+                ko: '특수볼 가이드',
+                en: 'Special Balls',
+                ja: '特殊球ガイド',
+                'zh-TW': '特殊球指南',
+                es: 'Bolas esp.'
             };
             if (helpLabel) {
-                helpLabel.innerHTML = introHelpLabels[currentLang] || introHelpLabels.ko;
+                helpLabel.textContent = introHelpLabels[currentLang] || introHelpLabels.ko;
             }
             if (helpBtn) {
                 helpBtn.title = pack.title;
