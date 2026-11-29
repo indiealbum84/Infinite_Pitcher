@@ -12684,6 +12684,8 @@
             return baseName;
         }
 
+        let battleConnectedListener = null;
+
         function registerBattleDisconnectHandler(roomId, playerId, role) {
             clearBattleDisconnectHandler();
             if (!roomId || !playerId) return;
@@ -12694,10 +12696,28 @@
                     battleHostDisconnectRef = battleRef.child(roomId + '/hostDisconnected');
                     battleHostDisconnectRef.onDisconnect().set(true);
                 }
+                battleConnectedListener = snap => {
+                    if (snap.val() !== true || battleRoomId !== roomId || battlePlayerId !== playerId) return;
+                    try {
+                        if (battleDisconnectRef) {
+                            battleDisconnectRef.onDisconnect().set(true);
+                            battleDisconnectRef.set(false).catch(() => {});
+                        }
+                        if (battleRole === 'host' && battleHostDisconnectRef) {
+                            battleHostDisconnectRef.onDisconnect().set(true);
+                            battleHostDisconnectRef.set(false).catch(() => {});
+                        }
+                    } catch (e) {}
+                };
+                db.ref('.info/connected').on('value', battleConnectedListener);
             } catch (e) {}
         }
 
         function clearBattleDisconnectHandler() {
+            if (battleConnectedListener) {
+                try { db.ref('.info/connected').off('value', battleConnectedListener); } catch (e) {}
+                battleConnectedListener = null;
+            }
             if (battleDisconnectRef) {
                 try { battleDisconnectRef.onDisconnect().cancel(); } catch (e) {}
                 battleDisconnectRef = null;
@@ -14171,10 +14191,16 @@
             const playerId = genBattlePlayerId();
             const player = makeFriendRoomPlayer(nickname, false);
             const ref = battleRef.child(code);
+            const keepAlive = () => {};
+            ref.on('value', keepAlive);
             try {
-                // Seed the transaction cache before checking for a missing room.
-                await ref.once('value');
+                // Keep an active listener attached so RTDB v8 retains the synced room in its transaction cache.
+                const initialSnap = await ref.once('value');
                 if (friendRoomRequest !== request) return;
+                const initialRoom = initialSnap.val();
+                if (!initialRoom || initialRoom.status !== 'waiting' || initialRoom.isPublic || initialRoom.joinLocked) {
+                    throw new Error('Room unavailable');
+                }
                 const result = await ref.transaction(room => {
                     if (!room || room.status !== 'waiting' || room.isPublic || room.joinLocked) return;
                     const players = room.players || {};
@@ -14199,6 +14225,7 @@
                     showGameNotice(friendLobbyCopy().joinError);
                 }
             } finally {
+                ref.off('value', keepAlive);
                 if (friendRoomRequest === request) friendRoomRequest = null;
                 updateFriendRoomControls();
             }
