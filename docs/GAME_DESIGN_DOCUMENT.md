@@ -1,4 +1,4 @@
-# ⚾ 초특훈! 무한피칭 (超特訓！無限ピッチング / Infinite Pitch) — 정식 게임 기획서 (GDD)
+# ⚾ 초특훈! 무한피칭 (超特訓！無限ピッチング / Infinity Pitching) — 정식 게임 기획서 (GDD)
 
 > **문서 버전**: v3.1 (1,000명 실시간 봇 생태계·첫 10판 감점 면제·8인 배틀 4대 유도 동선·특수볼 가이드·네이티브 Google 로그인 반영)  
 > **최종 수정일**: 2026-11-22  
@@ -12,7 +12,7 @@
 ### 1.1 게임 컨셉 & 비전
 * **타이틀**:
   * **🇰🇷 한국어**: 초특훈! 무한피칭 (`무한피칭`)
-  * **🇺🇸 English**: Super Drill! Infinite Pitch (`Infinite Pitch`)
+  * **🇺🇸 English**: Super Drill! Infinity Pitching (`Infinity Pitching`)
   * **🇯🇵 日本語**: 超特訓！無限ピッチング (`無限ピッチング`)
   * **🇹🇼 繁體中文**: 超特訓！無限投球 (`無限投球`)
   * **🇪🇸 Español**: ¡Súper Entreno! Lanzamiento Infinito (`Lanzamiento Infinito`)

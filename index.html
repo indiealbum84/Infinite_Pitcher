@@ -8,11 +8,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#000000">
-    <link rel="manifest" href="./manifest.json?v=infinity-pitch">
+    <link rel="manifest" href="./manifest.json?v=infinity-pitching">
     <link rel="icon" type="image/png" href="./images/showa-app-icon-192.png">
     <link rel="apple-touch-icon" href="./images/showa-app-icon-192.png">
     <link rel="preload" as="image" href="./images/title-pitch-follow-through-v4.webp" fetchpriority="high">
-    <title>INFINITY PITCH</title>
+    <title>INFINITY PITCHING</title>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Huninn&family=Jua&family=Zen+Maru+Gothic:wght@400;700;900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -3865,7 +3865,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=intro-top-actions-5">
+    <link rel="stylesheet" href="./game-art.css?v=infinity-pitching-friend-entry-2">
 
 </head>
 
@@ -3897,7 +3897,7 @@
         </div>
 
         <div id="splash-screen" class="screen splash-loading">
-            <h1 class="game-title" lang="en"><img src="./images/showa-infinity-pitch-title.webp" alt="Infinity Pitch" width="1150" height="411" fetchpriority="high"></h1>
+            <h1 class="game-title" lang="en"><img src="./images/showa-fire-title.webp" alt="Infinity Pitching" width="1150" height="411" fetchpriority="high"></h1>
             <button id="title-start-btn" type="button" class="start-btn" lang="en">START</button>
         </div>
         <script>
@@ -3980,7 +3980,7 @@
                 </button>
             </div>
 
-            <h2 id="intro-title" class="game-title" lang="en" tabindex="-1"><img src="./images/showa-infinity-pitch-title.webp" alt="Infinity Pitch" width="1150" height="411"></h2>
+            <h2 id="intro-title" class="game-title" lang="en" tabindex="-1"><img src="./images/showa-fire-title.webp" alt="Infinity Pitching" width="1150" height="411"></h2>
             <div class="speech-bubble" id="intro-bubble">
                 <span id="intro-bubble-quote">よしっ！世界一のピッチャーに<br>なるために、今日も特訓だ！</span>
                 <span id="intro-bubble-guide" hidden></span>
@@ -4303,8 +4303,8 @@
                 </button>
             </div>
             <div id="friend-lobby-entry" class="friend-lobby-only" hidden>
-                <button id="friend-create-btn" class="friend-entry-panel" type="button"><span></span></button>
-                <button id="friend-join-open" class="friend-entry-panel" type="button" aria-haspopup="dialog" aria-controls="friend-join-dialog"><span></span></button>
+                <button id="friend-create-btn" class="friend-entry-panel" type="button"><span class="friend-entry-caption"><span id="friend-create-label"></span><span class="friend-entry-arrow" aria-hidden="true">›</span></span></button>
+                <button id="friend-join-open" class="friend-entry-panel" type="button" aria-haspopup="dialog" aria-controls="friend-join-dialog"><span class="friend-entry-caption"><span id="friend-join-label"></span><span class="friend-entry-arrow" aria-hidden="true">›</span></span></button>
             </div>
             <header class="battle-lobby-cover">
                 <img src="./images/showa-world8-roster.webp?v=blond-pitcher" alt="" width="1600" height="534">
@@ -14831,8 +14831,8 @@
             const friend = friendLobbyCopy();
             setTxt('battle-screen-title', battleViewMode === 'world8' ? textFor('battleWorldTitle') : friend.lobby);
             setTxt('friend-lobby-title', menuModeLabel(textFor('battleFriendBtn')));
-            document.querySelector('#friend-create-btn span').textContent = friend.create;
-            document.querySelector('#friend-join-open span').textContent = friend.join;
+            setTxt('friend-create-label', friend.create);
+            setTxt('friend-join-label', friend.join);
             setTxt('friend-join-title', friend.joinTitle);
             setTxt('battle-join-btn', friend.enter);
             setTxt('battle-join-label', friend.joinCode);
@@ -15074,31 +15074,31 @@
         const BATTLE_RESULT_COPY = {
             ko: {
                 world: '세계 8인 배틀 결과', friend: '친구 특훈 결과', waitingRank: '확인 중', rank: '확정 순위', tied: '공동 순위', score: '내 점수', rating: '레이팅',
-                pending: '결과 확인 중', confirmed: '내 순위 확정', finished: '경기 종료', live: '진행 중', done: '종료',
+                pending: '결과 확인 중', confirmed: '내 순위 확정', finished: '배틀 종료', friendFinished: '특훈 종료', live: '진행 중', done: '종료',
                 record: (matches, wins) => `${matches}전 · ${wins}승`, me: '나', streak: n => `${n}연승 달성`, unlocked: names => `새 스킨 해금 · ${names}`,
                 shield: (match, max) => `초심자 보호 ${match}/${max}판 · 감점 면제`
             },
             en: {
                 world: 'World 8P Battle Results', friend: 'Friend Practice Results', waitingRank: 'Checking', rank: 'Final Rank', tied: 'Tied Rank', score: 'My Score', rating: 'Rating',
-                pending: 'Checking results', confirmed: 'Your rank is final', finished: 'Match over', live: 'Playing', done: 'Finished',
+                pending: 'Checking results', confirmed: 'Your rank is final', finished: 'Battle over', friendFinished: 'Practice over', live: 'Playing', done: 'Finished',
                 record: (matches, wins) => `${matches}G · ${wins}W`, me: 'Me', streak: n => `${n} in a row`, unlocked: names => `New skins · ${names}`,
                 shield: (match, max) => `Rookie Shield ${match}/${max} · No rating loss`
             },
             ja: {
                 world: '世界8人バトル結果', friend: 'フレンド特訓結果', waitingRank: '確認中', rank: '確定順位', tied: '同順位', score: '自分の得点', rating: 'レート',
-                pending: '結果確認中', confirmed: '自分の順位確定', finished: '試合終了', live: '対戦中', done: '終了',
+                pending: '結果確認中', confirmed: '自分の順位確定', finished: 'バトル終了', friendFinished: '特訓終了', live: '対戦中', done: '終了',
                 record: (matches, wins) => `${matches}戦 · ${wins}勝`, me: '自分', streak: n => `${n}連勝達成`, unlocked: names => `新スキン解放 · ${names}`,
                 shield: (match, max) => `初心者保護 ${match}/${max}戦 · レート減少なし`
             },
             'zh-TW': {
                 world: '世界8人對戰結果', friend: '好友特訓結果', waitingRank: '確認中', rank: '確定排名', tied: '並列名次', score: '我的分數', rating: '積分',
-                pending: '正在確認結果', confirmed: '你的名次已確定', finished: '比賽結束', live: '對戰中', done: '已結束',
+                pending: '正在確認結果', confirmed: '你的名次已確定', finished: '對戰結束', friendFinished: '特訓結束', live: '對戰中', done: '已結束',
                 record: (matches, wins) => `${matches}場 · ${wins}勝`, me: '我', streak: n => `${n}連勝達成`, unlocked: names => `新造型解鎖 · ${names}`,
                 shield: (match, max) => `新手保護 ${match}/${max}場 · 不扣積分`
             },
             es: {
                 world: 'Resultados de batalla 8P', friend: 'Resultados entre amigos', waitingRank: 'Verificando', rank: 'Puesto final', tied: 'Puesto compartido', score: 'Mi puntuación', rating: 'Puntos',
-                pending: 'Verificando resultados', confirmed: 'Tu puesto es definitivo', finished: 'Partida terminada', live: 'En juego', done: 'Terminó',
+                pending: 'Verificando resultados', confirmed: 'Tu puesto es definitivo', finished: 'Batalla terminada', friendFinished: 'Entrenamiento terminado', live: 'En juego', done: 'Terminó',
                 record: (matches, wins) => `${matches} PJ · ${wins} V`, me: 'Yo', streak: n => `${n} seguidas`, unlocked: names => `Nuevos aspectos · ${names}`,
                 shield: (match, max) => `Escudo novato ${match}/${max} · Sin pérdida de puntos`
             }
@@ -15239,7 +15239,6 @@
             renderBattleResultRatingBadge(lastBattleResultRatingData, copy);
 
             const screen = document.getElementById('battle-result-screen');
-            const phase = ended ? 'ended' : myRank ? 'confirmed' : 'pending';
             screen.dataset.rankState = myRank ? 'confirmed' : 'pending';
             document.getElementById('battle-result-title').textContent = friend ? copy.friend : copy.world;
             document.getElementById('battle-result-rank-label').textContent = tied ? copy.tied : copy.rank;
@@ -15250,7 +15249,7 @@
             scoreEl.textContent = scoreText;
             scoreEl.style.setProperty('--battle-score-digits', scoreText.length);
             const statusPatch = document.getElementById('battle-result-phase');
-            const statusText = phase === 'ended' ? copy.finished : phase === 'confirmed' ? copy.confirmed : copy.pending;
+            const statusText = ended ? (friend ? copy.friendFinished : copy.finished) : myRank ? copy.confirmed : copy.pending;
             if (statusPatch.textContent !== statusText) statusPatch.textContent = statusText;
             document.getElementById('battle-exit-btn').disabled = !myRank;
             renderBattleScoreCards(sorted, ranks, ended, copy, getBattleStats());

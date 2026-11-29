@@ -1,7 +1,7 @@
 {
   "name": "infinite-pitch",
   "version": "1.0.0",
-  "description": "Infinite Pitch (108 Project) - Showa baseball arcade game",
+  "description": "Infinity Pitching (108 Project) - Showa baseball arcade game",
   "private": true,
   "scripts": {
     "prepare:www": "node scripts/prepare-www.js",

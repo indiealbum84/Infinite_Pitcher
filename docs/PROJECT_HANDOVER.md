@@ -1,4 +1,4 @@
-# ⚾ 超特訓！無限ピッチング (Infinite Pitcher) - 프로젝트 인계 및 마스터 가이드
+# ⚾ 超特訓！無限ピッチング (Infinity Pitching) - 프로젝트 인계 및 마스터 가이드
 
 > **이 문서는 Windows PC로 프로젝트를 이전하여 새로운 개발 환경 또는 AI 어시스턴트가 프로젝트의 전체 개요, 아키텍처, 지금까지 구현된 모든 기획/요구사항 및 히스토리를 한눈에 즉시 파악할 수 있도록 정리한 마스터 인계 문서입니다.**
 
@@ -6,7 +6,7 @@
 
 ## 📌 1. [Quick Start] 핵심 요약 (이것만 먼저 읽으세요!)
 
-* **게임명**: 超特訓！無限ピッチング (Infinite Pitcher / 무한 피칭)
+* **게임명**: 超特訓！無限ピッチング (Infinity Pitching / 무한 피칭)
 * **장르**: 80~90년대 레트로 쇼와 아케이드 감성의 아케이드 야구 배팅/피칭 순발력 넘버 퍼즐 게임
 * **타겟 플랫폼**: 모바일 웹(HTML5) + 하이브리드 앱(Capacitor 기반 iOS / Android 글로벌 출시 예정)
 * **기술 스택**: 
@@ -229,4 +229,4 @@ cd Infinite_Pitcher
 
 ---
 *최종 업데이트: 2026-11-10*
-*작성자: Antigravity Assistant (Infinite Pitcher Project)*
+*작성자: Antigravity Assistant (Infinity Pitching Project)*
