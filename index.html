@@ -13,8 +13,7 @@
     <link rel="apple-touch-icon" href="./images/showa-app-icon-192.png">
     <link rel="preload" as="image" href="./images/title-pitch-follow-through-v4.webp" fetchpriority="high">
     <title>INFINITE PITCHING</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Huninn&family=Jua&family=Zen+Maru+Gothic:wght@400;700;900&display=swap"
-        rel="stylesheet">
+    <link rel="stylesheet" href="./fonts/fonts.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
@@ -54,6 +53,8 @@
             background-color: #000000;
             overflow: hidden;
             overscroll-behavior: none;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
         body {
@@ -1942,7 +1943,7 @@
         #ingame-back-btn,
         #battle-lobby-back-btn {
             position: absolute;
-            top: calc(56px + var(--safe-top));
+            top: 56px;
             left: 56px;
             z-index: 40;
             height: 88px;
@@ -1962,7 +1963,7 @@
         }
 
         #battle-lobby-back-btn {
-            top: calc(36px + var(--safe-top));
+            top: 36px;
             left: 36px;
         }
 
