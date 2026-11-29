@@ -5121,8 +5121,8 @@
                 introBubbleGuideBattle: '1000PTからスタートして結果次第でレートが上下するよ。<br>世界一を目指そう！',
                 leagueStandard: '一般リーグ',
                 leagueMaster: 'マスターリーグ',
-                leagueStandardDesc: '1,200 PT以下',
-                leagueMasterDesc: '1,200 PT超過',
+                leagueStandardDesc: '1200 PT以下',
+                leagueMasterDesc: '1200 PT超過',
                 skinModalTitle: '🏆 コレクション',
                 skinModalSubtitle: '実績を達成して特別なボールとピッチャーのコレクションを獲得しよう！',
                 skinEquipped: '装着中',
@@ -5242,11 +5242,11 @@
                 settingsAccountLabel: '☁️ Login & Account Link',
                 settingsClose: 'Close',
                 introBubbleGuideSolo: 'Practice in Solo Training first!<br>Reach ball #31 to unlock World Battle!',
-                introBubbleGuideBattle: 'Start at 1,000 PT—win to climb, lose to drop.<br>Aim to become the world’s best!',
+                introBubbleGuideBattle: 'Start at 1000 PT—win to climb, lose to drop.<br>Aim to become the world’s best!',
                 leagueStandard: 'Standard League',
                 leagueMaster: 'Master League',
-                leagueStandardDesc: '1,200 PT & Under',
-                leagueMasterDesc: 'Over 1,200 PT',
+                leagueStandardDesc: '1200 PT & Under',
+                leagueMasterDesc: 'Over 1200 PT',
                 skinModalTitle: '🏆 Collection',
                 skinModalSubtitle: 'Complete achievements to unlock special ball & pitcher collections!',
                 skinEquipped: 'EQUIPPED',
@@ -5369,8 +5369,8 @@
                 introBubbleGuideBattle: '1000점부터 시작하고 결과에 따라 점수가 오르고 내려.<br>세계 최고가 돼보자!',
                 leagueStandard: '일반 리그',
                 leagueMaster: '마스터 리그',
-                leagueStandardDesc: '1,200 PT 이하',
-                leagueMasterDesc: '1,200 PT 초과',
+                leagueStandardDesc: '1200 PT 이하',
+                leagueMasterDesc: '1200 PT 초과',
                 skinModalTitle: '🏆 컬렉션',
                 skinModalSubtitle: '업적을 달성하여 특별한 볼과 피처 컬렉션을 획득하세요!',
                 skinEquipped: '장착중',
@@ -5493,8 +5493,8 @@
                 introBubbleGuideBattle: '從1000分開始，依比賽結果升降分數。<br>朝世界第一邁進吧！',
                 leagueStandard: '一般聯賽',
                 leagueMaster: '大師聯賽',
-                leagueStandardDesc: '1,200 PT 以下',
-                leagueMasterDesc: '超過 1,200 PT',
+                leagueStandardDesc: '1200 PT 以下',
+                leagueMasterDesc: '超過 1200 PT',
                 skinModalTitle: '🏆 收藏館',
                 skinModalSubtitle: '達成成就來解鎖特別的棒球與投手特效！',
                 skinEquipped: '使用中',
@@ -5617,8 +5617,8 @@
                 introBubbleGuideBattle: 'Empiezas con 1000 pts y subes o bajas según tu resultado.<br>¡Sé el mejor del mundo!',
                 leagueStandard: 'Liga Estándar',
                 leagueMaster: 'Liga Maestra',
-                leagueStandardDesc: '1,200 PT o menos',
-                leagueMasterDesc: 'Más de 1,200 PT',
+                leagueStandardDesc: '1200 PT o menos',
+                leagueMasterDesc: 'Más de 1200 PT',
                 skinModalTitle: '🏆 Colección',
                 skinModalSubtitle: '¡Completa logros para desbloquear bolas y efectos especiales!',
                 skinEquipped: 'EN USO',
@@ -10485,7 +10485,7 @@
                 <div class="ipp-right">
                     <div class="ipp-pt-title">BATTLE RATING</div>
                     <div class="ipp-pt-score">
-                        <span class="ipp-pt-number">${rating.toLocaleString()}</span>
+                        <span class="ipp-pt-number">${rating}</span>
                         <span class="ipp-pt-unit">PT</span>
                     </div>
                 </div>
@@ -10504,7 +10504,7 @@
                     </div>
                     <div class="battle-cover-rating">
                         <span>BATTLE RATING</span>
-                        <strong>${rating.toLocaleString()} <small>PT</small></strong>
+                        <strong>${rating} <small>PT</small></strong>
                     </div>
                     <div class="battle-cover-stats"><span>${statsLabel}</span>${streakBadge}</div>
                 ` : cardMarkup;
@@ -11252,7 +11252,7 @@
                         const row = {
                             name: String(entry.name),
                             score: rating,
-                            scoreLabel: `${rating.toLocaleString()} PT`,
+                            scoreLabel: `${rating} PT`,
                             country: String(entry.country || ''),
                             createdAt: Number(entry.updatedAt || 0),
                             isBot: isBotEntry
@@ -11750,7 +11750,7 @@
                     badge: '👑',
                     color: '#ffb300',
                     queueKey: QUICK_MATCH_QUEUE_MASTER,
-                    desc: { ko: '1,200 PT 초과', en: 'Over 1,200 PT', ja: '1,200 PT超過', 'zh-TW': '超過 1,200 PT', es: 'Más de 1,200 PT' }
+                    desc: { ko: '1200 PT 초과', en: 'Over 1200 PT', ja: '1200 PT超過', 'zh-TW': '超過 1200 PT', es: 'Más de 1200 PT' }
                 };
             }
             return {
@@ -11759,7 +11759,7 @@
                 badge: '🥈',
                 color: '#94a3b8',
                 queueKey: QUICK_MATCH_QUEUE_STANDARD,
-                desc: { ko: '1,200 PT 이하', en: '1,200 PT & Under', ja: '1,200 PT以下', 'zh-TW': '1,200 PT 以下', es: '1,200 PT o menos' }
+                desc: { ko: '1200 PT 이하', en: '1200 PT & Under', ja: '1200 PT以下', 'zh-TW': '1200 PT 以下', es: '1200 PT o menos' }
             };
         }
 
@@ -12928,7 +12928,7 @@
             document.getElementById('battle-league-title').textContent = copy.league;
             document.getElementById('battle-league-description').textContent = copy.description;
             dialog.querySelector('button').setAttribute('aria-label', GAME_DIALOG_LABELS[currentLang]?.cancel || 'Close');
-            document.getElementById('battle-league-rating').innerHTML = `<span>${copy.rating}</span><strong>${getBattleRating().toLocaleString()} PT</strong>`;
+            document.getElementById('battle-league-rating').innerHTML = `<span>${copy.rating}</span><strong>${getBattleRating()} PT</strong>`;
             document.getElementById('battle-league-tiers').innerHTML = ['standard', 'master'].map(league => {
                 const info = getLeagueInfo(league);
                 const active = activeLeague === league;
@@ -14692,7 +14692,7 @@
                         <strong class="bpp-name">${textFor('selfLabel')}</strong><small>${copy.joined}</small>`
                     : `<span class="bpp-skin-icon">${renderSkinBadge(skinId)}</span>
                         <strong class="bpp-name">${label}</strong>
-                        <span class="bpp-score-val">${rating.toLocaleString()} PT</span>
+                        <span class="bpp-score-val">${rating} PT</span>
                         <span class="bpp-stat-tag">${matches}G · ${wins}W</span>
                         ${streak >= 1 ? `<small class="bpp-streak-tag">${streakMap[lang] || streakMap.en}</small>` : ''}`}
                 </div>`;
@@ -15094,7 +15094,7 @@
                 const skin = player.skin || (isMe ? getEquippedSkin() : 'classic');
                 const rating = isMe ? getBattleRating() : Math.max(MIN_BATTLE_RATING, Number(player.rating) || DEFAULT_BATTLE_RATING);
                 const record = isMe ? stats : player;
-                const figures = `${rating.toLocaleString(currentLang)} PT · ${copy.record(Number(record.matches) || 0, Number(record.wins) || 0)}`;
+                const figures = `${rating} PT · ${copy.record(Number(record.matches) || 0, Number(record.wins) || 0)}`;
                 // Room players carry the streak they had when entering the match.
                 const winStreak = isMe ? getBattleStreak() : Math.max(0, parseInt(player.streak, 10) || 0) + 1;
                 const streak = isEnded && rank === 1 && winStreak >= 2;
@@ -15229,7 +15229,7 @@
 
             const delta = data.actualDelta;
             const deltaText = delta > 0 ? `+${delta}` : delta < 0 ? `−${Math.abs(delta)}` : '±0';
-            pill.innerHTML = `<span>${copy.rating}</span> <strong>${data.newRating.toLocaleString(currentLang)} PT</strong>
+            pill.innerHTML = `<span>${copy.rating}</span> <strong>${data.newRating} PT</strong>
                 <b class="${delta < 0 ? 'loss' : ''}">${deltaText}</b>`;
 
             const labels = [];
@@ -15286,7 +15286,7 @@
             const hasPlayedMode = Boolean(playerName) && (isBattleTab ? getBattleStats().matches > 0 : score > 0);
             const ranks = activeScope === 'country' ? countryRanks : globalRanks;
             const rank = resolvePlayerRankLabel(ranks, score, playerName, getLeaderboardLimit(activeScope), hasPlayedMode);
-            const scoreLabel = `${score.toLocaleString()} ${isBattleTab ? 'PT' : 'PTS'}`;
+            const scoreLabel = `${isBattleTab ? score : score.toLocaleString()} ${isBattleTab ? 'PT' : 'PTS'}`;
             renderComicRankStrip(bar, rank, scoreLabel);
         }
 
