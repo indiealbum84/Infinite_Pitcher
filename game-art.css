@@ -407,7 +407,7 @@ html[lang="zh-TW"] {
 }
 .intro-top-actions {
     position: absolute;
-    top: calc(36px + var(--safe-top));
+    top: 36px;
     right: 36px;
     z-index: 20;
     display: flex;
