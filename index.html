@@ -4293,7 +4293,7 @@
             <div class="battle-lobby-topbar">
                 <button type="button" id="battle-lobby-back-btn"><span aria-hidden="true">←</span><span id="battle-lobby-nav-label"></span></button>
                 <h2 id="friend-lobby-title" class="friend-lobby-only"></h2>
-                <button type="button" id="friend-help-btn" class="friend-lobby-only" aria-haspopup="dialog" aria-controls="friend-help-dialog" aria-label="친구와 특훈 방법">?</button>
+                <button type="button" id="friend-help-btn" class="friend-lobby-only" aria-haspopup="dialog" aria-controls="friend-help-dialog">게임 방법</button>
                 <button type="button" id="battle-league-button" aria-haspopup="dialog" aria-controls="battle-league-dialog">
                     <span class="battle-medal" aria-hidden="true">★</span>
                     <span class="battle-league-copy"><strong></strong><small></small></span>
@@ -12648,7 +12648,8 @@
 
         const FRIEND_HELP_COPY = {
             ko: {
-                btnLabel: '친구와 특훈 방법',
+                btnText: '게임 방법',
+                btnLabel: '친구와 특훈 게임 방법',
                 title: '친구와 특훈 방법',
                 summary: '2~8명까지 함께 실시간 대결 가능!',
                 steps: [
@@ -12660,6 +12661,7 @@
                 confirm: '확인'
             },
             en: {
+                btnText: 'How to Play',
                 btnLabel: 'How to play with friends',
                 title: 'How to Play with Friends',
                 summary: 'Play live with 2 to 8 players!',
@@ -12672,6 +12674,7 @@
                 confirm: 'Got it'
             },
             ja: {
+                btnText: '遊び方',
                 btnLabel: 'フレンド特訓の遊び方',
                 title: 'フレンド特訓の遊び方',
                 summary: '2〜8人までリアルタイム対戦可能！',
@@ -12684,6 +12687,7 @@
                 confirm: 'OK'
             },
             'zh-TW': {
+                btnText: '遊戲方法',
                 btnLabel: '好友特訓玩法說明',
                 title: '好友特訓玩法說明',
                 summary: '支援 2～8 人即時連線對戰！',
@@ -12696,6 +12700,7 @@
                 confirm: '確定'
             },
             es: {
+                btnText: 'Cómo jugar',
                 btnLabel: 'Cómo jugar con amigos',
                 title: 'Cómo jugar con amigos',
                 summary: '¡Juega en vivo de 2 a 8 jugadores!',
@@ -12716,7 +12721,10 @@
         function renderFriendHelpDialog() {
             const copy = friendHelpCopy();
             const btn = document.getElementById('friend-help-btn');
-            if (btn) btn.setAttribute('aria-label', copy.btnLabel);
+            if (btn) {
+                btn.textContent = copy.btnText;
+                btn.setAttribute('aria-label', copy.btnLabel);
+            }
             const titleEl = document.getElementById('friend-help-title');
             if (titleEl) titleEl.textContent = copy.title;
             const summaryEl = document.getElementById('friend-help-summary');

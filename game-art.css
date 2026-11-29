@@ -2696,7 +2696,7 @@ html[lang="zh-TW"] {
 [data-battle-view="friend"] #battle-screen .battle-lobby-topbar {
     display: flex;
     align-items: center;
-    gap: 36px;
+    gap: 24px;
 }
 [data-battle-view="friend"] #battle-screen #battle-lobby-back-btn,
 [data-battle-view="friend"] #friend-copy-code,
@@ -2715,14 +2715,14 @@ html[lang="zh-TW"] {
     cursor: pointer;
 }
 [data-battle-view="friend"] #battle-screen #friend-help-btn {
-    display: inline-grid !important;
-    place-items: center;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
     margin-left: auto;
-    min-width: 112px;
-    padding: 0;
+    padding: 10px 24px;
     background: #bee3d0;
-    font: 900 54px/1 var(--font-game);
+    font: 800 34px/1.08 var(--font-game);
 }
 [data-battle-view="friend"] #battle-screen :is(#battle-lobby-nav-label, #friend-lobby-title) {
     display: block !important;
