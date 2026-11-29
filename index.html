@@ -4295,6 +4295,7 @@
             <div class="battle-lobby-topbar">
                 <button type="button" id="battle-lobby-back-btn"><span aria-hidden="true">←</span><span id="battle-lobby-nav-label"></span></button>
                 <h2 id="friend-lobby-title" class="friend-lobby-only"></h2>
+                <button type="button" id="friend-help-btn" class="friend-lobby-only" aria-haspopup="dialog" aria-controls="friend-help-dialog" aria-label="친구와 특훈 방법">?</button>
                 <button type="button" id="battle-league-button" aria-haspopup="dialog" aria-controls="battle-league-dialog">
                     <span class="battle-medal" aria-hidden="true">★</span>
                     <span class="battle-league-copy"><strong></strong><small></small></span>
@@ -4450,6 +4451,23 @@
                 </div>
                 <footer class="comic-popup-actions">
                     <button type="submit" class="comic-popup-action primary" id="battle-join-btn" disabled></button>
+                </footer>
+            </form>
+        </dialog>
+
+        <dialog id="friend-help-dialog" class="comic-popup comic-popup-compact" aria-labelledby="friend-help-title">
+            <form method="dialog">
+                <header class="comic-popup-head">
+                    <h2 id="friend-help-title"></h2>
+                    <button type="submit" class="comic-popup-close" aria-label="Close">×</button>
+                </header>
+                <div class="comic-popup-body">
+                    <p id="friend-help-summary" class="friend-help-summary"></p>
+                    <ol id="friend-help-steps" class="friend-help-steps"></ol>
+                    <p id="friend-help-note" class="friend-help-note"></p>
+                </div>
+                <footer class="comic-popup-actions">
+                    <button type="submit" class="comic-popup-action primary" id="friend-help-confirm"></button>
                 </footer>
             </form>
         </dialog>
@@ -5631,6 +5649,7 @@
 
         const gameDialog = document.getElementById('game-dialog');
         const friendJoinDialog = document.getElementById('friend-join-dialog');
+        const friendHelpDialog = document.getElementById('friend-help-dialog');
         const gameDialogTitle = document.getElementById('game-dialog-title');
         const gameDialogMessage = document.getElementById('game-dialog-message');
         const gameDialogInput = document.getElementById('game-dialog-input');
@@ -5707,7 +5726,7 @@
         function updateGameDialogViewport() {
             const viewport = window.visualViewport;
             if (!viewport) return;
-            for (const dialog of [gameDialog, friendJoinDialog]) {
+            for (const dialog of [gameDialog, friendJoinDialog, friendHelpDialog]) {
                 if (!dialog.open) continue;
                 dialog.style.setProperty('--popup-view-height', `${viewport.height}px`);
                 dialog.style.setProperty('--popup-view-center', `${viewport.offsetTop + viewport.height / 2}px`);
@@ -12629,6 +12648,105 @@
             return FRIEND_LOBBY_COPY[currentLang] || FRIEND_LOBBY_COPY.en;
         }
 
+        const FRIEND_HELP_COPY = {
+            ko: {
+                btnLabel: '친구와 특훈 방법',
+                title: '친구와 특훈 방법',
+                summary: '2~8명까지 함께 실시간 대결 가능!',
+                steps: [
+                    '방 만들기 (방장): [방 만들기]를 누르면 4자리 방 코드가 생성됩니다. [코드 복사]를 눌러 친구들에게 공유하세요.',
+                    '참여하기 (친구): [참여하기]를 누른 뒤 방장에게 받은 4자리 코드를 입력하면 입장할 수 있습니다. (최대 8명)',
+                    '게임 시작 (2~8인): 2명 이상 모이면 방장의 [게임 시작] 버튼이 활성화됩니다. 봇 없이 실제 친구들끼리만 대결하며, 최종 점수가 가장 높은 플레이어가 승리합니다!'
+                ],
+                note: '※ 방장이 대기실을 오래 벗어나면 연결이 끊겨 방이 닫힐 수 있으니, 코드를 공유한 뒤 바로 대기실로 돌아와 주세요.',
+                confirm: '확인'
+            },
+            en: {
+                btnLabel: 'How to play with friends',
+                title: 'How to Play with Friends',
+                summary: 'Play live with 2 to 8 players!',
+                steps: [
+                    'Create a Room (Host): Tap [Create Room] to get a 4-digit room code, then tap [Copy Code] and share it with your friends.',
+                    'Join a Room (Friends): Tap [Join Room] and enter the 4-digit code from the host. Up to 8 players can join one room.',
+                    'Start & Win (2–8 Players): Once 2 or more players join, the host can tap [Start Game]. No bots are added—only real players compete, and the highest score wins!'
+                ],
+                note: '※ Tip: Return to the lobby right after sharing your code so the room stays connected.',
+                confirm: 'Got it'
+            },
+            ja: {
+                btnLabel: 'フレンド特訓の遊び方',
+                title: 'フレンド特訓の遊び方',
+                summary: '2〜8人までリアルタイム対戦可能！',
+                steps: [
+                    '部屋を作る（ホスト）：[部屋を作る]を押すと4桁の部屋コードが発行されます。[コードをコピー]で友達に共有しましょう。',
+                    '参加する（フレンド）：[参加する]を押してホストから受け取った4桁のコードを入力してください。（最大8人）',
+                    'ゲーム開始（2〜8人）：2人以上集まるとホストの[ゲーム開始]が有効になります。ボットなしのプレイヤー同士の真剣勝負で、最高スコアの人が勝利です！'
+                ],
+                note: '※ ヒント：コードを共有したら、部屋が閉じないようすぐに待合室画面へ戻ってください。',
+                confirm: 'OK'
+            },
+            'zh-TW': {
+                btnLabel: '好友特訓玩法說明',
+                title: '好友特訓玩法說明',
+                summary: '支援 2～8 人即時連線對戰！',
+                steps: [
+                    '建立房間（房主）：點擊 [建立房間] 會產生 4 位數房間代碼，點 [複製代碼] 分享給好友。',
+                    '加入房間（好友）：點擊 [加入房間] 並輸入房主提供的 4 位數代碼即可入場。（最多 8 人）',
+                    '開始與勝負（2～8人）：滿 2 人以上時房主的 [開始遊戲] 按鈕會啟用。無機器人純玩家對決，最終分數最高者獲勝！'
+                ],
+                note: '※ 提示：分享代碼後請盡快回到等候室畫面，以免房間連線中斷。',
+                confirm: '確定'
+            },
+            es: {
+                btnLabel: 'Cómo jugar con amigos',
+                title: 'Cómo jugar con amigos',
+                summary: '¡Juega en vivo de 2 a 8 jugadores!',
+                steps: [
+                    'Crear sala (Anfitrión): Pulsa [Crear sala] para generar un código de 4 dígitos y compártelo con [Copiar código].',
+                    'Unirse a sala (Amigos): Pulsa [Unirse a sala] e ingresa el código de 4 dígitos del anfitrión. (Hasta 8 jugadores)',
+                    'Inicio y victoria (2–8 jugadores): Con 2 o más jugadores, el anfitrión activa [Iniciar]. Sin bots, solo jugadores reales: ¡gana quien logre la puntuación más alta!'
+                ],
+                note: '※ Consejo: Vuelve a la sala justo después de compartir el código para mantener la conexión activa.',
+                confirm: 'Entendido'
+            }
+        };
+
+        function friendHelpCopy() {
+            return FRIEND_HELP_COPY[currentLang] || FRIEND_HELP_COPY.en;
+        }
+
+        function renderFriendHelpDialog() {
+            const copy = friendHelpCopy();
+            const btn = document.getElementById('friend-help-btn');
+            if (btn) btn.setAttribute('aria-label', copy.btnLabel);
+            const titleEl = document.getElementById('friend-help-title');
+            if (titleEl) titleEl.textContent = copy.title;
+            const summaryEl = document.getElementById('friend-help-summary');
+            if (summaryEl) summaryEl.textContent = copy.summary;
+            const stepsEl = document.getElementById('friend-help-steps');
+            if (stepsEl) {
+                stepsEl.replaceChildren(...copy.steps.map(step => {
+                    const li = document.createElement('li');
+                    li.textContent = step;
+                    return li;
+                }));
+            }
+            const noteEl = document.getElementById('friend-help-note');
+            if (noteEl) noteEl.textContent = copy.note;
+            const confirmEl = document.getElementById('friend-help-confirm');
+            if (confirmEl) confirmEl.textContent = copy.confirm;
+            const closeBtn = friendHelpDialog?.querySelector('.comic-popup-close');
+            if (closeBtn) closeBtn.setAttribute('aria-label', comicPopupCopy().close);
+        }
+
+        function openFriendHelpDialog() {
+            if (!friendHelpDialog || friendHelpDialog.open) return;
+            playSfx('click', 0.7);
+            renderFriendHelpDialog();
+            friendHelpDialog.showModal();
+            updateGameDialogViewport();
+        }
+
         function updateBattleViewModeUI() {
             const friend = battleViewMode === 'friend';
             const entry = friend && !battleRoomId;
@@ -14090,6 +14208,10 @@
             joinBattleRoom();
         });
         document.getElementById('friend-join-open').addEventListener('click', openFriendJoinDialog);
+        document.getElementById('friend-help-btn').addEventListener('click', openFriendHelpDialog);
+        friendHelpDialog.addEventListener('click', event => {
+            if (event.target === friendHelpDialog) friendHelpDialog.close();
+        });
         document.getElementById('friend-create-btn').addEventListener('click', () => createBattleRoom(getSavedPlayerName()));
         friendCopyButton.addEventListener('click', async () => {
             const code = battleRoomId;
@@ -14666,6 +14788,7 @@
             setTxt('friend-participant-label', friend.participants);
             setTxt('friend-copy-code', friend.copy);
             friendJoinDialog.querySelector('.comic-popup-close').setAttribute('aria-label', comicPopupCopy().close);
+            renderFriendHelpDialog();
             setTxt('battle-exit-btn', `← ${textFor('battleExit')}`);
             setTxt('battle-start-btn', textFor('battleStart'));
             if (battleViewMode === 'friend' && battleRoomId) renderFriendRoomPlayers(getBattlePlayerList());
@@ -15107,6 +15230,7 @@
             if (battleLobbyCountdownActive) return;
             closeBattleLeagueInfo();
             if (friendJoinDialog.open) cancelFriendJoin();
+            if (friendHelpDialog.open) friendHelpDialog.close();
             stopQuickMatchTimer(false);
             leaveBattleRoom(battleViewMode !== 'friend');
             battleMode = false;

@@ -2697,7 +2697,8 @@ html[lang="zh-TW"] {
     gap: 36px;
 }
 [data-battle-view="friend"] #battle-screen #battle-lobby-back-btn,
-[data-battle-view="friend"] #friend-copy-code {
+[data-battle-view="friend"] #friend-copy-code,
+[data-battle-view="friend"] #battle-screen #friend-help-btn {
     position: static;
     min-height: 112px;
     gap: 13px;
@@ -2710,6 +2711,16 @@ html[lang="zh-TW"] {
     font: 800 37px/1.08 var(--font-game);
     white-space: nowrap;
     cursor: pointer;
+}
+[data-battle-view="friend"] #battle-screen #friend-help-btn {
+    display: inline-grid !important;
+    place-items: center;
+    flex-shrink: 0;
+    margin-left: auto;
+    min-width: 112px;
+    padding: 0;
+    background: #bee3d0;
+    font: 900 54px/1 var(--font-game);
 }
 [data-battle-view="friend"] #battle-screen :is(#battle-lobby-nav-label, #friend-lobby-title) {
     display: block !important;
@@ -2963,7 +2974,8 @@ html[lang="zh-TW"] {
     font-size: 43px !important;
     text-align: center;
 }
-#friend-join-dialog.comic-popup {
+#friend-join-dialog.comic-popup,
+#friend-help-dialog.comic-popup {
     --popup-unit: 1px;
     position: fixed;
     inset: auto;
@@ -2982,16 +2994,55 @@ html[lang="zh-TW"] {
     color: var(--friend-ink);
     font-family: var(--font-game);
 }
-#friend-join-dialog::backdrop { background: #142131a6; }
-#friend-join-dialog .comic-popup-head {
+#friend-help-dialog.comic-popup {
+    width: min(410px, calc(100% - 32px));
+}
+#friend-join-dialog::backdrop,
+#friend-help-dialog::backdrop { background: #142131a6; }
+#friend-join-dialog .comic-popup-head,
+#friend-help-dialog .comic-popup-head {
     background: var(--friend-dots) 0 0 / 5px 5px, #cce5e0;
 }
-#friend-join-dialog .comic-popup-head h2 { color: var(--friend-action); }
-#friend-join-dialog .comic-popup-close { background: var(--friend-mint); }
-#friend-join-dialog .comic-popup-body {
+#friend-join-dialog .comic-popup-head h2,
+#friend-help-dialog .comic-popup-head h2 { color: var(--friend-action); }
+#friend-join-dialog .comic-popup-close,
+#friend-help-dialog .comic-popup-close { background: var(--friend-mint); }
+#friend-join-dialog .comic-popup-body,
+#friend-help-dialog .comic-popup-body {
     display: grid;
     gap: 7px;
     padding-bottom: calc(6 * var(--popup-unit));
+}
+.friend-help-summary {
+    margin: 0;
+    padding: 8px 12px;
+    border: 2px solid var(--friend-ink);
+    border-radius: 4px;
+    background: #bee3d0;
+    font: 800 15px/1.3 var(--font-game);
+    text-align: center;
+}
+.friend-help-steps {
+    margin: 2px 0 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+    font: 700 14px/1.45 var(--font-game);
+}
+.friend-help-note {
+    margin: 4px 0 0;
+    padding: 7px 10px;
+    border-radius: 4px;
+    background: #e5f1ed;
+    color: #245a55;
+    font: 700 12.5px/1.4 var(--font-game);
+}
+#friend-join-dialog .comic-popup-actions,
+#friend-help-dialog .comic-popup-actions { border: 0; }
+#friend-join-dialog #battle-join-btn,
+#friend-help-dialog #friend-help-confirm {
+    background: var(--friend-action);
+    color: #f5fffd;
 }
 #friend-join-dialog label { font-size: 16px; }
 #friend-join-dialog #battle-code-input {
@@ -3009,10 +3060,8 @@ html[lang="zh-TW"] {
     user-select: text;
     -webkit-user-select: text;
 }
-#friend-join-dialog .comic-popup-actions { border: 0; }
-#friend-join-dialog #battle-join-btn {
-    background: var(--friend-action);
-    color: #f5fffd;
+#friend-join-dialog #battle-join-btn,
+#friend-help-dialog #friend-help-confirm {
     text-shadow: none;
 }
 #friend-join-dialog #battle-join-btn:disabled {
