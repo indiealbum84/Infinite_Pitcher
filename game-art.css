@@ -2266,6 +2266,12 @@ html[lang="zh-TW"] {
     background: var(--showa-gold);
     text-shadow: none;
 }
+#settings-modal .comic-popup-head h3 {
+    font-size: calc(23 * var(--popup-unit) + 2px);
+}
+#settings-modal #settings-close-btn.comic-popup-action {
+    font-size: calc(16 * var(--popup-unit) + 2px);
+}
 .comic-popup-action.danger {
     color: var(--showa-paper);
     background: var(--showa-red);
