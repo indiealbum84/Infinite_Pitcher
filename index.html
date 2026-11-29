@@ -6231,6 +6231,7 @@
                 if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
                     await firebase.auth().signOut().catch(() => {});
                 }
+                if (typeof ensureFirebaseAuth === 'function') ensureFirebaseAuth();
             } catch (e) {}
             try {
                 const social = typeof getSocialLoginPlugin === 'function' ? getSocialLoginPlugin() : null;
@@ -6716,6 +6717,21 @@
         };
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
+
+        let firebaseAuthPromise = null;
+        function ensureFirebaseAuth() {
+            if (typeof firebase === 'undefined' || !firebase.auth) return Promise.resolve(null);
+            const auth = firebase.auth();
+            if (auth.currentUser) return Promise.resolve(auth.currentUser);
+            if (!firebaseAuthPromise) {
+                firebaseAuthPromise = auth.signInAnonymously()
+                    .then(cred => cred?.user || auth.currentUser || null)
+                    .catch(() => null)
+                    .finally(() => { firebaseAuthPromise = null; });
+            }
+            return firebaseAuthPromise;
+        }
+        ensureFirebaseAuth();
 
         /**
          * INITIALIZATION
@@ -14303,6 +14319,7 @@
             const playerId = genBattlePlayerId();
             const player = makeFriendRoomPlayer(hostName, true);
             try {
+                await ensureFirebaseAuth();
                 for (let attempt = 0; attempt < 4; attempt++) {
                     if (friendRoomRequest !== request) return;
                     const code = genCode();
@@ -14349,6 +14366,7 @@
             const keepAlive = () => {};
             ref.on('value', keepAlive);
             try {
+                await ensureFirebaseAuth();
                 // Keep an active listener attached so RTDB v8 retains the synced room in its transaction cache.
                 const initialSnap = await ref.once('value');
                 if (friendRoomRequest !== request) return;
@@ -14930,7 +14948,7 @@
 
                 players[targetPlayerId] = {
                     ...players[targetPlayerId],
-                    score: Math.max(Number(players[targetPlayerId].score || 0), Number(finalScore) || 0),
+                    score: Math.min(3000, Math.max(Number(players[targetPlayerId].score || 0), Math.floor(Number(finalScore) || 0))),
                     done: true,
                     ...(markedQuit ? { quit: true } : {}),
                     finishOrder,
