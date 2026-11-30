@@ -3296,24 +3296,6 @@
             transform: scale(1);
         }
 
-        #countdown-text.countdown-instruction {
-            font-family: var(--font-game);
-            background: #ffffff;
-            border: 8px solid #000000;
-            border-radius: 50px;
-            color: var(--palette-ink);
-            font-size: 36px;
-            font-weight: 900;
-            line-height: 1.55;
-            max-width: calc(100% - 130px);
-            padding: 40px 52px;
-            white-space: pre-wrap;
-            overflow-wrap: break-word;
-            -webkit-text-stroke: 0;
-            text-shadow: none;
-            box-shadow: 0 17px 0 var(--palette-pink), 0 17px 0 6px #000000;
-        }
-
         .countdown-animate {
             animation: popIn 0.8s ease-out forwards;
         }
@@ -3866,7 +3848,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=world8-elimination-order">
+    <link rel="stylesheet" href="./game-art.css?v=first-run-open-countdown">
 
 </head>
 
@@ -3922,20 +3904,24 @@
 
         <!-- 게임 최초 시작 시 영구 게임 이름 등록 & Google/Apple 계정 복원 모달 -->
         <div id="initial-profile-screen" class="screen hidden">
-            <div id="initial-lang-step" class="profile-setup-card hidden">
-                <h2 class="profile-setup-title" style="font-size:62px;">🌐 Select Language</h2>
+            <section id="initial-lang-step" class="profile-setup-card hidden" aria-labelledby="initial-language-title">
+                <header class="profile-setup-head">
+                    <h2 class="profile-setup-title" id="initial-language-title" tabindex="-1">Select language</h2>
+                </header>
                 <div class="initial-lang-list">
-                    <button type="button" class="initial-lang-btn" data-lang="en" onclick="chooseInitialLanguage('en')">🇺🇸 English</button>
-                    <button type="button" class="initial-lang-btn" data-lang="ko" onclick="chooseInitialLanguage('ko')">🇰🇷 한국어</button>
-                    <button type="button" class="initial-lang-btn" data-lang="ja" onclick="chooseInitialLanguage('ja')">🇯🇵 日本語</button>
-                    <button type="button" class="initial-lang-btn" data-lang="zh-TW" onclick="chooseInitialLanguage('zh-TW')">🇹🇼 繁體中文</button>
-                    <button type="button" class="initial-lang-btn" data-lang="es" onclick="chooseInitialLanguage('es')">🇪🇸 Español</button>
+                    <button type="button" class="initial-lang-btn" data-lang="en" lang="en" onclick="chooseInitialLanguage('en')"><img src="./images/country-flags/us.webp" alt="">English</button>
+                    <button type="button" class="initial-lang-btn" data-lang="ko" lang="ko" onclick="chooseInitialLanguage('ko')"><img src="./images/country-flags/kr.webp" alt="">한국어</button>
+                    <button type="button" class="initial-lang-btn" data-lang="ja" lang="ja" onclick="chooseInitialLanguage('ja')"><img src="./images/country-flags/jp.webp" alt="">日本語</button>
+                    <button type="button" class="initial-lang-btn" data-lang="zh-TW" lang="zh-TW" onclick="chooseInitialLanguage('zh-TW')"><img src="./images/country-flags/tw.webp" alt="">繁體中文</button>
+                    <button type="button" class="initial-lang-btn" data-lang="es" lang="es" onclick="chooseInitialLanguage('es')"><img src="./images/country-flags/es.webp" alt="">Español</button>
                 </div>
-            </div>
-            <div id="initial-nickname-step" class="profile-setup-card">
-                <button type="button" id="initial-lang-change-btn" class="initial-lang-change-btn" onclick="showInitialLanguageStep()">🌐 한국어 ▾</button>
-                <h2 class="profile-setup-title" id="initial-profile-title">선수 이름 등록</h2>
-                <input id="initial-name-input" class="initial-name-input" type="text" maxlength="10" enterkeyhint="go" placeholder="게임 이름 입력" aria-labelledby="initial-profile-title" aria-describedby="initial-name-permanence" oninput="if(!event.isComposing) handleInitialNameInput()" onkeydown="if(event.key==='Enter' && !event.isComposing) { event.preventDefault(); submitInitialPermanentName(); }" />
+            </section>
+            <section id="initial-nickname-step" class="profile-setup-card" aria-labelledby="initial-profile-title">
+                <header class="profile-setup-head">
+                    <h2 class="profile-setup-title" id="initial-profile-title">선수 이름 등록</h2>
+                    <button type="button" id="initial-lang-change-btn" class="initial-lang-change-btn" onclick="showInitialLanguageStep()">한국어 ▾</button>
+                </header>
+                <input id="initial-name-input" class="initial-name-input" type="text" maxlength="10" enterkeyhint="go" autocomplete="nickname" autocapitalize="off" spellcheck="false" placeholder="게임 이름 입력" aria-labelledby="initial-profile-title" aria-describedby="initial-name-permanence initial-name-hint" oninput="if(!event.isComposing) handleInitialNameInput()" onkeydown="if(event.key==='Enter' && !event.isComposing) { event.preventDefault(); submitInitialPermanentName(); }" />
                 <div class="profile-info-row">
                     <p class="profile-info-label"><i class="fa-solid fa-lock" aria-hidden="true"></i><span id="initial-name-permanence">등록 후 변경 불가</span></p>
                     <details class="profile-help" name="initial-profile-help">
@@ -3961,7 +3947,7 @@
                         <button type="button" class="account-sync-btn" id="initial-apple-btn" onclick="signInAndSyncAccount('apple')"><i class="fa-brands fa-apple" aria-hidden="true"></i>Apple</button>
                     </div>
                 </div>
-            </div>
+            </section>
         </div>
 
         <div id="intro-screen" class="screen hidden">
@@ -4389,7 +4375,23 @@
         </div>
 
         <div id="countdown-screen" class="screen hidden">
-            <div id="countdown-text">3</div>
+            <section id="pre-pitch-guide" hidden aria-labelledby="pre-pitch-title">
+                <h2 id="pre-pitch-title"></h2>
+                <div class="pre-pitch-panels">
+                    <div class="pre-pitch-panel">
+                        <div class="pre-pitch-art pre-pitch-art-move" aria-hidden="true"><span>←</span><img src="./images/showa-pitcher-ready.webp" alt=""><span>→</span></div>
+                        <strong id="pre-pitch-move"></strong>
+                        <p id="pre-pitch-aim"></p>
+                    </div>
+                    <div class="pre-pitch-panel">
+                        <div class="pre-pitch-art pre-pitch-art-throw" aria-hidden="true"><span class="pre-pitch-targets"><b>1</b><b>2</b><b>3</b></span><img src="./images/showa-pitcher-upfield-throw.webp" alt=""></div>
+                        <strong id="pre-pitch-throw"></strong>
+                        <p id="pre-pitch-order"></p>
+                    </div>
+                </div>
+                <button type="button" id="pre-pitch-start"></button>
+            </section>
+            <div id="countdown-text" aria-live="polite" hidden>3</div>
         </div>
 
         <div id="flashball-announce" class="special-cutin" data-move="flashball" lang="en">
@@ -5039,7 +5041,8 @@
                 leaderboardLoginButton: 'ログイン',
                 leaderboardRetryButton: 'もう一度読み込む',
                 leaderboardLoginHelp: 'ログイン後、この画面に戻って再読み込みしてください。',
-                instruction: 'キャラクターを動かして\n数字の順番にボールを当てよう！',
+                initialLanguageTitle: "言語を選択",
+                prePitch: { title: "投球のしかた", move: "左右に動かす", aim: "ドラッグして次の数字に狙いを合わせよう。", throw: "自動で投球", order: "1、2、3の順に当てよう。", start: "特訓開始" },
                 battleScreenTitle: '最大8人で対戦',
                 battleWaiting: '相手を待っています...',
                 battleCancel: 'メインへ',
@@ -5163,7 +5166,8 @@
                 leaderboardLoginButton: 'Sign in',
                 leaderboardRetryButton: 'Try again',
                 leaderboardLoginHelp: 'After signing in, return here and reload the ranking.',
-                instruction: 'Move the character\nand hit balls in number order!',
+                initialLanguageTitle: "Select language",
+                prePitch: { title: "How to pitch", move: "Move left or right", aim: "Drag to line up with the next number.", throw: "Auto pitch", order: "Hit the numbers in order: 1, 2, 3.", start: "Start practice" },
                 battleScreenTitle: 'Battle with up to 8',
                 battleWaiting: 'Waiting for players...',
                 battleCancel: 'Main menu',
@@ -5287,7 +5291,8 @@
                 leaderboardLoginButton: '로그인',
                 leaderboardRetryButton: '다시 불러오기',
                 leaderboardLoginHelp: '로그인 후 이 화면으로 돌아와 랭킹을 다시 불러오세요.',
-                instruction: '캐릭터를 이동하여\n숫자 순서대로 공을 맞추세요.',
+                initialLanguageTitle: "언어 선택",
+                prePitch: { title: "투구 방법", move: "좌우로 이동", aim: "드래그해 다음 숫자에 맞추세요.", throw: "자동 투구", order: "1, 2, 3 순서대로 맞히세요.", start: "특훈 시작" },
                 battleScreenTitle: '최대 8인 대전',
                 battleWaiting: '상대방을 기다리는 중...',
                 battleCancel: '메인메뉴',
@@ -5411,7 +5416,8 @@
                 leaderboardLoginButton: '登入',
                 leaderboardRetryButton: '重新載入',
                 leaderboardLoginHelp: '登入後請回到此畫面重新載入排行榜。',
-                instruction: '移動角色，\n依數字順序擊中棒球吧！',
+                initialLanguageTitle: "選擇語言",
+                prePitch: { title: "投球方式", move: "左右移動", aim: "拖曳角色，對準下一個數字。", throw: "自動投球", order: "依照 1、2、3 的順序擊中目標。", start: "開始特訓" },
                 battleScreenTitle: '最多8人對戰',
                 battleWaiting: '正在等待對手...',
                 battleCancel: '回主畫面',
@@ -5535,7 +5541,8 @@
                 leaderboardLoginButton: 'Iniciar sesión',
                 leaderboardRetryButton: 'Recargar',
                 leaderboardLoginHelp: 'Vuelve aquí y recarga después de iniciar sesión.',
-                instruction: '¡Mueve al personaje y\ngolpea las bolas en orden!',
+                initialLanguageTitle: "Elige un idioma",
+                prePitch: { title: "Cómo lanzar", move: "Muévete a los lados", aim: "Arrastra para apuntar al siguiente número.", throw: "Lanzamiento automático", order: "Acierta en orden: 1, 2, 3.", start: "Empezar práctica" },
                 battleScreenTitle: 'Batalla hasta 8P',
                 battleWaiting: 'Esperando rivales...',
                 battleCancel: 'Menú',
@@ -5902,7 +5909,9 @@
             setTxt('result-noads-label', t.resultNoAds);
             setTxt('reward-ad-msg', t.rewardAdMsg);
 
+            setTxt('initial-language-title', t.initialLanguageTitle);
             setTxt('initial-profile-title', t.initialProfileTitle);
+            for (const [part, label] of Object.entries(t.prePitch)) setTxt('pre-pitch-' + part, label);
             setTxt('initial-profile-warning', t.initialProfileWarning);
             setTxt('initial-name-permanence', t.initialNamePermanence);
             setTxt('initial-restore-title', t.initialRestoreTitle);
@@ -7393,14 +7402,12 @@
 
             const countdownScreen = document.getElementById('countdown-screen');
             const countdownText = document.getElementById('countdown-text');
+            const guide = document.getElementById('pre-pitch-guide');
+            const guideStart = document.getElementById('pre-pitch-start');
             countdownScreen.classList.remove('hidden');
-
-            // 안내 문구 표시 — 클릭/터치하면 카운트다운 시작
-            countdownText.innerText = TEXTS[currentLang].instruction;
-            countdownText.classList.add('countdown-instruction');
-            countdownText.classList.remove('countdown-start');
-            countdownText.style.fontSize = '';
-            countdownText.style.whiteSpace = 'pre';
+            guide.hidden = battleMode;
+            countdownText.hidden = !battleMode;
+            countdownText.classList.remove('countdown-start', 'countdown-animate');
 
             let count = 3;
             const mySessionId = gameSessionId;
@@ -7409,7 +7416,6 @@
 
             const cleanupCountdownListeners = () => {
                 countdownScreen.removeEventListener('click', startCountdownTick);
-                countdownScreen.removeEventListener('touchstart', startCountdownTick);
             };
             activeCountdownCleanup = cleanupCountdownListeners;
 
@@ -7418,9 +7424,8 @@
                     cleanupCountdownListeners();
                     return;
                 }
-                countdownText.classList.remove('countdown-instruction');
-                countdownText.style.fontSize = '';
-                countdownText.style.whiteSpace = '';
+                guide.hidden = true;
+                countdownText.hidden = false;
                 cleanupCountdownListeners();
                 if (isResultBgmPlaying()) fadeResultBgm(120);
                 countdownScreen.style.pointerEvents = 'none';
@@ -7472,7 +7477,7 @@
                 countdownScreen.dataset.waiting = 'true';
                 countdownScreen.style.pointerEvents = 'auto';
                 countdownScreen.addEventListener('click', startCountdownTick);
-                countdownScreen.addEventListener('touchstart', startCountdownTick, { passive: true });
+                guideStart.focus({ preventScroll: true });
             }
         }
 
@@ -10958,6 +10963,7 @@
             if (langStep) langStep.classList.remove('hidden');
             if (nickStep) nickStep.classList.add('hidden');
             resize();
+            document.getElementById('initial-language-title').focus({ preventScroll: true });
             playSfx('click', 0.7);
             triggerHaptic('light');
         }
@@ -10972,7 +10978,7 @@
             if (nickStep) nickStep.classList.remove('hidden');
             resize();
             const input = document.getElementById('initial-name-input');
-            if (input) setTimeout(() => input.focus(), 80);
+            input?.focus({ preventScroll: true });
         }
 
         function openInitialProfileScreen() {
@@ -10992,6 +10998,7 @@
             }
             resize();
             const input = document.getElementById('initial-name-input');
+            if (!hasSavedLang) document.getElementById('initial-language-title').focus({ preventScroll: true });
             if (input) {
                 input.value = '';
                 if (hasSavedLang) setTimeout(() => input.focus(), 80);
