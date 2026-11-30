@@ -7411,7 +7411,6 @@
 
             let count = 3;
             const mySessionId = gameSessionId;
-            fadeTitleBgm(5000);
             if (isResultBgmPlaying()) fadeResultBgm(450);
 
             const cleanupCountdownListeners = () => {
@@ -7427,6 +7426,7 @@
                 guide.hidden = true;
                 countdownText.hidden = false;
                 cleanupCountdownListeners();
+                fadeTitleBgm(3000);
                 if (isResultBgmPlaying()) fadeResultBgm(120);
                 countdownScreen.style.pointerEvents = 'none';
                 countdownScreen.dataset.waiting = 'false';
