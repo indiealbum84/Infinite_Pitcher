@@ -120,6 +120,26 @@
             opacity: 0;
         }
 
+        #studio-splash {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: grid;
+            place-items: center;
+            background: #f9f0dd;
+        }
+
+        #studio-splash picture,
+        #studio-splash img {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        #studio-splash img {
+            object-fit: contain;
+        }
+
         /* Title and menu share the scene so the ball keeps its motion through START. */
         #splash-screen,
         #intro-screen {
@@ -3801,6 +3821,12 @@
 
 <body>
     <div id="safe-area-probe" aria-hidden="true"></div>
+    <div id="studio-splash" lang="en">
+        <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="./images/project-108-studio-stamp.webp">
+            <img src="./images/project-108-studio-stamp.gif" alt="Project 108" width="432" height="768" fetchpriority="high">
+        </picture>
+    </div>
 
     <div id="game-wrapper">
         <canvas id="canvas"></canvas>
@@ -3826,26 +3852,49 @@
             </div>
         </div>
 
-        <div id="splash-screen" class="screen splash-loading">
+        <div id="splash-screen" class="screen hidden splash-loading">
             <h1 class="game-title" lang="en"><img src="./images/showa-infinite-pitching-title.webp" alt="Infinite Pitching" width="1150" height="412" fetchpriority="high"></h1>
             <button id="title-start-btn" type="button" class="start-btn" lang="en">START</button>
         </div>
         <script>
             (() => {
+                const studio = document.getElementById('studio-splash');
+                const stamp = studio.querySelector('img');
                 const splash = document.getElementById('splash-screen');
-                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    splash.classList.remove('splash-loading');
-                    return;
-                }
                 const logo = splash.querySelector('.game-title img');
-                const reveal = () => {
-                    clearTimeout(fallback);
-                    splash.classList.replace('splash-loading', 'splash-opening');
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+                const showTitle = () => {
+                    clearTimeout(stampFallback);
+                    studio.remove();
+                    splash.classList.remove('hidden');
+                    if (reduceMotion.matches) {
+                        splash.classList.remove('splash-loading');
+                        return;
+                    }
+                    const reveal = () => {
+                        clearTimeout(logoFallback);
+                        splash.classList.replace('splash-loading', 'splash-opening');
+                    };
+                    const logoFallback = setTimeout(reveal, 450);
+                    if (typeof logo.decode === 'function') logo.decode().then(reveal, reveal);
+                    else reveal();
                 };
-                // Let the logo decode before the first hit without blocking START on a slow image.
-                const fallback = setTimeout(reveal, 450);
-                if (typeof logo.decode === 'function') logo.decode().then(reveal, reveal);
-                else reveal();
+                const stampReady = () => {
+                    if (!studio.isConnected) return;
+                    if (!stamp.naturalWidth) {
+                        showTitle();
+                        return;
+                    }
+                    clearTimeout(stampFallback);
+                    // Match the one-shot GIF, including its last-frame hold.
+                    setTimeout(showTitle, reduceMotion.matches ? 850 : 2280);
+                };
+                const stampFallback = setTimeout(showTitle, 1500);
+                if (stamp.complete) stampReady();
+                else {
+                    stamp.addEventListener('load', stampReady, { once: true });
+                    stamp.addEventListener('error', stampReady, { once: true });
+                }
             })();
         </script>
 
