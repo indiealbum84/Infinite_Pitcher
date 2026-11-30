@@ -14758,10 +14758,10 @@
                 players.sort((a, b) => {
                     const aOut = Boolean(a.done || a.quit);
                     const bOut = Boolean(b.done || b.quit);
-                    if (aOut !== bOut) return aOut ? -1 : 1;
+                    if (aOut !== bOut) return aOut ? 1 : -1;
                     if (!aOut) return 0;
-                    return (Number(a.finishOrder) || Infinity) - (Number(b.finishOrder) || Infinity)
-                        || (Number(a.finishedAt) || Infinity) - (Number(b.finishedAt) || Infinity)
+                    return (Number(b.finishOrder) || 0) - (Number(a.finishOrder) || 0)
+                        || (Number(b.finishedAt) || 0) - (Number(a.finishedAt) || 0)
                         || 0;
                 });
             }
