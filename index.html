@@ -3866,7 +3866,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=friend-entry-standard-fielding">
+    <link rel="stylesheet" href="./game-art.css?v=world8-elimination-order">
 
 </head>
 
@@ -14742,78 +14742,84 @@
 
         function renderBattleHud(room) {
             const hud = document.getElementById('battle-hud');
-            if (!hud) return;
-            const players = getBattlePlayerList(room);
-            const count = players.length;
-
-            if (hud.children.length !== count) {
-                hud.innerHTML = players.map((player, index) => {
-                    const streakVal = Number(player.streak) || 0;
-                    const streakBadge = streakVal >= 1 ? `<span class="bhb-streak">🔥${streakVal}</span>` : '';
-                    const numLabel = `${index + 1}P`;
-                    const scoreText = Number(player.score || 0);
-                    const isMe = player.id === battlePlayerId;
-                    const skinId = (player && player.skin) ? player.skin : (isMe && typeof getEquippedSkin === 'function' ? getEquippedSkin() : 'classic');
-                    const skinBadgeHtml = `<span class="bhb-badge">${renderSkinBadge(skinId, { decorative: true })}</span>`;
-                    const meClass = isMe ? ' me' : '';
-                    const doneClass = player.done ? ' done' : '';
-                    const flag = (battleViewMode === 'world8' && typeof battlePlayerFlagArt === 'function') ? battlePlayerFlagArt(player) : '';
-                    const flagAttr = flag ? ` data-flag-art="${flag}"` : '';
-                    return `<div class="battle-hud-box${meClass}${doneClass}" data-player-id="${player.id}"${flagAttr}>
-                        <div class="bhb-num">${numLabel}</div>${skinBadgeHtml}${streakBadge}
-                        <div class="bhb-score">${scoreText}</div>
-                    </div>`;
-                }).join('');
-            } else {
-                players.forEach((player, index) => {
-                    const box = hud.children[index];
-                    if (!box) return;
-                    const flag = (battleViewMode === 'world8' && typeof battlePlayerFlagArt === 'function') ? battlePlayerFlagArt(player) : '';
-                    if (flag) {
-                        if (box.dataset.flagArt !== flag) box.dataset.flagArt = flag;
-                    } else if (box.dataset.flagArt) {
-                        delete box.dataset.flagArt;
-                    }
-                    const streakVal = Number(player.streak) || 0;
-                    const streakText = streakVal >= 1 ? `🔥${streakVal}` : '';
-                    const numLabel = `${index + 1}P`;
-                    const numEl = box.querySelector('.bhb-num');
-                    if (numEl && numEl.textContent !== numLabel) {
-                        numEl.textContent = numLabel;
-                    }
-                    const isMe = player.id === battlePlayerId;
-                    const skinId = (player && player.skin) ? player.skin : (isMe && typeof getEquippedSkin === 'function' ? getEquippedSkin() : 'classic');
-                    let badgeEl = box.querySelector('.bhb-badge');
-                    if (!badgeEl) {
-                        badgeEl = document.createElement('span');
-                        badgeEl.className = 'bhb-badge';
-                        box.insertBefore(badgeEl, box.querySelector('.bhb-score'));
-                    }
-                    if (badgeEl.dataset.skinId !== skinId) {
-                        badgeEl.dataset.skinId = skinId;
-                        badgeEl.innerHTML = renderSkinBadge(skinId, { decorative: true });
-                    }
-                    let streakEl = box.querySelector('.bhb-streak');
-                    if (streakText) {
-                        if (!streakEl) {
-                            streakEl = document.createElement('span');
-                            streakEl.className = 'bhb-streak';
-                            box.insertBefore(streakEl, box.querySelector('.bhb-score'));
-                        }
-                        if (streakEl.textContent !== streakText) streakEl.textContent = streakText;
-                    } else if (streakEl) {
-                        streakEl.remove();
-                    }
-                    const scoreEl = box.querySelector('.bhb-score');
-                    const scoreText = String(Number(player.score || 0));
-                    if (scoreEl && scoreEl.textContent !== scoreText) {
-                        scoreEl.textContent = scoreText;
-                    }
-                    const expectedClass = `battle-hud-box${isMe ? ' me' : ''}${player.done ? ' done' : ''}`;
-                    if (box.className !== expectedClass) {
-                        box.className = expectedClass;
-                    }
+            const world = battleViewMode === 'world8';
+            const players = getBattlePlayerList(room).map((player, index) => ({
+                ...player,
+                slot: `${index + 1}P`
+            }));
+            if (world) {
+                players.sort((a, b) => {
+                    const aOut = Boolean(a.done || a.quit);
+                    const bOut = Boolean(b.done || b.quit);
+                    if (aOut !== bOut) return aOut ? -1 : 1;
+                    if (!aOut) return 0;
+                    return (Number(a.finishOrder) || Infinity) - (Number(b.finishOrder) || Infinity)
+                        || (Number(a.finishedAt) || Infinity) - (Number(b.finishedAt) || Infinity)
+                        || 0;
                 });
+            }
+
+            const current = Array.from(hud.children);
+            const cards = new Map(current.map(card => [card.dataset.playerId, card]));
+            const ordered = players.map(player => {
+                let card = cards.get(player.id);
+                if (!card) {
+                    card = document.createElement('div');
+                    card.className = 'battle-hud-box';
+                    card.dataset.playerId = player.id;
+                    card.innerHTML = '<div class="bhb-num"></div><span class="bhb-badge"></span>'
+                        + '<span class="bhb-streak" hidden></span><div class="bhb-score"></div>';
+                }
+
+                const isMe = player.id === battlePlayerId;
+                card.classList.toggle('me', isMe);
+                card.classList.toggle('done', Boolean(player.done || (world && player.quit)));
+                const label = world && isMe ? textFor('selfLabel') : player.slot;
+                const num = card.querySelector('.bhb-num');
+                if (num.textContent !== label) num.textContent = label;
+                if (world && isMe) num.title = player.slot;
+                else num.removeAttribute('title');
+
+                const flag = world ? battlePlayerFlagArt(player) : '';
+                if (flag && card.dataset.flagArt !== flag) card.dataset.flagArt = flag;
+                if (!flag && card.dataset.flagArt) delete card.dataset.flagArt;
+                const skin = player.skin || (isMe ? getEquippedSkin() : 'classic');
+                const badge = card.querySelector('.bhb-badge');
+                if (badge.dataset.skinId !== skin) {
+                    badge.dataset.skinId = skin;
+                    badge.innerHTML = renderSkinBadge(skin, { decorative: true });
+                }
+                const streak = card.querySelector('.bhb-streak');
+                const streakText = Number(player.streak) >= 1 ? `🔥${Number(player.streak)}` : '';
+                if (streak.textContent !== streakText) streak.textContent = streakText;
+                streak.hidden = !streakText;
+                const score = card.querySelector('.bhb-score');
+                const scoreText = String(Number(player.score || 0));
+                if (score.textContent !== scoreText) score.textContent = scoreText;
+                return card;
+            });
+
+            if (current.length !== ordered.length || ordered.some((card, i) => card !== current[i])) {
+                const scale = hud.offsetWidth ? hud.getBoundingClientRect().width / hud.offsetWidth : 0;
+                const slide = world && current.length && scale && !reducedMovementMotion.matches;
+                // Measure the visible position, including any slide still in progress.
+                const positions = slide ? new Map(current.map(card => [card, card.getBoundingClientRect().left])) : null;
+                for (const card of current) {
+                    card.getAnimations().find(animation => animation.id === 'battle-hud-slide')?.cancel();
+                }
+                hud.replaceChildren(...ordered);
+                if (positions) {
+                    for (const card of ordered) {
+                        if (!positions.has(card)) continue;
+                        const dx = (positions.get(card) - card.getBoundingClientRect().left) / scale;
+                        if (Math.abs(dx) < 1) continue;
+                        const animation = card.animate(
+                            [{ transform: `translateX(${dx}px)` }, { transform: 'translateX(0)' }],
+                            { duration: 430, easing: 'cubic-bezier(.22,.68,.24,1)' }
+                        );
+                        animation.id = 'battle-hud-slide';
+                    }
+                }
             }
 
             if (battleMode && gameState === 'PLAYING' && typeof checkBattlePhaseTransition === 'function') {

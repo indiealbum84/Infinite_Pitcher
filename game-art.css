@@ -1658,8 +1658,86 @@ html[lang="zh-TW"] {
 }
 #play-hud[data-mode="world"] {
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: center;
     gap: 6px;
+    background: radial-gradient(#fff2cf22 15%, transparent 24%) 0 0 / 13px 13px, var(--showa-ink);
+}
+#play-hud[data-mode="world"] .battle-hud-box {
+    --hud-card-paper: #fff2cf;
+    --hud-flag-wash: #fff2cf45;
+    --hud-score-wash: #fff2cff2;
+    height: 106px;
+    padding: 33px 4px 4px;
+    border: 3px solid var(--showa-ink);
+    border-radius: 5px;
+    background-color: var(--hud-card-paper);
+    box-shadow: 0 3px #0d1722;
+    opacity: 1;
+}
+#play-hud[data-mode="world"] .battle-hud-box.me {
+    background-color: var(--hud-card-paper) !important;
+    outline: 3px solid #ffe08d;
+    outline-offset: 1px;
+    border-width: 5px !important;
+    box-shadow: inset 0 0 0 2px #ffe08d, 0 3px #0d1722;
+}
+#play-hud[data-mode="world"] .me .bhb-num {
+    min-width: 24px;
+    font-size: 15px;
+    text-align: center;
+}
+#play-hud[data-mode="world"] .battle-hud-box.done {
+    --hud-card-paper: #d5d3bf;
+    --hud-flag-wash: #d5d3bfb3;
+    --hud-score-wash: #d5d3bff5;
+    border-style: dashed !important;
+    border-color: #647067 !important;
+}
+#play-hud[data-mode="world"] .battle-hud-box[data-flag-art] {
+    background-image: linear-gradient(var(--hud-flag-wash), var(--hud-score-wash) 78%),
+        var(--country-flag-art, none) !important;
+}
+#play-hud[data-mode="world"] .bhb-num {
+    top: 6px;
+    left: 4px;
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 3px;
+    background: var(--showa-ink);
+    color: var(--showa-paper);
+    font: 700 19px/1 var(--font-game);
+}
+#play-hud[data-mode="world"] .done .bhb-num { background: #515d55 !important; }
+#play-hud[data-mode="world"] .bhb-badge {
+    top: 3px;
+    left: 38px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+#play-hud[data-mode="world"] .bhb-streak {
+    top: 6px;
+    right: 3px;
+    padding: 2px 3px;
+    border: 0;
+    border-radius: 3px;
+    background: #6f2d24;
+    color: var(--showa-paper);
+    box-shadow: none;
+    font: 700 16px/1 var(--font-game);
+}
+#play-hud[data-mode="world"] .bhb-score {
+    color: var(--showa-ink);
+    font-size: 54px;
+    line-height: 1;
+}
+#play-hud[data-mode="world"] .done .bhb-score { color: #43524d !important; }
+#play-hud[data-mode="world"] .done .bhb-badge,
+#play-hud[data-mode="world"] .done .bhb-streak {
+    filter: saturate(.35);
 }
 #play-hud[data-mode="world"] #battle-phase-pill:not(.hidden) {
     flex: 0 0 40px;
