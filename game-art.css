@@ -78,7 +78,7 @@ html[lang="zh-TW"] {
     }
 
     #intro-screen.intro-entering :is(#intro-ranking-btn, #intro-settings-btn, #intro-skin-btn, #intro-help-btn,
-        #intro-profile-pill, #battle-quick-main-btn, #start-btn-id, #battle-friend-btn, #intro-ticket-pill, #test-start-row) {
+        #intro-profile-pill, #battle-quick-main-btn, #start-btn-id, #battle-friend-btn, #intro-ticket-pill) {
         animation: intro-item-in 230ms var(--intro-entry-delay, 0ms) both;
     }
 
@@ -90,7 +90,7 @@ html[lang="zh-TW"] {
     #battle-quick-main-btn { --intro-entry-delay: 110ms; }
     #start-btn-id { --intro-entry-delay: 140ms; --intro-entry-x: -55px; --intro-entry-angle: -3deg; }
     #battle-friend-btn { --intro-entry-delay: 160ms; --intro-entry-x: 55px; --intro-entry-angle: 3deg; }
-    #intro-ticket-pill, #test-start-row { --intro-entry-delay: 185ms; }
+    #intro-ticket-pill { --intro-entry-delay: 185ms; }
 
     .intro-bubble-untyped { opacity: 0; }
 }
@@ -1749,21 +1749,6 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     #battle-quick-main-btn.w8-unlocking .w8-padlock::before {
         animation: none;
     }
-}
-#settings-test-reset-btn {
-    width: 100%;
-    min-height: 78px;
-    padding: 12px 14px;
-    border: 4px solid var(--showa-ink);
-    border-radius: 12px;
-    background: var(--showa-cream);
-    color: var(--showa-red);
-    box-shadow: 0 5px 0 var(--showa-ink);
-    font: inherit;
-    font-size: 25px;
-    font-weight: 900;
-    cursor: pointer;
-    touch-action: manipulation;
 }
 
 /* This strip shares the canvas board's top offset. */

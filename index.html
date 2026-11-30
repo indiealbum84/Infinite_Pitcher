@@ -2099,42 +2099,6 @@
             z-index: 10;
         }
 
-        /* 테스트 시작 번호 선택 */
-        #test-start-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 14px;
-            align-items: center;
-            justify-content: center;
-        }
-
-        #test-num-row {
-            display: flex;
-            gap: 6px;
-        }
-
-        .test-sel-btn {
-            background: #fff7c7;
-            color: var(--palette-ink);
-            border: 2px solid #000000;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 900;
-            padding: 7px 18px;
-            cursor: pointer;
-            font-family: var(--font-game);
-            transition: all 0.15s;
-            box-shadow: 0 3px 0 var(--palette-blue);
-        }
-
-        .test-sel-btn.active {
-            background: var(--palette-purple);
-            color: #ffffff;
-            border-color: #000000;
-            box-shadow: 0 3px 0 var(--palette-yellow);
-        }
-
         /* 1080x1920 layout pass for non-gameplay screens */
         .screen {
             padding: 56px;
@@ -2223,23 +2187,6 @@
         #intro-screen #start-btn-id:active,
         #intro-screen #battle-btn:active {
             box-shadow: 0 6px 0 var(--palette-pink), 0 6px 0 6px #000000;
-        }
-
-        #test-start-row {
-            gap: 22px;
-            margin-top: 39px;
-        }
-
-        #test-num-row {
-            gap: 17px !important;
-        }
-
-        .test-sel-btn {
-            border-width: 6px;
-            border-radius: 28px;
-            font-size: 39px;
-            padding: 19px 50px;
-            box-shadow: 0 8px 0 var(--palette-blue);
         }
 
         #intro-ranking-btn {
@@ -3987,16 +3934,6 @@
                     <button type="button" id="battle-friend-btn" class="start-btn" onclick="openFriendBattleScreen()">フレンド特訓</button>
                 </div>
                 <button type="button" id="intro-ticket-pill" class="ticket-status-pill" onclick="openPlayGateModal(null)">プレイ・購入情報</button>
-                <div id="test-start-row">
-                    <button class="test-sel-btn" id="test-btn" onclick="selectTestMode()">TEST</button>
-                    <div id="test-num-row" style="display:none;gap:6px;align-items:center;">
-                        <button class="test-sel-btn active" id="test-num-1"   onclick="setTestStart(1)">1</button>
-                        <button class="test-sel-btn"        id="test-num-30"  onclick="setTestStart(30)">30</button>
-                        <button class="test-sel-btn"        id="test-num-100" onclick="setTestStart(100)">100</button>
-                        <button class="test-sel-btn"        id="test-num-200" onclick="setTestStart(200)">200</button>
-                        <button class="test-sel-btn"        id="test-num-300" onclick="setTestStart(300)">300</button>
-                    </div>
-                </div>
             </div>
         </div>
         <div id="title-scenery" aria-hidden="true"><div class="title-baseball"></div></div>
@@ -4072,7 +4009,6 @@
                             <a class="settings-account-btn switch" id="settings-privacy-link" href="./privacy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">🔒 개인정보처리방침</a>
                         </div>
                     </div>
-                    <button type="button" id="settings-test-reset-btn" onclick="resetMyLocalDataForTest()">🧪 [TEST] 내 데이터 초기화</button>
                 </div>
                 <footer class="comic-popup-actions">
                     <button type="button" class="comic-popup-action primary" id="settings-close-btn" onclick="closeSettingsModal()">확인</button>
@@ -4182,7 +4118,6 @@
                     </button>
                     <button type="button" id="play-gate-close-btn" class="comic-popup-action primary play-gate-confirm" onclick="closePlayGateModal()" hidden>확인</button>
                     <div id="play-gate-sub-actions" class="play-gate-links" hidden>
-                        <button type="button" id="play-gate-test-free-btn" onclick="skipAdForTest()" hidden>🛠️ 무료 테스트 플레이</button>
                         <button type="button" id="play-gate-restore-btn" onclick="restoreRemoveAdsPurchase()">구매 복원</button>
                     </div>
                 </div>
@@ -6104,19 +6039,6 @@
                 };
                 privacyLink.innerText = privacyLabelMap[lang] || privacyLabelMap.en;
             }
-            const resetBtn = document.getElementById('settings-test-reset-btn');
-            if (resetBtn) {
-                const enabled = typeof SETTINGS_TEST_RESET_ENABLED === 'undefined' || Boolean(SETTINGS_TEST_RESET_ENABLED);
-                resetBtn.style.display = enabled ? '' : 'none';
-                const resetLabelMap = {
-                    ko: '🧪 [TEST] 내 데이터 초기화',
-                    en: '🧪 [TEST] Reset My Data',
-                    ja: '🧪 [TEST] データ初期化',
-                    'zh-TW': '🧪 [TEST] 重置我的資料',
-                    es: '🧪 [TEST] Reiniciar mis datos'
-                };
-                resetBtn.innerText = resetLabelMap[lang] || resetLabelMap.en;
-            }
             if (badgeEl && descEl && actionsEl) {
                 if (isLinked) {
                     let prov = 'Cloud';
@@ -6222,54 +6144,6 @@
             const url = `${SUPPORT_FORM_BASE_URL}?${params.toString()}`;
             const win = window.open(url, '_blank', 'noopener,noreferrer');
             if (!win) window.location.href = url;
-        }
-
-        async function resetMyLocalDataForTest() {
-            if (typeof SETTINGS_TEST_RESET_ENABLED !== 'undefined' && !SETTINGS_TEST_RESET_ENABLED) return;
-            playSfx('click', 0.7);
-            triggerHaptic('light');
-            const lang = currentLang || 'ko';
-            const confirmMap = {
-                ko: '현재 기기의 모든 게임 데이터\n(이름 · 최고기록 · 레이팅 · 컬렉션)를\n초기화하고 새로 시작할까요?',
-                en: 'Reset all local game data\n(name, best score, rating, collection)\nand restart?',
-                ja: '端末のすべてのゲームデータ\n（名前・最高記録・レート・コレクション）を\n初期化して新しく始めますか？',
-                'zh-TW': '確定要重置此裝置的所有遊戲資料\n（名稱・最高分・積分・收藏）\n並重新開始嗎？',
-                es: '¿Reiniciar todos los datos locales\n(nombre, récord, rating, colección)\ny empezar de nuevo?'
-            };
-            if (!await showGameDialog('confirm', confirmMap[lang] || confirmMap.en)) return;
-            try {
-                if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
-                    await firebase.auth().signOut().catch(() => {});
-                }
-                if (typeof ensureFirebaseAuth === 'function') ensureFirebaseAuth();
-            } catch (e) {}
-            try {
-                const social = typeof getSocialLoginPlugin === 'function' ? getSocialLoginPlugin() : null;
-                if (social && typeof social.logout === 'function') {
-                    await social.logout({ provider: 'google' }).catch(() => {});
-                }
-            } catch (e) {}
-            try {
-                const keysToRemove = [];
-                for (let i = 0; i < localStorage.length; i++) {
-                    const k = localStorage.key(i);
-                    if (k && (k.startsWith('infinitePitcher') || k.startsWith('infinite_pitcher'))) {
-                        if (k === SHARED_BOT_LOCAL_STORAGE_KEY) continue; // 공용 1,000명 봇 데이터는 유지
-                        keysToRemove.push(k);
-                    }
-                }
-                keysToRemove.forEach(k => localStorage.removeItem(k));
-                const freshKey = 'acct_local_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
-                localStorage.setItem(ACCOUNT_KEY_STORAGE, freshKey);
-            } catch (e) {}
-            try {
-                sessionStorage.clear();
-            } catch (e) {}
-            closeSettingsModal();
-            if (typeof updateIntroProfilePillUI === 'function') updateIntroProfilePillUI();
-            if (typeof updateWorld8BattleLockUI === 'function') updateWorld8BattleLockUI();
-            if (typeof updatePlayTicketStatusUI === 'function') updatePlayTicketStatusUI();
-            location.reload();
         }
 
         function handleSettingsCloudSyncNow() {
@@ -6553,51 +6427,9 @@
         const scoreEl = document.getElementById('score');
         const finalScoreEl = document.getElementById('final-score-val');
 
-        // 테스트 모드는 코드만 보관하고 기본적으로 비활성화한다.
-        // 나중에 복구할 때 이 값을 true로 바꾸면 메뉴와 실행 경로가 다시 열린다.
-        const TEST_MODE_ENABLED = true;
-        // 설정 모달 내 [TEST] 내 데이터 초기화 버튼 노출 여부 (출시 직전 false로 변경하면 버튼과 동작이 즉시 숨김/비활성화됨)
-        const SETTINGS_TEST_RESET_ENABLED = true;
         // 8인 배틀 랭킹(TOP 1000)에 봇 점수 노출 여부
         // (현재 테스트 단계: false로 숨김 → 출시 직후 초반: true로 켜서 랭킹 활성화 → 실제 유저 충분히 확보 후: 다시 false로 변경)
         const SHOW_BOTS_IN_BATTLE_RANKING = false;
-        let testMode = false;
-        let testStartNum = 1;
-
-        function applyTestModeAvailability() {
-            const resetBtn = document.getElementById('settings-test-reset-btn');
-            if (resetBtn) resetBtn.style.display = SETTINGS_TEST_RESET_ENABLED ? '' : 'none';
-            const testRow = document.getElementById('test-start-row');
-            if (!testRow) return;
-            testRow.style.display = TEST_MODE_ENABLED ? 'flex' : 'none';
-            if (!TEST_MODE_ENABLED) {
-                testMode = false;
-                testStartNum = 1;
-            }
-        }
-
-        function selectTestMode() {
-            if (!TEST_MODE_ENABLED) return;
-            testMode = !testMode;
-            document.getElementById('test-btn').classList.toggle('active', testMode);
-            const numRow = document.getElementById('test-num-row');
-            numRow.style.display = testMode ? 'flex' : 'none';
-            if (!testMode) testStartNum = 1;
-            const battleBtn = document.getElementById('battle-btn');
-            battleBtn.disabled = testMode;
-            battleBtn.style.opacity = testMode ? '0.3' : '1';
-            battleBtn.style.pointerEvents = testMode ? 'none' : '';
-        }
-
-        function setTestStart(n) {
-            if (!TEST_MODE_ENABLED) return;
-            testStartNum = n;
-            [1, 30, 100, 200, 300].forEach(v => {
-                document.getElementById('test-num-' + v).classList.toggle('active', v === n);
-            });
-        }
-
-        applyTestModeAvailability();
 
         function startSoloPractice() {
             if (gameState !== 'INTRO') return;
@@ -6665,15 +6497,6 @@
             if (n < 531) return 600;
             if (n < 631) return 500;
             return 400;
-        }
-
-        function getTestMoveFactor(n) {
-            if (n < 31)  return 0.18;
-            if (n < 131) return 0.26;
-            if (n < 231) return 0.34;
-            if (n < 331) return 0.42;
-            if (n < 431) return 0.50;
-            return 0.58;
         }
 
         let player = { x: 0, y: 0, width: 60, height: 80 };
@@ -6917,7 +6740,6 @@
                 proceedFromDeathFreeze();
                 return;
             }
-            if (testMode) return;
             if (gameState !== 'PLAYING' && gameState !== 'COUNTDOWN') return;
             isDragging = true;
             const rect = canvas.getBoundingClientRect();
@@ -6927,7 +6749,6 @@
         }
 
         function handleMove(clientX) {
-            if (testMode) return;
             if (!isDragging) return;
             if (gameState !== 'PLAYING' && gameState !== 'COUNTDOWN') return;
             updatePlayerPosition(clientX);
@@ -7329,7 +7150,7 @@
             return langPack[Math.floor(Math.random() * langPack.length)] || '';
         }
 
-        function startCountdown(skipToNum) {
+        function startCountdown() {
             gameSessionId++;
             if (typeof hideDeathFreezeBanner === 'function') hideDeathFreezeBanner();
             consumePlayTicket(battleMode ? 'battle' : 'solo');
@@ -7463,7 +7284,6 @@
                     gameState = 'PLAYING';
                     sessionPlayStartedAt = performance.now();
                     lastPitchTime = performance.now();
-                    if (TEST_MODE_ENABLED && skipToNum && skipToNum > 1) testSkipTo(skipToNum);
                 }
             };
 
@@ -7486,77 +7306,7 @@
                 openPlayGateModal(() => startGame(), 'solo');
                 return;
             }
-            startCountdown(TEST_MODE_ENABLED && testMode && testStartNum > 1 ? testStartNum : null);
-        }
-
-        function getTestStartScore(n, targetNumber) {
-            if (n === 100) return 93;
-            if (n === 200) return 174;
-            if (n === 300) return 255;
-            return targetNumber;
-        }
-
-        // 테스트용: 실제로 n번 직전까지 진행한 상태에서 시작
-        function testSkipTo(n) {
-            if (!TEST_MODE_ENABLED) return;
-            if (gameState !== 'PLAYING') return;
-            const targetNumber = n - 1;
-            const testScore = getTestStartScore(n, targetNumber);
-            const blockHeight = getBlockHeight();
-            const rowsCleared = Math.floor(targetNumber / 10);
-            const firstVisibleRowStart = rowsCleared * 10 + 1;
-
-            // 상태 초기화 후 재구성
-            balls = [];
-            destroyedNumbers = new Set();
-            for (let i = 1; i <= targetNumber; i++) destroyedNumbers.add(i);
-
-            nextExpectedNumber = n;
-            score = testScore;
-            fireballCharging    = false;
-            fireballActive      = false;
-            fireballColumn      = -1;
-            const mirrorballResolved = testScore > MIRRORBALL_TRIGGER_SCORE;
-            mirrorballActive    = mirrorballResolved;
-            mirrorballCharging  = false;
-            mirrorballShotPending = false;
-            mirrorballDoneCount = mirrorballResolved ? 1 : 0;
-            mirrorWaveStart     = 0;
-            stripeballActive    = n > STRIPEBALL_TRIGGER_NUMBER;
-            stripeballCharging  = false;
-            stripeballShotPending = false;
-            stripeballTriggered = n > STRIPEBALL_TRIGGER_NUMBER;
-            stripeWaveStart     = 0;
-            flashballCharging   = false;
-            flashballShotPending = false;
-            setPitcherThrowing(false);
-            stopFlashball();
-            if (n > FLASHBALL_TRIGGER_NUMBER) {
-                flashballTriggered = true;
-                startFlashballBlink();
-            } else {
-                flashballTriggered = false;
-            }
-
-            // 실제로 target까지 진행한 것처럼 현재 줄부터 10줄을 배치한다.
-            blocks = [];
-            for (let r = 0; r < 10; r++) {
-                const logicalRow = rowsCleared + r;
-                const row = createRow(firstVisibleRowStart + r * 10);
-                row.forEach(b => {
-                    b.y = getBoardRowY(logicalRow);
-                    b.active = b.num > targetNumber;
-                });
-                blocks.push(...row);
-            }
-
-            targetScrollY = rowsCleared * blockHeight;
-            scrollY = targetScrollY;
-
-            updateUI();
-            scheduleMirrorballIfNeeded();
-            scheduleStripeballIfNeeded();
-            scheduleFlashballIfNeeded();
+            startCountdown();
         }
 
         function pausePlayTimer() {
@@ -8264,7 +8014,6 @@
             confirm.textContent = pack.unlockConfirmBtn || textFor('settingsClose');
             panel.querySelector('#play-gate-sub-actions').hidden = !canOffer;
             panel.querySelector('#play-gate-restore-btn').textContent = textFor('playGateRestoreBtn');
-            panel.querySelector('#play-gate-test-free-btn').hidden = !TEST_MODE_ENABLED || !exhausted;
             showComicPopup('play-gate-screen');
         }
 
@@ -8285,12 +8034,6 @@
             pendingPlayGateCallback = callback;
             const needsAd = callback && !canPlayWithoutAd(pendingPlayGateMode);
             renderPlayGate(purchased ? 'paid' : needsAd ? pendingPlayGateMode : 'info');
-        }
-
-        function skipAdForTest() {
-            const cb = pendingPlayGateCallback;
-            closePlayGateModal();
-            if (typeof cb === 'function') cb();
         }
 
         function closePlayGateModal() {
@@ -8556,34 +8299,6 @@
             } else {
                 showGameNotice(textFor('alertRestoreNone'));
             }
-        }
-
-        function recoverTestPitch(ballIndex, ball) {
-            if (!testMode) return false;
-
-            if (ball && ball.isFireball) {
-                fireballActive = false;
-                fireballCharging = false;
-            }
-            if (ball && ball.isMirrorBall) {
-                mirrorballCharging = false;
-                mirrorballShotPending = true;
-            }
-            if (ball && ball.isStripeBall) {
-                stripeballCharging = false;
-                stripeballShotPending = true;
-            }
-            if (ball && ball.isFlashBall) {
-                flashballCharging = false;
-                flashballShotPending = true;
-            }
-            if (ballIndex >= 0 && balls[ballIndex] === ball) {
-                balls.splice(ballIndex, 1);
-            }
-            setPitcherThrowing(false);
-            lastPitchTime = performance.now() - getPitchInterval(nextExpectedNumber);
-            updateUI();
-            return true;
         }
 
         function updateUI() {
@@ -9083,17 +8798,6 @@
         function update(timestamp) {
             if (gameState !== 'PLAYING' || exitConfirmPaused || isPageInactive || document.visibilityState === 'hidden') return;
 
-            // 테스트 모드: nextExpectedNumber 블록 위치로 자동 이동
-            if (testMode) {
-                const targetBlk = blocks.find(b => b.active && b.num === nextExpectedNumber);
-                if (targetBlk) {
-                    const targetX = targetBlk.x + targetBlk.size / 2;
-                    const diff = targetX - player.x;
-                    player.x += diff * getTestMoveFactor(nextExpectedNumber); // 투구 속도에 맞춰 자동 이동
-                    player.x = Math.max(scalePx(16), Math.min(width - scalePx(16), player.x));
-                }
-            }
-
             // Auto Pitching — 차징 중이거나 파이어볼 비행 중이면 투구 차단
             const currentPitchInterval = getPitchInterval(nextExpectedNumber);
             if (!fireballCharging && !fireballActive && !mirrorballCharging && !stripeballCharging && !flashballCharging && timestamp - lastPitchTime > currentPitchInterval) {
@@ -9147,10 +8851,6 @@
 
                         if (!b.activated) {
                             if (blk.num !== nextExpectedNumber) {
-                                if (recoverTestPitch(i, b)) {
-                                    spliced = true;
-                                    break;
-                                }
                                 gameOver(b, blk);
                                 spliced = true;
                                 break;
@@ -9158,7 +8858,7 @@
                             b.activated = true;
                             blk.active = false;
                             score++;
-                            if (!battleMode && !testMode && b.fireballStart === 31 && !isSoloFireballUnlocked()) {
+                            if (!battleMode && b.fireballStart === 31 && !isSoloFireballUnlocked()) {
                                 justUnlockedFireballThisRun = true;
                                 unlockSoloFireball();
                             }
@@ -9186,7 +8886,6 @@
                         balls.splice(i, 1);
                         fireballActive = false;
                         if (!b.activated) {
-                            if (recoverTestPitch(-1, b)) return;
                             gameOver(b, null);
                             return;
                         }
@@ -9230,7 +8929,6 @@
                                 startFlashballRevealDelay();
                             }
                         } else {
-                            if (recoverTestPitch(i, b)) continue;
                             gameOver(b, bestBlk);
                             return;
                         }
@@ -9244,7 +8942,6 @@
                             lastPitchTime = performance.now();
                         }
                         balls.splice(i, 1);
-                        if (recoverTestPitch(-1, b)) continue;
                         gameOver(b, null);
                         return;
                     }
@@ -14139,10 +13836,6 @@
         }
 
         function startWorld8Battle() {
-            if (testMode) {
-                showGameNotice(textFor('alertTestBattle'));
-                return;
-            }
             if (!isWorld8BattleUnlocked()) {
                 const best = typeof getPersonalBestScore === 'function' ? getPersonalBestScore() : 0;
                 showGameNotice(textFor('alertWorld8Locked')(best));
@@ -14184,10 +13877,6 @@
         }
 
         function openFriendBattleScreen() {
-            if (testMode) {
-                showGameNotice(textFor('alertTestBattle'));
-                return;
-            }
             if (!canPlayWithoutAd('battle')) {
                 openPlayGateModal(() => openFriendBattleScreen(), 'battle');
                 return;
