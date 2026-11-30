@@ -11437,7 +11437,10 @@
         const MIN_BATTLE_RATING = 600;
         const MASTER_LEAGUE_THRESHOLD = 1200;
 
-        // 제로섬 승점 배분표 (1위 +20, 2위 +12, 3위 +6, 4위 +1, 5위 -1, 6위 -6, 7위 -12, 8위 -20)
+        // 구간별 승점 배분표
+        // ~1,499 PT: 1위 +20 / 2위 +12 / 3위 +6 / 4위 +1 / 5위 -1 / 6위 -6 / 7위 -12 / 8위 -20
+        // 1,500~1,999 PT: 1위 +15 / 2위 +9 / 3위 +4 / 4위 +1 / 5위 -2 / 6위 -7 / 7위 -13 / 8위 -20
+        // 2,000+ PT: 1위 +10 / 2위 +6 / 3위 +2 / 4위 0 / 5위 -3 / 6위 -8 / 7위 -14 / 8위 -20
         const BATTLE_RANK_DELTAS = {
             1: 20,
             2: 12,
@@ -11448,6 +11451,34 @@
             7: -12,
             8: -20
         };
+        const BATTLE_RANK_DELTAS_1500 = {
+            1: 15,
+            2: 9,
+            3: 4,
+            4: 1,
+            5: -2,
+            6: -7,
+            7: -13,
+            8: -20
+        };
+        const BATTLE_RANK_DELTAS_2000 = {
+            1: 10,
+            2: 6,
+            3: 2,
+            4: 0,
+            5: -3,
+            6: -8,
+            7: -14,
+            8: -20
+        };
+
+        function getBattleRankDelta(rank, rating = DEFAULT_BATTLE_RATING) {
+            const r = Number(rating) || DEFAULT_BATTLE_RATING;
+            const table = r >= 2000
+                ? BATTLE_RANK_DELTAS_2000
+                : (r >= 1500 ? BATTLE_RANK_DELTAS_1500 : BATTLE_RANK_DELTAS);
+            return table[rank] !== undefined ? table[rank] : 0;
+        }
 
         let currentBattleLeague = 'standard';
         let battleRatingProcessed = false;
@@ -12341,7 +12372,7 @@
                 if (isNaN(idx) || idx < 0 || idx >= 1000) return;
                 const cur = getBotLiveRecord(idx);
                 const rank = Number(botPlayer.rank || 8);
-                const rawDelta = BATTLE_RANK_DELTAS[rank] !== undefined ? BATTLE_RANK_DELTAS[rank] : 0;
+                const rawDelta = getBattleRankDelta(rank, cur.rating);
                 const nextMatches = cur.matches + 1;
                 // 봇도 첫 10판은 감점 면제 (오르는 점수만 반영)
                 const effectiveDelta = (nextMatches <= ROOKIE_SHIELD_MATCHES && rawDelta < 0) ? 0 : rawDelta;
@@ -13205,15 +13236,40 @@
             const myStats = typeof getBattleStats === 'function' ? getBattleStats() : { matches: 0, wins: 0 };
             const myMatches = Number(myStats.matches || 0);
             const myRating = typeof getBattleRating === 'function' ? getBattleRating() : DEFAULT_BATTLE_RATING;
-            const isNewcomerProtected = (activeLeague !== 'master' && myMatches <= 3);
-            const isBeginnerShieldTier = (activeLeague !== 'master' && (myMatches <= ROOKIE_SHIELD_MATCHES || myRating <= 1040));
+            const mySoloBest = typeof getPersonalBestScore === 'function' ? getPersonalBestScore() : 0;
+            const myStreak = typeof getBattleStreak === 'function' ? getBattleStreak() : 0;
+            const isHotStreak = myStreak >= 5;
+            const skipEasyProtection = mySoloBest >= 80 || isHotStreak;
 
-            const lobbyRoll = Math.random();
-            const lobbyDifficulty = isNewcomerProtected
-                ? 'easy'
-                : (isBeginnerShieldTier
-                    ? (lobbyRoll < 0.55 ? 'easy' : 'normal')
-                    : (lobbyRoll < 0.30 ? 'easy' : (lobbyRoll < 0.80 ? 'normal' : 'hard')));
+            const isNewcomerProtected = (activeLeague !== 'master' && myMatches <= 3 && !skipEasyProtection);
+            const isBeginnerShieldTier = (activeLeague !== 'master' && !skipEasyProtection && (myMatches <= ROOKIE_SHIELD_MATCHES || myRating <= 1040));
+
+            let lobbyRoll = Math.random();
+            if (isHotStreak) lobbyRoll = Math.min(0.999, lobbyRoll + 0.30);
+
+            let lobbyDifficulty;
+            if (activeLeague === 'master') {
+                if (myRating >= 2000) {
+                    lobbyDifficulty = lobbyRoll < 0.25 ? 'normal' : 'hard';
+                } else if (myRating >= 1500) {
+                    lobbyDifficulty = lobbyRoll < 0.45 ? 'normal' : 'hard';
+                } else {
+                    lobbyDifficulty = lobbyRoll < 0.10 ? 'easy' : (lobbyRoll < 0.70 ? 'normal' : 'hard');
+                }
+            } else if (isNewcomerProtected) {
+                lobbyDifficulty = 'easy';
+            } else if (isBeginnerShieldTier || myRating <= 1080) {
+                lobbyDifficulty = lobbyRoll < 0.55 ? 'easy' : 'normal';
+            } else if (myRating <= 1150) {
+                lobbyDifficulty = lobbyRoll < 0.15 ? 'easy' : (lobbyRoll < 0.75 ? 'normal' : 'hard');
+            } else {
+                // 1,151 ~ 1,200 PT: 마스터 승급 관문 구간 (easy 제거)
+                lobbyDifficulty = lobbyRoll < 0.55 ? 'normal' : 'hard';
+            }
+
+            if (isHotStreak && lobbyDifficulty === 'easy') {
+                lobbyDifficulty = 'normal';
+            }
 
             let neededAce, neededRookie, neededSolid;
             if (isNewcomerProtected) {
@@ -13233,7 +13289,19 @@
                 neededRookie = Math.max(1, Math.round(count * 0.30));
                 neededSolid = count - neededAce - neededRookie;
             }
-            if (neededSolid < 0) neededSolid = 0;
+
+            // 승급 관문(1,151~1,200) 및 마스터 1,500+ 이상에서는 최소 2명의 에이스 수문장 보장
+            if (activeLeague === 'master') {
+                if (myRating >= 2000) neededAce = Math.max(neededAce, Math.min(count, 3));
+                else if (myRating >= 1500) neededAce = Math.max(neededAce, Math.min(count, 2));
+            } else if (myRating >= 1151) {
+                neededAce = Math.max(neededAce, Math.min(count, 2));
+            }
+            if (isHotStreak) {
+                neededAce = Math.min(count, neededAce + 1);
+            }
+            neededRookie = Math.min(neededRookie, Math.max(0, count - neededAce));
+            neededSolid = Math.max(0, count - neededAce - neededRookie);
 
             const selectedIndices = [];
             let rIdx = 0, sIdx = 0, aIdx = 0;
@@ -13257,24 +13325,31 @@
 
             shuffleArray(selectedIndices);
 
+            let aceSpawnedCount = 0;
             const createBotInstance = (botTemplate, botSlotIndex) => {
                 const isMaster = (activeLeague === 'master');
                 const tier = botTemplate.tier; // 0: 루키, 1: 중수, 2: 에이스
+                const isGatekeeperAce = (tier === 2 && aceSpawnedCount < 2);
+                if (tier === 2) aceSpawnedCount++;
 
                 const conditionRoll = Math.random();
-                const isUpset = (conditionRoll < 0.18);
-                const isHotHand = (conditionRoll > 0.85);
+                const isUpset = (conditionRoll < (isHotStreak ? 0.12 : 0.18));
+                const isHotHand = (conditionRoll > (isHotStreak && tier >= 1 ? 0.72 : 0.85));
 
                 let targetScore;
                 if (isMaster) {
+                    const masterBoost = myRating >= 2000 ? 36 : (myRating >= 1500 ? 20 : 0);
+                    const gatekeeperBoost = isGatekeeperAce
+                        ? (myRating >= 2000 ? 18 : (myRating >= 1500 ? 12 : 6))
+                        : 0;
                     if (tier === 0) {
-                        const base = (lobbyDifficulty === 'easy' ? 40 : (lobbyDifficulty === 'hard' ? 56 : 48));
+                        const base = (lobbyDifficulty === 'easy' ? 40 : (lobbyDifficulty === 'hard' ? 56 : 48)) + Math.round(masterBoost * 0.4);
                         targetScore = Math.max(28, Math.round(base + (Math.random() * 14 - 7) + (isHotHand ? 12 : (isUpset ? -12 : 0))));
                     } else if (tier === 1) {
-                        const base = (lobbyDifficulty === 'easy' ? 54 : (lobbyDifficulty === 'hard' ? 84 : 68));
+                        const base = (lobbyDifficulty === 'easy' ? 54 : (lobbyDifficulty === 'hard' ? 84 : 68)) + Math.round(masterBoost * 0.75);
                         targetScore = Math.max(42, Math.round(base + (Math.random() * 20 - 10) + (isHotHand ? 16 : (isUpset ? -16 : 0))));
                     } else {
-                        const base = (lobbyDifficulty === 'easy' ? 62 : (lobbyDifficulty === 'hard' ? 112 : 86));
+                        const base = (lobbyDifficulty === 'easy' ? 62 : (lobbyDifficulty === 'hard' ? 112 : 86)) + masterBoost + gatekeeperBoost;
                         targetScore = Math.max(50, Math.round(base + (Math.random() * 24 - 12) + (isHotHand ? 20 : (isUpset ? -22 : 0))));
                     }
                 } else if (isNewcomerProtected) {
@@ -15205,7 +15280,7 @@
             const prevRating = getBattleRating();
             const playedMatches = Math.max(1, Number((typeof getBattleStats === 'function' ? getBattleStats().matches : 1) || 1));
             const rookieShieldActive = !options.ignoreRookieShield && playedMatches <= ROOKIE_SHIELD_MATCHES;
-            const rawDelta = BATTLE_RANK_DELTAS[rank] !== undefined ? BATTLE_RANK_DELTAS[rank] : 0;
+            const rawDelta = getBattleRankDelta(rank, prevRating);
             const delta = (rookieShieldActive && rawDelta < 0) ? 0 : rawDelta;
             const newRating = saveBattleRating(prevRating + delta);
             const actualDelta = newRating - prevRating;
