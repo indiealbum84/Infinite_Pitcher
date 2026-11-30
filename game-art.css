@@ -1821,8 +1821,12 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     border: 0;
     background: transparent;
     backdrop-filter: none;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: flex-start;
+}
+#play-hud[data-mode="friend"] #battle-hud {
+    flex: 1 1 auto;
+    width: auto;
 }
 #play-hud .battle-hud-box {
     flex: 0 0 calc((100% - 7 * 8px) / 8);
