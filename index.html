@@ -3816,7 +3816,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=title-pitcher-cards">
+    <link rel="stylesheet" href="./game-art.css?v=title-pitcher-battle-art">
 
 </head>
 
@@ -3999,7 +3999,7 @@
             function showTitlePitcher() {
                 const scene = document.getElementById('title-scenery');
                 if (titlePitcher === '1') scene.style.removeProperty('--title-pitcher-scene');
-                else scene.style.setProperty('--title-pitcher-scene', `url('./images/title-pitchers/${titlePitcher}-overlay.webp')`);
+                else scene.style.setProperty('--title-pitcher-scene', `url('./images/title-pitchers/${titlePitcher}-overlay.webp?v=roster')`);
             }
             showTitlePitcher();
         </script>
@@ -5714,12 +5714,22 @@
             modal.querySelector('h3').textContent = copy.heading;
             modal.querySelector('.comic-popup-close').setAttribute('aria-label', comicPopupCopy().close);
             const grid = document.getElementById('title-pitcher-grid');
-            grid.innerHTML = TITLE_PITCHER_IDS.map(id => `
+            const strips = [
+                { image: 'roster-first', ids: TITLE_PITCHER_IDS.slice(0, 4), top: [0, 29.8, 53.2, 76.7, 100], bottom: [0, 19.8, 46.4, 73.2, 100] },
+                { image: 'roster-second', ids: TITLE_PITCHER_IDS.slice(4), top: [0, 26.8, 53.7, 80.5, 100], bottom: [0, 23.5, 47, 70.5, 100] }
+            ];
+            const card = (id, slot, top, bottom) => `
                 <button type="button" class="title-pitcher-choice" aria-label="${id === '1' ? copy.starter : copy.option(id)}"
+                    style="--top-left:${top[slot]}%;--top-right:${top[slot + 1]}%;--bottom-left:${bottom[slot]}%;--bottom-right:${bottom[slot + 1]}%"
                     aria-pressed="${titlePitcher === id}" onclick="selectTitlePitcher('${id}')">
-                    <img src="./images/title-pitchers/${id}-card.webp" width="762" height="254" alt="" draggable="false">
                     ${titlePitcher === id ? '<span class="title-pitcher-selected" aria-hidden="true">✓</span>' : ''}
                 </button>
+            `;
+            grid.innerHTML = strips.map(({ image, ids, top, bottom }) => `
+                <div class="title-pitcher-strip">
+                    <img src="./images/title-pitchers/${image}.webp" width="800" height="534" alt="" draggable="false">
+                    ${ids.map((id, slot) => card(id, slot, top, bottom)).join('')}
+                </div>
             `).join('');
             showComicPopup(modal.id, '[aria-pressed="true"]');
             grid.querySelector('[aria-pressed="true"]').scrollIntoView({ block: 'nearest' });
