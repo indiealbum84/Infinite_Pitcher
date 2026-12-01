@@ -15184,7 +15184,7 @@
                         : ptDelta < 0
                             ? `<em class="bsc-pt-delta down">- ${Math.abs(ptDelta)}</em>`
                             : `<em class="bsc-pt-delta even">± 0</em>`;
-                const ptMarkup = `<span class="bsc-pt"><span class="bsc-pt-val">${displayPt} PT</span>${deltaMarkup}</span>`;
+                const ptMarkup = `<span class="bsc-pt"><span class="bsc-pt-val">${displayPt}<small class="bsc-pt-unit">PT</small></span>${deltaMarkup}</span>`;
                 // Room players carry the streak they had when entering the match.
                 const winStreak = isMe ? getBattleStreak() : Math.max(0, parseInt(player.streak, 10) || 0) + 1;
                 const streak = isEnded && rank === 1 && winStreak >= 2;
@@ -15193,9 +15193,10 @@
                     <strong class="bsc-rank">${place}</strong>
                     <span class="bsc-badge">${renderSkinBadge(skin, { decorative: true })}</span>
                     <div class="bsc-info">
-                        <div class="bsc-head"><strong class="bsc-name" title="${name}">${name}</strong>${ptMarkup}</div>
+                        <strong class="bsc-name" title="${name}">${name}</strong>
                         <span class="bsc-record">${escapeBattleText(state ? `${state} · ${figures}` : figures)}</span>
                     </div>
+                    ${ptMarkup}
                     ${streak ? `<span class="bsc-streak"><span aria-hidden="true">🔥</span> ${copy.streak(winStreak)}</span>` : ''}
                     <strong class="bsc-score">${score}</strong>
                 </li>`;

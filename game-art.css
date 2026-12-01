@@ -3618,7 +3618,7 @@ html[lang="zh-TW"] .friend-entry-caption {
     --result-rank-width: 66px;
     min-height: 116px;
     display: grid;
-    grid-template-columns: var(--result-rank-width) 54px minmax(0, 1fr) auto;
+    grid-template-columns: var(--result-rank-width) 54px minmax(0, 1fr) auto auto;
     align-items: center;
     gap: 0 10px;
     padding: 11px 40px 11px 18px;
@@ -3633,7 +3633,7 @@ html[lang="zh-TW"] #battle-result-screen .battle-score-card {
     --result-rank-width: 90px;
 }
 #battle-result-screen .battle-score-card.has-streak {
-    grid-template-columns: var(--result-rank-width) 54px minmax(0, 1fr) auto auto;
+    grid-template-columns: var(--result-rank-width) 54px minmax(0, 1fr) auto auto auto;
 }
 #battle-result-screen .battle-score-card.live {
     border-color: #5c7a68;
@@ -3695,12 +3695,6 @@ html[lang="zh-TW"] #battle-result-screen .battle-score-card.first {
     object-fit: contain;
 }
 #battle-result-screen .bsc-info { min-width: 0; }
-#battle-result-screen .bsc-head {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    min-width: 0;
-}
 #battle-result-screen :is(.bsc-name, .bsc-record) {
     display: block;
     overflow: hidden;
@@ -3708,23 +3702,32 @@ html[lang="zh-TW"] #battle-result-screen .battle-score-card.first {
     text-overflow: ellipsis;
 }
 #battle-result-screen .bsc-name {
-    flex: 0 1 auto;
-    min-width: 0;
     font-size: 38px;
     line-height: 1.02;
 }
 #battle-result-screen .bsc-pt {
-    flex: 0 0 auto;
+    justify-self: center;
+    align-self: center;
     display: inline-flex;
     align-items: baseline;
-    gap: 6px;
-    font: 800 28px/1 var(--font-game);
+    justify-content: center;
+    gap: 8px;
+    margin-inline: 18px 22px;
+    font: 700 54px/1 var(--font-game);
     font-variant-numeric: tabular-nums;
     color: var(--result-ink);
+    text-align: center;
     white-space: nowrap;
+}
+#battle-result-screen .bsc-pt-unit {
+    margin-inline-start: 4px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--result-accent);
 }
 #battle-result-screen .bsc-pt-delta {
     font-style: normal;
+    font-size: 40px;
     font-weight: 900;
 }
 #battle-result-screen .bsc-pt-delta.up { color: var(--showa-green); }
@@ -3757,7 +3760,9 @@ html[lang="zh-TW"] #battle-result-screen .battle-score-card.first {
     font-size: 56px;
 }
 #battle-result-screen .first .bsc-name { font-size: 53px; }
-#battle-result-screen .first .bsc-pt { font-size: 34px; }
+#battle-result-screen .first .bsc-pt { font-size: 68px; }
+#battle-result-screen .first .bsc-pt-unit { font-size: 26px; }
+#battle-result-screen .first .bsc-pt-delta { font-size: 48px; }
 #battle-result-screen .first .bsc-record { font-size: 35px; }
 #battle-result-screen .first .bsc-score { font-size: 87px; }
 #battle-result-screen .battle-scores:has(> .battle-score-card:nth-child(8)) {
