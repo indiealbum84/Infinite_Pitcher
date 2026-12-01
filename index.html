@@ -3816,7 +3816,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=title-pitcher-battle-art-original">
+    <link rel="stylesheet" href="./game-art.css?v=battle-winner-laurel-unfurl">
 
 </head>
 
@@ -4385,6 +4385,10 @@
             </section>
             <ol class="battle-scores" id="battle-score-list"></ol>
             <button class="leaderboard-btn" onclick="exitBattle()" id="battle-exit-btn" disabled></button>
+        </div>
+        <div id="battle-winner-reveal" class="hidden" aria-hidden="true">
+            <div class="battle-winner-veil"></div>
+            <div class="battle-winner-point"></div>
         </div>
 
         <div id="countdown-screen" class="screen hidden">
@@ -15104,13 +15108,13 @@
 
         const BATTLE_RESULT_COPY = {
             ko: {
-                world: '세계 8인 배틀 결과', friend: '친구 특훈 결과', waitingRank: '확인 중', rank: '확정 순위', tied: '공동 순위', score: '내 점수', rating: '레이팅',
+                world: '세계 8인 배틀 결과', friend: '친구 특훈 결과', waitingRank: '확인 중', rank: '확정 순위', tied: '공동 순위', score: '내 점수', rating: '배틀 레이팅',
                 pending: '결과 확인 중', confirmed: '내 순위 확정', finished: '배틀 종료', friendFinished: '특훈 종료', live: '진행 중', done: '종료',
                 record: (matches, wins) => `${matches}전 · ${wins}승`, me: '나', streak: n => `${n}연승 달성`, unlocked: names => `새 스킨 해금 · ${names}`,
                 shield: (match, max) => `초심자 보호 ${match}/${max}판 · 감점 면제`
             },
             en: {
-                world: 'World 8P Battle Results', friend: 'Friend Practice Results', waitingRank: 'Checking', rank: 'Final Rank', tied: 'Tied Rank', score: 'My Score', rating: 'Rating',
+                world: 'World 8P Battle Results', friend: 'Friend Practice Results', waitingRank: 'Checking', rank: 'Final Rank', tied: 'Tied Rank', score: 'My Score', rating: 'Battle Rating',
                 pending: 'Checking results', confirmed: 'Your rank is final', finished: 'Battle over', friendFinished: 'Practice over', live: 'Playing', done: 'Finished',
                 record: (matches, wins) => `${matches}G · ${wins}W`, me: 'Me', streak: n => `${n} in a row`, unlocked: names => `New skins · ${names}`,
                 shield: (match, max) => `Rookie Shield ${match}/${max} · No rating loss`
@@ -15150,12 +15154,67 @@
             return 1 + activePlayers.filter(other => (Number(other.score) || 0) > score).length;
         }
 
+        const battleRatingCountStarts = new Map();
+        let battleRatingCountFrame = 0;
+        const BATTLE_PT_COUNT_DELAY = 150;
+        const BATTLE_PT_COUNT_DURATION = 760;
+        const BATTLE_PT_LAND_DURATION = 320;
+        let battleWinnerRatingRun = null;
+
+        function battleRatingNumber(playerId, before, after) {
+            const digits = Math.max(String(before).length, String(after).length);
+            return `<span class="bsc-pt-number" style="--pt-digits:${digits}" data-pt-player="${escapeBattleText(playerId)}" data-pt-before="${before}" data-pt-after="${after}">${after}</span>`;
+        }
+
+        function battleRatingChange(delta) {
+            if (delta === null) return '';
+            const direction = delta > 0 ? 'up' : delta < 0 ? 'down' : 'even';
+            const text = delta > 0 ? `+${delta}` : delta < 0 ? `−${Math.abs(delta)}` : '±0';
+            return `<b class="bsc-pt-delta ${direction}">${text}</b>`;
+        }
+
+        function animateBattleRatingCounts(now = performance.now()) {
+            cancelAnimationFrame(battleRatingCountFrame);
+            battleRatingCountFrame = 0;
+            const screen = document.getElementById('battle-result-screen');
+            if (screen.classList.contains('hidden')) return;
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let running = false;
+            for (const number of screen.querySelectorAll('.bsc-pt-number')) {
+                const { ptPlayer, ptBefore, ptAfter } = number.dataset;
+                const before = Number(ptBefore);
+                const after = Number(ptAfter);
+                const key = JSON.stringify([ptPlayer, before, after]);
+                if (!battleRatingCountStarts.has(key)) battleRatingCountStarts.set(key, now);
+                const elapsed = now - battleRatingCountStarts.get(key);
+                const countEnd = BATTLE_PT_COUNT_DELAY + BATTLE_PT_COUNT_DURATION;
+                const animate = !reducedMotion && before !== after && elapsed < countEnd + BATTLE_PT_LAND_DURATION;
+                const progress = animate ? Math.max(0, Math.min(1, (elapsed - BATTLE_PT_COUNT_DELAY) / BATTLE_PT_COUNT_DURATION)) : 1;
+                const value = Math.round(before + (after - before) * (1 - (1 - progress) ** 3));
+                if (number.textContent !== String(value)) number.textContent = value;
+                number.classList.toggle('counting-up', progress < 1 && after > before);
+                number.classList.toggle('counting-down', progress < 1 && after < before);
+                const rating = number.closest('.bsc-pt, #battle-result-rating-pill');
+                // Use the same clock when the room refreshes rows during the reveal.
+                const entrance = animate ? Math.max(0, Math.min(1, (elapsed - 80) / 260)) : 1;
+                const remaining = (1 - entrance) ** 3;
+                const landing = animate ? Math.max(0, (elapsed - countEnd) / BATTLE_PT_LAND_DURATION) : 1;
+                const spring = Math.sin(landing * Math.PI * 2.4) * (1 - landing) ** 1.5;
+                rating.style.setProperty('--pt-chip-opacity', 1 - remaining);
+                rating.style.setProperty('--pt-chip-y', `${Math.sign(after - before) * 42 * remaining}px`);
+                rating.style.setProperty('--pt-chip-scale', 1 - .24 * remaining);
+                rating.style.setProperty('--pt-number-scale', 1 + .34 * spring);
+                running ||= animate;
+            }
+            if (running) battleRatingCountFrame = requestAnimationFrame(animateBattleRatingCounts);
+        }
+
         function renderBattleScoreCards(players, ranks, isEnded, copy, stats) {
             const list = document.getElementById('battle-score-list');
             const markup = players.map(player => {
                 const isMe = player.id === battlePlayerId;
                 const label = getBattlePlayerLabel(player, player.slot - 1);
-                const name = escapeBattleText(isMe ? `${label} · ${copy.me}` : label);
+                const name = escapeBattleText(label);
                 const score = Number(player.score) || 0;
                 const rank = ranks.get(player.id);
                 const live = !isEnded && !player.done;
@@ -15165,39 +15224,36 @@
                 const rating = isMe ? getBattleRating() : Math.max(MIN_BATTLE_RATING, Number(player.rating) || DEFAULT_BATTLE_RATING);
                 const record = isMe ? stats : player;
                 const figures = copy.record(Number(record.matches) || 0, Number(record.wins) || 0);
+                let beforePt = rating;
                 let displayPt = rating;
                 let ptDelta = null;
                 if (isMe && lastBattleResultRatingData && rank > 0) {
+                    beforePt = lastBattleResultRatingData.prevRating;
                     displayPt = lastBattleResultRatingData.newRating;
                     ptDelta = lastBattleResultRatingData.actualDelta;
                 } else if (!isMe && rank > 0) {
                     const rawDelta = getBattleRankDelta(rank, rating);
                     const nextMatches = (Number(player.matches) || 0) + 1;
-                    const effectiveDelta = (nextMatches <= ROOKIE_SHIELD_MATCHES && rawDelta < 0) ? 0 : rawDelta;
+                    const effectiveDelta = (!player.quit && nextMatches <= ROOKIE_SHIELD_MATCHES && rawDelta < 0) ? 0 : rawDelta;
                     displayPt = Math.max(MIN_BATTLE_RATING, Math.min(10000, rating + effectiveDelta));
-                    ptDelta = effectiveDelta;
+                    ptDelta = displayPt - rating;
                 }
-                const deltaMarkup = ptDelta === null
-                    ? ''
-                    : ptDelta > 0
-                        ? `<em class="bsc-pt-delta up">+ ${ptDelta}</em>`
-                        : ptDelta < 0
-                            ? `<em class="bsc-pt-delta down">- ${Math.abs(ptDelta)}</em>`
-                            : `<em class="bsc-pt-delta even">± 0</em>`;
-                const ptMarkup = `<span class="bsc-pt"><span class="bsc-pt-val">${displayPt}<small class="bsc-pt-unit">PT</small></span>${deltaMarkup}</span>`;
+                const ptMarkup = `<span class="bsc-pt"><span class="bsc-pt-val">${battleRatingNumber(player.id, beforePt, displayPt)}<small class="bsc-pt-unit">PT</small></span>${battleRatingChange(ptDelta)}</span>`;
                 // Room players carry the streak they had when entering the match.
                 const winStreak = isMe ? getBattleStreak() : Math.max(0, parseInt(player.streak, 10) || 0) + 1;
-                const streak = isEnded && rank === 1 && winStreak >= 2;
-                return `<li class="battle-score-card${isMe ? ' me' : ''}${live ? ' live' : ''}${rank === 1 ? ' first' : ''}${streak ? ' has-streak' : ''}" data-player-id="${escapeBattleText(player.id)}">
-                    ${rank === 1 ? '<span class="bsc-trophy" aria-hidden="true">🏆</span>' : ''}
-                    <strong class="bsc-rank">${place}</strong>
-                    <span class="bsc-badge">${renderSkinBadge(skin, { decorative: true })}</span>
+                const streak = rank === 1 && (isMe || isEnded) && winStreak >= 2;
+                return `<li class="battle-score-card${isMe ? ' me' : ''}${live ? ' live' : ''}${rank === 1 ? ' first' : ''}" data-player-id="${escapeBattleText(player.id)}">
+                    ${rank === 1 ? `<span class="bsc-winner-patches"><span class="bsc-trophy" aria-hidden="true">🏆</span>${streak ? `<span class="bsc-streak"><span aria-hidden="true">🔥</span> ${copy.streak(winStreak)}</span>` : ''}</span>` : ''}
+                    <span class="bsc-place"><strong class="bsc-rank">${place}</strong>
+                        <span class="bsc-badge">${renderSkinBadge(skin, { decorative: true })}</span></span>
                     <div class="bsc-info">
-                        <strong class="bsc-name" title="${name}">${name}</strong>
-                        <span class="bsc-record">${escapeBattleText(state ? `${state} · ${figures}` : figures)}</span>
+                        <strong class="bsc-name">${name}</strong>
+                        <div class="bsc-details">
+                            ${isMe ? `<span class="bsc-self">${escapeBattleText(copy.me)}</span>` : ''}
+                            <span class="bsc-record">${escapeBattleText(state ? `${state} · ${figures}` : figures)}</span>
+                        </div>
                     </div>
                     ${ptMarkup}
-                    ${streak ? `<span class="bsc-streak"><span aria-hidden="true">🔥</span> ${copy.streak(winStreak)}</span>` : ''}
                     <strong class="bsc-score">${score}</strong>
                 </li>`;
             }).join('');
@@ -15207,34 +15263,118 @@
             }
         }
 
-        function celebrateBattleWinners() {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        function fitBattleResultNames() {
+            if (document.getElementById('battle-result-screen').classList.contains('hidden')) return;
+            for (const name of document.querySelectorAll('#battle-score-list .bsc-name')) {
+                name.style.removeProperty('font-size');
+                name.style.whiteSpace = 'nowrap';
+                const base = parseFloat(getComputedStyle(name).fontSize);
+                const available = name.clientWidth;
+                const needed = name.scrollWidth;
+                if (available && needed > available) name.style.fontSize = `${Math.max(26, Math.floor(base * available / needed) - 1)}px`;
+                name.style.removeProperty('white-space');
+            }
+        }
+        document.fonts?.ready.then(fitBattleResultNames);
+
+        function makeBattleWinnerConfetti() {
             const palette = ['#daa02f', '#ffe07b', '#ee704b', '#4ba29c', '#fff5cf'];
-            document.querySelectorAll('#battle-score-list .first').forEach(card => {
+            const confetti = document.createElement('span');
+            confetti.className = 'battle-winner-confetti';
+            confetti.setAttribute('aria-hidden', 'true');
+            for (let i = 0; i < 16; i++) {
+                const piece = document.createElement('i');
+                const column = i % 8;
+                const upper = i < 8;
+                piece.style.setProperty('--confetti-x', `${8 + column * 12}%`);
+                piece.style.setProperty('--confetti-y', upper ? '8%' : '92%');
+                piece.style.setProperty('--confetti-dx', `${(column - 3.5) * 15}px`);
+                piece.style.setProperty('--confetti-dy', `${(upper ? -1 : 1) * (32 + (i % 3) * 12)}px`);
+                piece.style.setProperty('--confetti-turn', `${(i % 2 ? -1 : 1) * (90 + 18 * column)}deg`);
+                piece.style.setProperty('--confetti-color', palette[i % palette.length]);
+                confetti.appendChild(piece);
+            }
+            return confetti;
+        }
+
+        function celebrateBattleWinners(ended) {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const selector = ended ? '#battle-score-list .first' : '#battle-score-list .first.me';
+            document.querySelectorAll(selector).forEach(card => {
                 const playerId = card.dataset.playerId;
                 if (celebratedBattleWinners.has(playerId)) return;
                 celebratedBattleWinners.add(playerId);
-                const confetti = document.createElement('span');
-                confetti.className = 'battle-winner-confetti';
-                confetti.setAttribute('aria-hidden', 'true');
-                for (let i = 0; i < 16; i++) {
-                    const piece = document.createElement('i');
-                    const column = i % 8;
-                    const upper = i < 8;
-                    piece.style.setProperty('--confetti-x', `${8 + column * 12}%`);
-                    piece.style.setProperty('--confetti-y', upper ? '8%' : '92%');
-                    piece.style.setProperty('--confetti-dx', `${(column - 3.5) * 15}px`);
-                    piece.style.setProperty('--confetti-dy', `${(upper ? -1 : 1) * (32 + (i % 3) * 12)}px`);
-                    piece.style.setProperty('--confetti-turn', `${(i % 2 ? -1 : 1) * (90 + 18 * column)}deg`);
-                    piece.style.setProperty('--confetti-color', palette[i % palette.length]);
-                    confetti.appendChild(piece);
-                }
-                card.appendChild(confetti);
                 card.classList.add('celebrate-win');
-                setTimeout(() => {
-                    confetti.remove();
-                    card.classList.remove('celebrate-win');
-                }, 850);
+                setTimeout(() => card.classList.remove('celebrate-win'), 850);
+            });
+        }
+
+        function finishBattleWinnerRating() {
+            if (!battleWinnerRatingRun || battleWinnerRatingRun.finished) return;
+            battleWinnerRatingRun.finished = true;
+            const overlay = document.getElementById('battle-winner-reveal');
+            overlay.getAnimations?.({ subtree: true }).forEach(animation => animation.cancel());
+            overlay.classList.add('hidden');
+            overlay.querySelector('.battle-winner-point').replaceChildren();
+            document.getElementById('battle-result-screen').classList.remove('winner-rating-returning');
+            animateBattleRatingCounts();
+        }
+
+        function startBattleWinnerRating(data, copy) {
+            const overlay = document.getElementById('battle-winner-reveal');
+            if (battleWinnerRatingRun || !data || data.actualDelta <= 0 || !overlay.animate ||
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const run = { finished: false };
+            battleWinnerRatingRun = run;
+            const screen = document.getElementById('battle-result-screen');
+            const point = overlay.querySelector('.battle-winner-point');
+            const veil = overlay.querySelector('.battle-winner-veil');
+            const active = () => battleWinnerRatingRun === run && !run.finished && !screen.classList.contains('hidden');
+
+            (async () => {
+                // Give the trophy and the optional streak stamp time to hit first.
+                await new Promise(resolve => setTimeout(resolve, 660));
+                if (!active()) return;
+                point.innerHTML = `<span class="battle-winner-caption">${copy.rating}</span>
+                    <strong class="battle-winner-value"><span>${data.prevRating}</span><small>PT</small></strong>`;
+                point.appendChild(makeBattleWinnerConfetti());
+                const label = point.querySelector('.battle-winner-caption');
+                const value = point.querySelector('.battle-winner-value');
+                const number = value.querySelector('span');
+                overlay.classList.remove('hidden');
+                veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 210, fill: 'both' });
+                point.animate([{ opacity: 0, scale: .84 }, { opacity: 1, scale: 1 }], { duration: 250, easing: 'ease-out' });
+                const start = performance.now() + 240;
+                await new Promise(resolve => {
+                    const tick = now => {
+                        if (!active()) return resolve();
+                        const progress = Math.max(0, Math.min(1, (now - start) / 790));
+                        number.textContent = data.prevRating + Math.round(data.actualDelta * (1 - (1 - progress) ** 2));
+                        if (progress < 1) requestAnimationFrame(tick);
+                        else resolve();
+                    };
+                    requestAnimationFrame(tick);
+                });
+                if (!active()) return;
+                await value.animate([{ scale: 1 }, { scale: 1.23, offset: .32 }, { scale: .96, offset: .72 }, { scale: 1 }],
+                    { duration: 345, easing: 'ease-in-out' }).finished.catch(() => {});
+                if (!active()) return;
+                const target = screen.querySelector('.battle-score-card.me.first .bsc-pt-val');
+                if (target) {
+                    const from = value.getBoundingClientRect();
+                    const to = target.getBoundingClientRect();
+                    const ratio = overlay.offsetWidth / overlay.getBoundingClientRect().width;
+                    const x = ((to.left + to.right) - (from.left + from.right)) / 2 * ratio;
+                    const y = ((to.top + to.bottom) - (from.top + from.bottom)) / 2 * ratio;
+                    const scale = to.width / from.width;
+                    const options = { duration: 310, easing: 'cubic-bezier(.5,0,.86,.45)', fill: 'forwards' };
+                    screen.classList.add('winner-rating-returning');
+                    veil.animate([{ opacity: 1 }, { opacity: 0 }], options);
+                    label.animate([{ opacity: 1 }, { opacity: 0 }], options);
+                    await value.animate([{ transform: 'none' }, { transform: `translate(${x}px, ${y}px) scale(${scale})` }], options).finished.catch(() => {});
+                }
+            })().finally(() => {
+                if (battleWinnerRatingRun === run) finishBattleWinnerRating();
             });
         }
 
@@ -15263,7 +15403,10 @@
             setPlayHudMode();
             document.getElementById('game-over-screen').classList.add('hidden');
             if (firstRender) {
+                finishBattleWinnerRating();
+                battleWinnerRatingRun = null;
                 celebratedBattleWinners.clear();
+                battleRatingCountStarts.clear();
                 document.getElementById('battle-final-vignette')?.classList.remove('active');
                 document.getElementById('battle-phase-banner')?.classList.remove('show');
                 const canvasEl = document.getElementById('canvas');
@@ -15308,7 +15451,10 @@
             renderBattleScoreCards(sorted, ranks, ended, copy, getBattleStats());
 
             screen.classList.remove('hidden');
-            if (ended) celebrateBattleWinners();
+            fitBattleResultNames();
+            celebrateBattleWinners(ended);
+            if (myRank === 1) startBattleWinnerRating(lastBattleResultRatingData, copy);
+            animateBattleRatingCounts();
             battleResultShown = true;
         }
 
@@ -15319,10 +15465,8 @@
             notes.hidden = true;
             if (!data) return;
 
-            const delta = data.actualDelta;
-            const deltaText = delta > 0 ? `+${delta}` : delta < 0 ? `−${Math.abs(delta)}` : '±0';
-            pill.innerHTML = `<span>${copy.rating}</span> <strong>${data.newRating} PT</strong>
-                <b class="${delta < 0 ? 'loss' : ''}">${deltaText}</b>`;
+            pill.innerHTML = `<span>${copy.rating}</span> <strong>${battleRatingNumber(battlePlayerId, data.prevRating, data.newRating)} PT</strong>
+                ${battleRatingChange(data.actualDelta)}`;
 
             const labels = [];
             if (data.rookieShieldActive) {
@@ -15533,6 +15677,7 @@
         } catch (e) {}
 
         function exitBattle(forceRemoveRoom = false) {
+            finishBattleWinnerRating();
             if (typeof hideDeathFreezeBanner === 'function') hideDeathFreezeBanner();
             if (battleResultShown && !battleRatingProcessed && !forceRemoveRoom) return;
             gameSessionId++;
