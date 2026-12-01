@@ -14883,6 +14883,34 @@
             }, undefined, false).catch(error => console.warn('[Battle] score sync failed:', error));
         }
 
+        function tryFinishAsLastSurvivor(roomId, playerId, nextScore) {
+            if (!roomId || !playerId) return;
+            const finishedAt = getEstimatedServerTimeMs();
+            const safeScore = Math.min(3000, Math.floor(Number(nextScore) || 0));
+            battleRef.child(roomId).transaction(room => {
+                if (!room || !room.players || !room.players[playerId]) return room;
+                if (room.status === 'ended' || room.players[playerId].done) return room;
+                const players = room.players;
+                players[playerId] = {
+                    ...players[playerId],
+                    score: Math.max(Number(players[playerId].score || 0), safeScore)
+                };
+                finalizeBattleRoomIfReady(room, finishedAt);
+                return room;
+            }, (error, committed, snap) => {
+                const room = snap && snap.val();
+                if (!error && committed && room && room.status === 'ended') {
+                    battlePlayers = room.players || {};
+                    if (battleMode) {
+                        battleMode = false;
+                        gameState = 'GAMEOVER';
+                        stopAllBgm();
+                    }
+                    scheduleBattleResult(room);
+                }
+            });
+        }
+
         function battleSyncScore() {
             if (!battleMode || !battleRoomId || !battlePlayerId) return;
             if (battlePlayers[battlePlayerId]) {
@@ -14891,6 +14919,17 @@
             }
             publishBattleScore(battleRoomId, battlePlayerId, score);
             if (typeof syncBotsWithHumanPitch === 'function') syncBotsWithHumanPitch(score);
+
+            const playerList = Object.values(battlePlayers || {}).filter(Boolean);
+            const remaining = playerList.filter(p => !p.done);
+            if (remaining.length === 1 && remaining[0].id === battlePlayerId) {
+                const maxDoneScore = playerList
+                    .filter(p => p.done && !p.quit)
+                    .reduce((m, p) => Math.max(m, Number(p.score || 0)), -1);
+                if (score > maxDoneScore) {
+                    tryFinishAsLastSurvivor(battleRoomId, battlePlayerId, score);
+                }
+            }
         }
 
         function battleGameOver() {
@@ -14916,6 +14955,66 @@
             finishBattlePlayerById(battlePlayerId, finalScore);
         }
 
+        function finalizeBattleRoomIfReady(room, finishedAt) {
+            const players = room.players || {};
+            const ids = Object.keys(players);
+            const total = ids.length;
+            const remainingIds = ids.filter(id => !players[id].done);
+            const maxDoneScore = ids
+                .filter(id => players[id].done && !players[id].quit)
+                .reduce((m, id) => Math.max(m, Number(players[id].score || 0)), -1);
+            const shouldEndRoom = remainingIds.length === 0 || (
+                remainingIds.length === 1 &&
+                Number(players[remainingIds[0]].score || 0) > maxDoneScore
+            );
+            if (!shouldEndRoom) return false;
+
+            if (remainingIds.length === 1) {
+                const lastId = remainingIds[0];
+                players[lastId] = {
+                    ...players[lastId],
+                    done: true,
+                    finishOrder: total,
+                    finishedAt,
+                    score: Number(players[lastId].score || 0)
+                };
+            }
+
+            // 탈주자는 전원 공동 8위, 비탈주자는 1~(N-탈주자수)위로 순위 확정
+            const quitIds = ids.filter(id => Boolean(players[id].quit));
+            const activeIds = ids.filter(id => !players[id].quit).sort((a, b) => {
+                const scoreDiff = Number(players[b].score || 0) - Number(players[a].score || 0);
+                if (scoreDiff !== 0) return scoreDiff;
+                const orderDiff = Number(players[b].finishOrder || 0) - Number(players[a].finishOrder || 0);
+                if (orderDiff !== 0) return orderDiff;
+                return a.localeCompare(b);
+            });
+            let prevScore = null;
+            let currentRank = 1;
+            activeIds.forEach((pid, idx) => {
+                const sc = Number(players[pid].score || 0);
+                if (idx === 0) {
+                    currentRank = 1;
+                } else if (sc < prevScore) {
+                    currentRank = idx + 1;
+                }
+                players[pid].rank = currentRank;
+                if (currentRank === 1) {
+                    players[pid].wins = Math.max(0, Number(players[pid].wins || 0)) + 1;
+                }
+                prevScore = sc;
+            });
+            quitIds.forEach(pid => {
+                players[pid].rank = MAX_BATTLE_PLAYERS;
+            });
+
+            room.players = players;
+            room.status = 'ended';
+            room.endedAt = finishedAt;
+            room.finishCounter = total;
+            return true;
+        }
+
         function finishBattlePlayerById(targetPlayerId, finalScore, isQuit = false) {
             const roomId = battleRoomId;
             if (!roomId || !targetPlayerId) return;
@@ -14926,7 +15025,6 @@
 
                 const players = room.players;
                 const ids = Object.keys(players);
-                const total = ids.length;
                 const doneCount = ids.filter(id => players[id].done).length;
                 const finishOrder = doneCount + 1;
                 const markedQuit = Boolean(players[targetPlayerId].quit || isQuit);
@@ -14941,62 +15039,10 @@
                     finishedAt
                 };
 
-                const remainingIds = ids.filter(id => !players[id].done);
-                const maxDoneScore = ids
-                    .filter(id => players[id].done && !players[id].quit)
-                    .reduce((m, id) => Math.max(m, Number(players[id].score || 0)), -1);
-                const shouldEndRoom = remainingIds.length === 0 || (
-                    remainingIds.length === 1 &&
-                    Number(players[remainingIds[0]].score || 0) > maxDoneScore
-                );
-                let finishCounter = finishOrder;
-                if (shouldEndRoom) {
-                    if (remainingIds.length === 1) {
-                        const lastId = remainingIds[0];
-                        players[lastId] = {
-                            ...players[lastId],
-                            done: true,
-                            finishOrder: total,
-                            finishedAt,
-                            score: Number(players[lastId].score || 0)
-                        };
-                    }
-
-                    // 탈주자는 전원 공동 8위, 비탈주자는 1~(N-탈주자수)위로 순위 확정
-                    const quitIds = ids.filter(id => Boolean(players[id].quit));
-                    const activeIds = ids.filter(id => !players[id].quit).sort((a, b) => {
-                        const scoreDiff = Number(players[b].score || 0) - Number(players[a].score || 0);
-                        if (scoreDiff !== 0) return scoreDiff;
-                        const orderDiff = Number(players[b].finishOrder || 0) - Number(players[a].finishOrder || 0);
-                        if (orderDiff !== 0) return orderDiff;
-                        return a.localeCompare(b);
-                    });
-                    let prevScore = null;
-                    let currentRank = 1;
-                    activeIds.forEach((pid, idx) => {
-                        const sc = Number(players[pid].score || 0);
-                        if (idx === 0) {
-                            currentRank = 1;
-                        } else if (sc < prevScore) {
-                            currentRank = idx + 1;
-                        }
-                        players[pid].rank = currentRank;
-                        if (currentRank === 1) {
-                            players[pid].wins = Math.max(0, Number(players[pid].wins || 0)) + 1;
-                        }
-                        prevScore = sc;
-                    });
-                    quitIds.forEach(pid => {
-                        players[pid].rank = MAX_BATTLE_PLAYERS;
-                    });
-
-                    room.status = 'ended';
-                    room.endedAt = finishedAt;
-                    finishCounter = total;
-                }
-
                 room.players = players;
-                room.finishCounter = finishCounter;
+                if (!finalizeBattleRoomIfReady(room, finishedAt)) {
+                    room.finishCounter = finishOrder;
+                }
                 return room;
             }, (error, committed, snap) => {
                 const room = snap && snap.val();
