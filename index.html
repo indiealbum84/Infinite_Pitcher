@@ -3816,7 +3816,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=title-pitcher-battle-art">
+    <link rel="stylesheet" href="./game-art.css?v=title-pitcher-battle-art-original">
 
 </head>
 
@@ -4539,6 +4539,19 @@
         const pitcherStepRightImg = loadGameArt('pitcher-step-right');
         const pitcherStumbleImg = loadGameArt('pitcher-buckling');
         const pitcherKneelImg = loadGameArt('pitcher-kneel');
+        const PITCHER_ATLAS_COLUMNS = 4;
+        const PITCHER_ATLAS_TILE_WIDTH = 380;
+        const PITCHER_ATLAS_TILE_HEIGHT = 440;
+        let pitcherAtlas = null;
+
+        function loadSelectedPitcherAtlas() {
+            pitcherAtlas = null;
+            if (titlePitcher === '1') return;
+            pitcherAtlas = new Image();
+            pitcherAtlas.src = `./images/pitcher-motion/${titlePitcher}.webp`;
+        }
+        loadSelectedPitcherAtlas();
+
         const ingameFieldBgImg = loadGameArt('field-perspective');
         const ingameStadiumBgImg = loadGameArt('stadium-perspective');
         const ballFireImg = loadGameArt('fireball');
@@ -5714,20 +5727,22 @@
             modal.querySelector('h3').textContent = copy.heading;
             modal.querySelector('.comic-popup-close').setAttribute('aria-label', comicPopupCopy().close);
             const grid = document.getElementById('title-pitcher-grid');
+            // Seam positions in the original 1600×534 banner, measured in each 855 px window.
             const strips = [
-                { image: 'roster-first', ids: TITLE_PITCHER_IDS.slice(0, 4), top: [0, 29.8, 53.2, 76.7, 100], bottom: [0, 19.8, 46.4, 73.2, 100] },
-                { image: 'roster-second', ids: TITLE_PITCHER_IDS.slice(4), top: [0, 26.8, 53.7, 80.5, 100], bottom: [0, 23.5, 47, 70.5, 100] }
+                { ids: TITLE_PITCHER_IDS.slice(0, 4), top: [0, 254, 454, 655, 855], bottom: [0, 148, 347, 548, 749] },
+                { ids: TITLE_PITCHER_IDS.slice(4), top: [110, 309, 509, 708, 855], bottom: [4, 203, 402, 602, 855] }
             ];
+            const percent = x => `${x / 855 * 100}%`;
             const card = (id, slot, top, bottom) => `
                 <button type="button" class="title-pitcher-choice" aria-label="${id === '1' ? copy.starter : copy.option(id)}"
-                    style="--top-left:${top[slot]}%;--top-right:${top[slot + 1]}%;--bottom-left:${bottom[slot]}%;--bottom-right:${bottom[slot + 1]}%"
+                    style="--top-left:${percent(top[slot])};--top-right:${percent(top[slot + 1])};--bottom-left:${percent(bottom[slot])};--bottom-right:${percent(bottom[slot + 1])}"
                     aria-pressed="${titlePitcher === id}" onclick="selectTitlePitcher('${id}')">
                     ${titlePitcher === id ? '<span class="title-pitcher-selected" aria-hidden="true">✓</span>' : ''}
                 </button>
             `;
-            grid.innerHTML = strips.map(({ image, ids, top, bottom }) => `
-                <div class="title-pitcher-strip">
-                    <img src="./images/title-pitchers/${image}.webp" width="800" height="534" alt="" draggable="false">
+            grid.innerHTML = strips.map(({ ids, top, bottom }) => `
+                <div class="title-pitcher-strip" style="--top-left:${percent(top[0])};--top-right:${percent(top[4])};--bottom-left:${percent(bottom[0])};--bottom-right:${percent(bottom[4])}">
+                    <img src="./images/showa-world8-roster.webp?v=blond-pitcher" width="1600" height="534" alt="" draggable="false">
                     ${ids.map((id, slot) => card(id, slot, top, bottom)).join('')}
                 </div>
             `).join('');
@@ -5744,6 +5759,7 @@
             titlePitcher = id;
             try { localStorage.setItem(TITLE_PITCHER_KEY, id); } catch {}
             showTitlePitcher();
+            loadSelectedPitcherAtlas();
             closeTitlePitcherPicker();
             playSfx('click', 0.7);
             triggerHaptic('light');
@@ -9784,7 +9800,7 @@
         }
 
         // Contacts measured from the cropped artwork: x/y fraction, width, and strength.
-        const pitcherContacts = new Map([
+        const pitcherFrames = new Map([
             [pitcherImg, [[.15, .935, 6, 1], [.72, .98, 7, 1]]],
             [pitcherReleaseImg, [[.40, .795, 6, 1], [.60, 1, 5, .27]]],
             [pitcherFollowThroughImg, [[.38, .823, 6, 1], [.80, 1, 5, .24]]],
@@ -9793,7 +9809,7 @@
             [pitcherStepRightImg, [[.13, .951, 5, .45], [.81, .986, 7, 1]]],
             [pitcherStumbleImg, [[.20, .945, 6, 1], [.51, .976, 7, 1]]],
             [pitcherKneelImg, [[.34, .765, 6, .88], [.62, .84, 8, 1], [.18, .685, 5, .82], [.87, .706, 6, .85]]],
-        ]);
+        ].map(([sprite, contacts], index) => [sprite, { index, contacts }]));
 
         function updateLateralMotion(x, now) {
             const delta = x - (lateralMotion.previousX ?? x);
@@ -9882,13 +9898,20 @@
                 const pitcherW = pitcherH * sprite.naturalWidth / sprite.naturalHeight;
                 const left = px - pitcherW * anchorX;
                 const top = py + scalePx(bottomOffset) - pitcherH;
-                const contacts = pitcherContacts.get(sprite);
+                const { index, contacts } = pitcherFrames.get(sprite);
                 const contactDepth = contacts.reduce((sum, point) => sum + point[1], 0) / contacts.length;
                 drawGroundShadow(px, top + pitcherH * contactDepth, scalePx(19), scalePx(4), .33);
                 for (const [x, y, radius, strength] of contacts) {
                     drawGroundShadow(left + pitcherW * x, top + pitcherH * y, scalePx(radius), scalePx(2.2), strength);
                 }
-                ctx.drawImage(sprite, left, top, pitcherW, pitcherH);
+                if (isSpriteReady(pitcherAtlas)) {
+                    const atlasX = index % PITCHER_ATLAS_COLUMNS * PITCHER_ATLAS_TILE_WIDTH;
+                    const atlasY = Math.floor(index / PITCHER_ATLAS_COLUMNS) * PITCHER_ATLAS_TILE_HEIGHT;
+                    ctx.drawImage(pitcherAtlas, atlasX, atlasY, sprite.naturalWidth, sprite.naturalHeight,
+                        left, top, pitcherW, pitcherH);
+                } else {
+                    ctx.drawImage(sprite, left, top, pitcherW, pitcherH);
+                }
                 if (gameState === 'COUNTDOWN' && showPitcherPreGameBubble && pitcherPreGameQuote) {
                     drawPitcherSpeechBubble(px, top - scalePx(12), pitcherPreGameQuote);
                 }

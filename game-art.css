@@ -2543,12 +2543,23 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
 .title-pitcher-strip {
     position: relative;
     min-width: 0;
+    aspect-ratio: 855 / 534;
     overflow: hidden;
-    border: 5px solid var(--showa-ink);
-    background: var(--showa-ink);
-    box-shadow: 4px 5px 0 var(--showa-ink);
 }
-.title-pitcher-strip img { display: block; width: 100%; height: auto; }
+.title-pitcher-strip img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(1600 / 855 * 100%);
+    max-width: none;
+    height: auto;
+    pointer-events: none;
+}
+.title-pitcher-strip + .title-pitcher-strip img { left: auto; right: 0; }
+.title-pitcher-strip,
+.title-pitcher-choice {
+    clip-path: polygon(var(--top-left) 0, var(--top-right) 0, var(--bottom-right) 100%, var(--bottom-left) 100%);
+}
 .title-pitcher-choice {
     position: absolute;
     inset: 0;
@@ -2557,7 +2568,6 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     border: 0;
     background: transparent;
     color: var(--showa-ink);
-    clip-path: polygon(var(--top-left) 0, var(--top-right) 0, var(--bottom-right) 100%, var(--bottom-left) 100%);
     cursor: pointer;
     touch-action: pan-y;
 }
