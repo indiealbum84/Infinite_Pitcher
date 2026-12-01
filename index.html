@@ -11783,8 +11783,8 @@
                 id: 'sunset',
                 name: { ko: '선셋 레트로', ja: 'サンセットレトロ', en: 'Sunset Retro', 'zh-TW': '夕陽復古', es: 'Atardecer Retro' },
                 desc: { ko: '노을빛 주황·자홍 궤적<br>+ 황혼 구장 오라', ja: '夕焼けグラデ軌跡<br>＋ 黄昏オーラ', en: 'Sunset orange trail<br>& dusk aura', 'zh-TW': '晚霞橘紫漸層軌跡<br>＋ 黃昏光環', es: 'Estela ocaso naranja<br>y aura crepuscular' },
-                condition: { ko: '8인 배틀 10승 달성', ja: '8人バトル10勝達成', en: 'Win 10 Battle matches', 'zh-TW': '8人對戰累計 10 勝', es: 'Gana 10 Batallas 8P' },
-                checkUnlock: (stats) => stats.wins >= 10
+                condition: { ko: '8인 배틀 20승 달성', ja: '8人バトル20勝達成', en: 'Win 20 Battle matches', 'zh-TW': '8人對戰累計 20 勝', es: 'Gana 20 Batallas 8P' },
+                checkUnlock: (stats) => stats.wins >= 20
             },
             {
                 id: 'flame',
@@ -11818,15 +11818,15 @@
                 id: 'rainbow',
                 name: { ko: '클래식 레인보우', ja: 'クラシックレインボー', en: 'Classic Rainbow', 'zh-TW': '經典彩虹', es: 'Arcoíris Clásico' },
                 desc: { ko: '무지개 빛 잔상 궤적<br>+ 레인보우 오라', ja: '虹色の残像軌跡<br>＋ レインボーオーラ', en: '7-color rainbow trail<br>& rainbow aura', 'zh-TW': '七彩霓虹殘影軌跡<br>＋ 彩虹光環', es: 'Estela arcoíris 7 colores<br>y aura arcoíris' },
-                condition: { ko: '8인 배틀 5연승 달성', ja: '8人バトル5連勝達成', en: 'Achieve 5 Win Streak in Battle', 'zh-TW': '8人對戰達成 5 連勝', es: 'Logra 5 victorias seguidas en Batalla' },
-                checkUnlock: (stats, bestScore, maxStreak) => maxStreak >= 5
+                condition: { ko: '8인 배틀 10연승 달성', ja: '8人バトル10連勝達成', en: 'Achieve 10 Win Streak in Battle', 'zh-TW': '8人對戰達成 10 連勝', es: 'Logra 10 victorias seguidas en Batalla' },
+                checkUnlock: (stats, bestScore, maxStreak) => maxStreak >= 10
             },
             {
                 id: 'double_rainbow',
                 name: { ko: '더블 레인보우', ja: 'ダブルレインボー', en: 'Double Rainbow', 'zh-TW': '雙重彩虹', es: 'Doble Arcoíris' },
                 desc: { ko: '찬란한 쌍무지개 잔상<br>+ 은하수 네온 오라', ja: '輝く二重虹の残像<br>＋ 天の川ネオンオーラ', en: 'Double rainbow trail<br>& galaxy aura', 'zh-TW': '璀璨雙彩虹殘影<br>＋ 銀河霓虹光環', es: 'Estela doble arcoíris<br>y aura galáctica' },
-                condition: { ko: '8인 배틀 10연승 달성', ja: '8人バトル10連勝達成', en: 'Achieve 10 Win Streak in Battle', 'zh-TW': '8人對戰達成 10 連勝', es: 'Logra 10 victorias seguidas en Batalla' },
-                checkUnlock: (stats, bestScore, maxStreak) => maxStreak >= 10
+                condition: { ko: '8인 배틀 20연승 달성', ja: '8人バトル20連勝達成', en: 'Achieve 20 Win Streak in Battle', 'zh-TW': '8人對戰達成 20 連勝', es: 'Logra 20 victorias seguidas en Batalla' },
+                checkUnlock: (stats, bestScore, maxStreak) => maxStreak >= 20
             },
             {
                 id: 'prism',
