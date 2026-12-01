@@ -226,6 +226,7 @@ cd Infinite_Pitcher
    * Google AdMob (보상형 광고 Rewarded Ad 연동)
 3. **스토어 빌드 및 배포**:
    * Google Play Console 및 Apple App Store Connect 등록 및 심사 제출.
+   * **iOS 빌드 시 필수 체크**: Android `MainActivity.java`에 적용된 `setMediaPlaybackRequiresUserGesture(false)`와 동일하게, iOS `WKWebViewConfiguration`에 `mediaTypesRequiringUserActionForPlayback = []` 설정을 추가해 `START` 화면에서 `bgm_title` 자동재생이 허용되도록 구성.
 
 ---
 *최종 업데이트: 2026-11-10*
