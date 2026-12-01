@@ -3816,7 +3816,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=battle-winner-laurel-unfurl">
+    <link rel="stylesheet" href="./game-art.css?v=battle-winner-fireworks">
 
 </head>
 
@@ -12033,7 +12033,8 @@
         let battleResultShown = false;
         let battleWinSfxPlayed = false;
         let battleScoreCardsMarkup = '';
-        const celebratedBattleWinners = new Set();
+        const battleWinnerCelebrationStarts = new Map();
+        const WINNER_FIREWORKS_MS = 3000;
         let battleResultListener = null;
         let battleRematchStarted = false;
         let battleProfileReady = false;
@@ -15297,15 +15298,53 @@
             return confetti;
         }
 
+        function makeBattleCardFireworks() {
+            const layer = document.createElement('span');
+            layer.className = 'bsc-fireworks';
+            layer.setAttribute('aria-hidden', 'true');
+            const anchors = [[19, 5], [85, 93], [65, 5], [8, 92], [94, 9], [34, 94], [74, 4]];
+            anchors.forEach(([x, y], index) => {
+                const burst = document.createElement('span');
+                burst.style.left = x + '%';
+                burst.style.top = y + '%';
+                burst.style.setProperty('--burst-delay', (index * 375) + 'ms');
+                for (let ray = 0; ray < 10; ray++) {
+                    const angle = (ray + index * .35) * Math.PI / 5;
+                    const spark = document.createElement('i');
+                    spark.style.setProperty('--spark-x', Math.cos(angle) * (ray % 2 ? 56 : 78) + 'px');
+                    spark.style.setProperty('--spark-y', Math.sin(angle) * (ray % 2 ? 29 : 41) + 'px');
+                    spark.style.setProperty('--spark-angle', angle + 'rad');
+                    burst.appendChild(spark);
+                }
+                layer.appendChild(burst);
+            });
+            return layer;
+        }
+
         function celebrateBattleWinners(ended) {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const selector = ended ? '#battle-score-list .first' : '#battle-score-list .first.me';
             document.querySelectorAll(selector).forEach(card => {
                 const playerId = card.dataset.playerId;
-                if (celebratedBattleWinners.has(playerId)) return;
-                celebratedBattleWinners.add(playerId);
+                if (battleWinnerRatingRun && !battleWinnerRatingRun.finished) {
+                    battleWinnerRatingRun.ended = ended;
+                    card.classList.add('winner-awaits-rating');
+                    return;
+                }
+                card.classList.remove('winner-awaits-rating');
+                if (card.classList.contains('celebrate-win')) return;
+                const now = performance.now();
+                if (!battleWinnerCelebrationStarts.has(playerId)) battleWinnerCelebrationStarts.set(playerId, now);
+                const elapsed = now - battleWinnerCelebrationStarts.get(playerId);
+                if (elapsed >= WINNER_FIREWORKS_MS) return;
+                card.style.setProperty('--winner-elapsed', elapsed + 'ms');
+                const fireworks = makeBattleCardFireworks();
+                card.appendChild(fireworks);
                 card.classList.add('celebrate-win');
-                setTimeout(() => card.classList.remove('celebrate-win'), 850);
+                setTimeout(() => {
+                    card.classList.remove('celebrate-win');
+                    fireworks.remove();
+                }, WINNER_FIREWORKS_MS - elapsed);
             });
         }
 
@@ -15332,7 +15371,7 @@
             const active = () => battleWinnerRatingRun === run && !run.finished && !screen.classList.contains('hidden');
 
             (async () => {
-                // Give the trophy and the optional streak stamp time to hit first.
+                // Let the inline rating begin counting before the spotlight.
                 await new Promise(resolve => setTimeout(resolve, 660));
                 if (!active()) return;
                 point.innerHTML = `<span class="battle-winner-caption">${copy.rating}</span>
@@ -15374,7 +15413,10 @@
                     await value.animate([{ transform: 'none' }, { transform: `translate(${x}px, ${y}px) scale(${scale})` }], options).finished.catch(() => {});
                 }
             })().finally(() => {
-                if (battleWinnerRatingRun === run) finishBattleWinnerRating();
+                if (battleWinnerRatingRun === run && !run.finished) {
+                    finishBattleWinnerRating();
+                    celebrateBattleWinners(run.ended);
+                }
             });
         }
 
@@ -15405,7 +15447,7 @@
             if (firstRender) {
                 finishBattleWinnerRating();
                 battleWinnerRatingRun = null;
-                celebratedBattleWinners.clear();
+                battleWinnerCelebrationStarts.clear();
                 battleRatingCountStarts.clear();
                 document.getElementById('battle-final-vignette')?.classList.remove('active');
                 document.getElementById('battle-phase-banner')?.classList.remove('show');
@@ -15452,8 +15494,8 @@
 
             screen.classList.remove('hidden');
             fitBattleResultNames();
-            celebrateBattleWinners(ended);
             if (myRank === 1) startBattleWinnerRating(lastBattleResultRatingData, copy);
+            celebrateBattleWinners(ended);
             animateBattleRatingCounts();
             battleResultShown = true;
         }

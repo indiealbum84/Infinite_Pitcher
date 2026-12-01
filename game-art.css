@@ -3881,12 +3881,26 @@ html[lang="zh-TW"] #battle-result-screen .battle-score-card.first {
     #battle-result-screen .battle-score-card.celebrate-win {
         z-index: 2;
     }
-    #battle-result-screen .celebrate-win .bsc-trophy { animation: battle-winner-stamp 420ms both; }
-    #battle-result-screen .celebrate-win .bsc-streak { animation: battle-winner-stamp 360ms 245ms both; }
+    #battle-result-screen .winner-awaits-rating .bsc-winner-patches,
+    #battle-result-screen .battle-score-card.winner-awaits-rating::after { visibility: hidden; }
+    #battle-result-screen .celebrate-win .bsc-trophy { animation: battle-winner-stamp 420ms calc(0ms - var(--winner-elapsed)) both; }
+    #battle-result-screen .celebrate-win .bsc-streak { animation: battle-winner-stamp 360ms calc(245ms - var(--winner-elapsed)) both; }
     #battle-result-screen .battle-score-card.celebrate-win::after {
         transform-origin: 51% 94%;
-        animation: battle-laurel-unfurl 560ms 55ms cubic-bezier(.22, .75, .32, 1) both;
+        animation: battle-laurel-unfurl 560ms calc(55ms - var(--winner-elapsed)) cubic-bezier(.22, .75, .32, 1) both;
     }
+    .bsc-fireworks { position: absolute; inset: 0; pointer-events: none; }
+    .bsc-fireworks > span, .bsc-fireworks i { position: absolute; }
+    .bsc-fireworks i {
+        width: 19px;
+        height: 8px;
+        border-radius: 70%;
+        background: #ffe485;
+        box-shadow: 0 0 0 2px #905727;
+        animation: battle-card-spark 750ms calc(var(--burst-delay) - var(--winner-elapsed)) ease-out both;
+    }
+    .bsc-fireworks i:nth-child(3n) { background: #ff805a; }
+    .bsc-fireworks i:nth-child(3n + 1) { background: #fff8db; }
     .battle-winner-confetti {
         position: absolute;
         inset: 0;
@@ -3907,6 +3921,12 @@ html[lang="zh-TW"] #battle-result-screen .battle-score-card.first {
         height: 15px;
         border-radius: 50%;
     }
+}
+@keyframes battle-card-spark {
+    from { opacity: 0; transform: rotate(var(--spark-angle)) scale(.16); }
+    12% { opacity: 1; }
+    65% { opacity: .95; }
+    to { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) rotate(var(--spark-angle)) scale(.45); }
 }
 @keyframes battle-laurel-unfurl {
     /* Start with the ball in the centre of the original illustration. */
