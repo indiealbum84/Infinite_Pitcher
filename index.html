@@ -4920,7 +4920,6 @@
         }
 
         function ensureTitleBgmOnIntro() {
-            if (typeof splashDismissed === 'undefined' || !splashDismissed) return;
             if (gameState !== 'INTRO') return;
             if (isTitleBgmPlaying()) return;
             playTitleBgm();
@@ -4928,7 +4927,6 @@
 
         function playTitleBgm() {
             if (pageAudioMuted || document.visibilityState === 'hidden' || bgmVolume <= 0.001) return;
-            if (typeof splashDismissed !== 'undefined' && !splashDismissed) return;
             if (gameState !== 'INTRO') return;
             if (isTitleBgmPlaying()) return;
             if (!sfxBuffers['bgm_title']) {
@@ -6540,10 +6538,10 @@
             enterIntroFromSplash();
         }, { passive: false });
 
-        // 오디오 자동재생 정책 대비: AudioContext 상태 전환 및 메인화면 탭 시 bgm_title 보장
+        // 오디오 자동재생 정책 대비: AudioContext 상태 전환 및 스플래시/메인화면 탭 시 bgm_title 보장
         if (audioCtx && typeof audioCtx.addEventListener === 'function') {
             audioCtx.addEventListener('statechange', () => {
-                if (audioCtx.state === 'running' && typeof splashDismissed !== 'undefined' && splashDismissed && gameState === 'INTRO') {
+                if (audioCtx.state === 'running' && gameState === 'INTRO') {
                     ensureTitleBgmOnIntro();
                 }
             });
