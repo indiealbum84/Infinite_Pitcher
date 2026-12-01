@@ -15164,7 +15164,27 @@
                 const skin = player.skin || (isMe ? getEquippedSkin() : 'classic');
                 const rating = isMe ? getBattleRating() : Math.max(MIN_BATTLE_RATING, Number(player.rating) || DEFAULT_BATTLE_RATING);
                 const record = isMe ? stats : player;
-                const figures = `${rating} PT · ${copy.record(Number(record.matches) || 0, Number(record.wins) || 0)}`;
+                const figures = copy.record(Number(record.matches) || 0, Number(record.wins) || 0);
+                let displayPt = rating;
+                let ptDelta = null;
+                if (isMe && lastBattleResultRatingData && rank > 0) {
+                    displayPt = lastBattleResultRatingData.newRating;
+                    ptDelta = lastBattleResultRatingData.actualDelta;
+                } else if (!isMe && rank > 0) {
+                    const rawDelta = getBattleRankDelta(rank, rating);
+                    const nextMatches = (Number(player.matches) || 0) + 1;
+                    const effectiveDelta = (nextMatches <= ROOKIE_SHIELD_MATCHES && rawDelta < 0) ? 0 : rawDelta;
+                    displayPt = Math.max(MIN_BATTLE_RATING, Math.min(10000, rating + effectiveDelta));
+                    ptDelta = effectiveDelta;
+                }
+                const deltaMarkup = ptDelta === null
+                    ? ''
+                    : ptDelta > 0
+                        ? `<em class="bsc-pt-delta up">+ ${ptDelta}</em>`
+                        : ptDelta < 0
+                            ? `<em class="bsc-pt-delta down">- ${Math.abs(ptDelta)}</em>`
+                            : `<em class="bsc-pt-delta even">± 0</em>`;
+                const ptMarkup = `<span class="bsc-pt"><span class="bsc-pt-val">${displayPt} PT</span>${deltaMarkup}</span>`;
                 // Room players carry the streak they had when entering the match.
                 const winStreak = isMe ? getBattleStreak() : Math.max(0, parseInt(player.streak, 10) || 0) + 1;
                 const streak = isEnded && rank === 1 && winStreak >= 2;
@@ -15172,7 +15192,8 @@
                     ${rank === 1 ? '<span class="bsc-trophy" aria-hidden="true">🏆</span>' : ''}
                     <strong class="bsc-rank">${place}</strong>
                     <span class="bsc-badge">${renderSkinBadge(skin, { decorative: true })}</span>
-                    <div class="bsc-info"><strong class="bsc-name" title="${name}">${name}</strong>
+                    <div class="bsc-info">
+                        <div class="bsc-head"><strong class="bsc-name" title="${name}">${name}</strong>${ptMarkup}</div>
                         <span class="bsc-record">${escapeBattleText(state ? `${state} · ${figures}` : figures)}</span>
                     </div>
                     ${streak ? `<span class="bsc-streak"><span aria-hidden="true">🔥</span> ${copy.streak(winStreak)}</span>` : ''}

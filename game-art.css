@@ -3695,13 +3695,41 @@ html[lang="zh-TW"] #battle-result-screen .battle-score-card.first {
     object-fit: contain;
 }
 #battle-result-screen .bsc-info { min-width: 0; }
+#battle-result-screen .bsc-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+}
 #battle-result-screen :is(.bsc-name, .bsc-record) {
     display: block;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
 }
-#battle-result-screen .bsc-name { font-size: 38px; line-height: 1.02; }
+#battle-result-screen .bsc-name {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: 38px;
+    line-height: 1.02;
+}
+#battle-result-screen .bsc-pt {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font: 800 28px/1 var(--font-game);
+    font-variant-numeric: tabular-nums;
+    color: var(--result-ink);
+    white-space: nowrap;
+}
+#battle-result-screen .bsc-pt-delta {
+    font-style: normal;
+    font-weight: 900;
+}
+#battle-result-screen .bsc-pt-delta.up { color: var(--showa-green); }
+#battle-result-screen .bsc-pt-delta.down { color: var(--showa-red); }
+#battle-result-screen .bsc-pt-delta.even { color: var(--result-accent); }
 #battle-result-screen .bsc-record {
     margin-top: 4px;
     color: var(--result-accent);
@@ -3729,6 +3757,7 @@ html[lang="zh-TW"] #battle-result-screen .battle-score-card.first {
     font-size: 56px;
 }
 #battle-result-screen .first .bsc-name { font-size: 53px; }
+#battle-result-screen .first .bsc-pt { font-size: 34px; }
 #battle-result-screen .first .bsc-record { font-size: 35px; }
 #battle-result-screen .first .bsc-score { font-size: 87px; }
 #battle-result-screen .battle-scores:has(> .battle-score-card:nth-child(8)) {
