@@ -154,7 +154,8 @@
             position: absolute;
             inset: 0;
             z-index: 9;
-            background: #f9edcf url('./images/title-pitch-follow-through-v4.webp') center / cover no-repeat;
+            background: var(--title-pitcher-scene, none) center / cover no-repeat,
+                #f9edcf url('./images/title-pitch-follow-through-v4.webp') center / cover no-repeat;
             pointer-events: none;
         }
 
@@ -3815,7 +3816,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=first-run-open-countdown">
+    <link rel="stylesheet" href="./game-art.css?v=title-pitcher-cards">
 
 </head>
 
@@ -3969,7 +3970,7 @@
                 <span id="intro-bubble-guide" hidden></span>
             </div>
             <div class="intro-menu">
-                <div id="intro-profile-pill" class="intro-profile-pill">👤 -  |  🏆 BEST: 0</div>
+                <button type="button" id="intro-profile-pill" class="intro-profile-pill" aria-haspopup="dialog" aria-controls="title-pitcher-modal" onclick="openTitlePitcherPicker()">👤 -  |  🏆 BEST: 0</button>
                 <div class="intro-main-actions" id="intro-main-actions">
                     <button type="button" id="battle-quick-main-btn" class="start-btn w8-battle-card locked" aria-labelledby="w8-button-label" aria-describedby="w8-lock-hint" disabled onclick="startWorld8Battle()">
                         <span id="w8-new-badge" class="w8-new-badge" hidden>🔥 NEW!</span>
@@ -3986,6 +3987,32 @@
             </div>
         </div>
         <div id="title-scenery" aria-hidden="true"><div class="title-baseball"></div></div>
+        <script>
+            const TITLE_PITCHER_KEY = 'infinite_pitcher_title_pitcher';
+            const TITLE_PITCHER_IDS = ['1', '2', '3', '4', '5', '6', '7', '8'];
+            let titlePitcher = '1';
+            try {
+                const savedPitcher = localStorage.getItem(TITLE_PITCHER_KEY);
+                if (TITLE_PITCHER_IDS.includes(savedPitcher)) titlePitcher = savedPitcher;
+            } catch {}
+
+            function showTitlePitcher() {
+                const scene = document.getElementById('title-scenery');
+                if (titlePitcher === '1') scene.style.removeProperty('--title-pitcher-scene');
+                else scene.style.setProperty('--title-pitcher-scene', `url('./images/title-pitchers/${titlePitcher}-overlay.webp')`);
+            }
+            showTitlePitcher();
+        </script>
+
+        <div id="title-pitcher-modal" class="screen comic-popup-layer hidden" onclick="if (event.target === this) closeTitlePitcherPicker()">
+            <section class="comic-popup" role="dialog" aria-modal="true" aria-labelledby="title-pitcher-heading">
+                <header class="comic-popup-head">
+                    <h3 id="title-pitcher-heading">투수 선택</h3>
+                    <button type="button" class="comic-popup-close" onclick="closeTitlePitcherPicker()" aria-label="닫기">×</button>
+                </header>
+                <div class="comic-popup-body" id="title-pitcher-grid"></div>
+            </section>
+        </div>
 
         <!-- 메인화면 설정 모달 -->
         <div id="settings-modal" class="comic-popup-layer hidden" onclick="if(event.target===this) closeSettingsModal()">
@@ -5673,6 +5700,45 @@
 
         const comicPopupOpeners = new WeakMap();
 
+        const TITLE_PITCHER_COPY = {
+            ko: { heading: '투수 선택', starter: '주인공', option: id => `투수 ${id}` },
+            en: { heading: 'Choose a pitcher', starter: 'Original', option: id => `Pitcher ${id}` },
+            ja: { heading: '投手を選ぶ', starter: '主人公', option: id => `投手 ${id}` },
+            'zh-TW': { heading: '選擇投手', starter: '主角', option: id => `投手 ${id}` },
+            es: { heading: 'Elige un lanzador', starter: 'Original', option: id => `Lanzador ${id}` }
+        };
+
+        function openTitlePitcherPicker() {
+            const copy = TITLE_PITCHER_COPY[currentLang] || TITLE_PITCHER_COPY.en;
+            const modal = document.getElementById('title-pitcher-modal');
+            modal.querySelector('h3').textContent = copy.heading;
+            modal.querySelector('.comic-popup-close').setAttribute('aria-label', comicPopupCopy().close);
+            const grid = document.getElementById('title-pitcher-grid');
+            grid.innerHTML = TITLE_PITCHER_IDS.map(id => `
+                <button type="button" class="title-pitcher-choice" aria-label="${id === '1' ? copy.starter : copy.option(id)}"
+                    aria-pressed="${titlePitcher === id}" onclick="selectTitlePitcher('${id}')">
+                    <img src="./images/title-pitchers/${id}-card.webp" width="762" height="254" alt="" draggable="false">
+                    ${titlePitcher === id ? '<span class="title-pitcher-selected" aria-hidden="true">✓</span>' : ''}
+                </button>
+            `).join('');
+            showComicPopup(modal.id, '[aria-pressed="true"]');
+            grid.querySelector('[aria-pressed="true"]').scrollIntoView({ block: 'nearest' });
+        }
+
+        function closeTitlePitcherPicker() {
+            hideComicPopup('title-pitcher-modal');
+        }
+
+        function selectTitlePitcher(id) {
+            if (!TITLE_PITCHER_IDS.includes(id)) return;
+            titlePitcher = id;
+            try { localStorage.setItem(TITLE_PITCHER_KEY, id); } catch {}
+            showTitlePitcher();
+            closeTitlePitcherPicker();
+            playSfx('click', 0.7);
+            triggerHaptic('light');
+        }
+
         function showComicPopup(id, focusSelector = '.comic-popup-close') {
             const layer = document.getElementById(id);
             if (!layer.classList.contains('hidden')) return;
@@ -5712,7 +5778,7 @@
         }
 
         for (const [id, close] of [
-            ['settings-modal', closeSettingsModal], ['skin-modal', closeSkinModal],
+            ['settings-modal', closeSettingsModal], ['skin-modal', closeSkinModal], ['title-pitcher-modal', closeTitlePitcherPicker],
             ['special-guide-modal', closeSpecialGuideModal], ['intro-ranking-modal', toggleIntroRanking],
             ['exit-confirm-modal', closeExitConfirmModal], ['play-gate-screen', closePlayGateModal]
         ]) {
@@ -10299,30 +10365,31 @@
             const bestLabel = bestLabelMap[lang] || bestLabelMap.en;
             const collectionTitle = t?.skinModalTitle || 'Collection';
 
-            const cardMarkup = `
-                <div class="ipp-left">
-                    <div class="ipp-name-row">
-                        <button type="button" class="ipp-user-icon" onclick="openSkinModal()" title="${collectionTitle}" aria-label="${collectionTitle}" style="background:transparent;border:0;padding:0;cursor:pointer;">${renderSkinBadge(skinId)}</button>
+            const cardMarkup = badge => `
+                <span class="ipp-left">
+                    <span class="ipp-name-row">
+                        ${badge}
                         <span class="ipp-player-name">${safeName}</span>
                         ${synced ? '<span class="ipp-cloud-icon" title="Cloud Synced">☁️</span>' : ''}
                         <span class="ipp-best-tag">${bestLabel}</span>
-                    </div>
-                    <div class="ipp-sub-row">
+                    </span>
+                    <span class="ipp-sub-row">
                         <span class="ipp-league-tag ${isMaster ? 'master' : 'standard'}">${leagueBadge} ${leagueName}</span>
                         <span class="ipp-stats-tag">${statsLabel}</span>
                         ${streakBadge}
-                    </div>
-                </div>
-                <div class="ipp-right">
-                    <div class="ipp-pt-title">BATTLE RATING</div>
-                    <div class="ipp-pt-score">
+                    </span>
+                </span>
+                <span class="ipp-right">
+                    <span class="ipp-pt-title">BATTLE RATING</span>
+                    <span class="ipp-pt-score">
                         <span class="ipp-pt-number">${rating}</span>
                         <span class="ipp-pt-unit">PT</span>
-                    </div>
-                </div>
+                    </span>
+                </span>
             `;
             if (pill) {
-                pill.innerHTML = cardMarkup;
+                pill.innerHTML = `${cardMarkup(`<span class="ipp-user-icon">${renderSkinBadge(skinId)}</span>`)}<span class="ipp-picker-arrow" aria-hidden="true">›</span>`;
+                pill.title = (TITLE_PITCHER_COPY[lang] || TITLE_PITCHER_COPY.en).heading;
                 pill.classList.toggle('is-synced', synced);
             }
             if (battleCard) {
@@ -10338,7 +10405,7 @@
                         <strong>${rating} <small>PT</small></strong>
                     </div>
                     <div class="battle-cover-stats"><span>${statsLabel}</span>${streakBadge}</div>
-                ` : cardMarkup;
+                ` : cardMarkup(`<button type="button" class="ipp-user-icon" onclick="openSkinModal()" title="${collectionTitle}" aria-label="${collectionTitle}" style="background:transparent;border:0;padding:0;cursor:pointer;">${renderSkinBadge(skinId)}</button>`);
                 battleCard.classList.toggle('is-synced', synced);
             }
         }
