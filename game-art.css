@@ -1395,11 +1395,11 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
         linear-gradient(#f9eac6e8, #fff1d4f0);
 }
 .comic-result .result-record {
-    --comic-score-art: url('./images/showa-comic-results/determined-ink-bubble.webp');
+    --comic-score-art: var(--pitcher-solo-art, url('./images/showa-comic-results/determined-ink-bubble.webp'));
     min-height: 756px;
 }
 .comic-result .result-record.is-new-best {
-    --comic-score-art: url('./images/showa-comic-results/celebrate-ink-bubble.webp');
+    --comic-score-art: var(--pitcher-record-art, url('./images/showa-comic-results/celebrate-ink-bubble.webp'));
 }
 #game-over-screen.comic-result[data-result-stage="score"] .result-record { scale: .88; }
 .comic-result .result-record::before {
@@ -4000,11 +4000,11 @@ html[lang="zh-TW"] #battle-result-screen .battle-score-card.first {
     text-shadow: 3px 4px var(--friend-ink);
 }
 #battle-result-screen {
-    --battle-metric-art: url('./images/showa-battle-result-panel.webp');
+    --battle-metric-art: var(--pitcher-world8-art, url('./images/showa-battle-result-panel.webp'));
     --battle-caption-paper: #fff1cdc9;
 }
 #game-wrapper[data-battle-view="friend"] #battle-result-screen {
-    --battle-metric-art: url('./images/showa-friend-result-panel.webp?v=lobby-characters');
+    --battle-metric-art: var(--pitcher-friend-result-art, url('./images/showa-friend-result-panel.webp?v=lobby-characters'));
     --battle-caption-paper: #e7f4e6dc;
 }
 #game-wrapper[data-battle-view="friend"] #battle-result-screen .battle-result-metrics {

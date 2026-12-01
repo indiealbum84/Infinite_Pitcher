@@ -154,13 +154,21 @@
             position: absolute;
             inset: 0;
             z-index: 9;
-            background: var(--title-pitcher-scene, none) center / cover no-repeat,
-                #f9edcf url('./images/title-pitch-follow-through-v4.webp') center / cover no-repeat;
+            background: #f9edcf url('./images/title-pitch-follow-through-v4.webp') center / cover no-repeat;
             pointer-events: none;
         }
 
         :is(#splash-screen, #intro-screen):not(.hidden) ~ #title-scenery {
             display: block;
+        }
+
+        #title-scenery[data-pitcher-pending] { background-image: none; }
+        .title-pitcher-overlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         #splash-screen {
@@ -3816,7 +3824,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=battle-winner-fireworks">
+    <link rel="stylesheet" href="./game-art.css?v=selected-pitcher-results">
 
 </head>
 
@@ -3857,47 +3865,6 @@
             <h1 class="game-title" lang="en"><img src="./images/showa-infinite-pitching-title.webp" alt="Infinite Pitching" width="1150" height="412" fetchpriority="high"></h1>
             <button id="title-start-btn" type="button" class="start-btn" lang="en">START</button>
         </div>
-        <script>
-            (() => {
-                const studio = document.getElementById('studio-splash');
-                const stamp = studio.querySelector('img');
-                const splash = document.getElementById('splash-screen');
-                const logo = splash.querySelector('.game-title img');
-                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-                const showTitle = () => {
-                    clearTimeout(stampFallback);
-                    studio.remove();
-                    splash.classList.remove('hidden');
-                    if (reduceMotion.matches) {
-                        splash.classList.remove('splash-loading');
-                        return;
-                    }
-                    const reveal = () => {
-                        clearTimeout(logoFallback);
-                        splash.classList.replace('splash-loading', 'splash-opening');
-                    };
-                    const logoFallback = setTimeout(reveal, 450);
-                    if (typeof logo.decode === 'function') logo.decode().then(reveal, reveal);
-                    else reveal();
-                };
-                const stampReady = () => {
-                    if (!studio.isConnected) return;
-                    if (!stamp.naturalWidth) {
-                        showTitle();
-                        return;
-                    }
-                    clearTimeout(stampFallback);
-                    // Match the one-shot GIF, including its last-frame hold.
-                    setTimeout(showTitle, reduceMotion.matches ? 850 : 2280);
-                };
-                const stampFallback = setTimeout(showTitle, 1500);
-                if (stamp.complete) stampReady();
-                else {
-                    stamp.addEventListener('load', stampReady, { once: true });
-                    stamp.addEventListener('error', stampReady, { once: true });
-                }
-            })();
-        </script>
 
         <!-- 게임 최초 시작 시 영구 게임 이름 등록 & Google/Apple 계정 복원 모달 -->
         <div id="initial-profile-screen" class="screen hidden">
@@ -3997,11 +3964,82 @@
             } catch {}
 
             function showTitlePitcher() {
+                const id = titlePitcher;
                 const scene = document.getElementById('title-scenery');
-                if (titlePitcher === '1') scene.style.removeProperty('--title-pitcher-scene');
-                else scene.style.setProperty('--title-pitcher-scene', `url('./images/title-pitchers/${titlePitcher}-overlay.webp?v=roster')`);
+                const visibleOverlay = scene.querySelector('.title-pitcher-overlay');
+                if (id === '1') {
+                    visibleOverlay?.remove();
+                    scene.removeAttribute('data-pitcher-pending');
+                    return Promise.resolve();
+                }
+                if (!visibleOverlay) scene.setAttribute('data-pitcher-pending', '');
+                const overlay = new Image();
+                overlay.className = 'title-pitcher-overlay';
+                overlay.alt = '';
+                overlay.fetchPriority = 'high';
+                const loaded = new Promise((resolve, reject) => {
+                    overlay.addEventListener('load', resolve, { once: true });
+                    overlay.addEventListener('error', reject, { once: true });
+                });
+                overlay.src = `./images/title-pitchers/${id}-overlay.webp?v=roster`;
+                return loaded.then(() => overlay.decode?.().catch(() => {})).then(() => {
+                    if (id !== titlePitcher) return;
+                    const currentOverlay = scene.querySelector('.title-pitcher-overlay');
+                    if (currentOverlay) currentOverlay.replaceWith(overlay);
+                    else scene.prepend(overlay);
+                    scene.removeAttribute('data-pitcher-pending');
+                }, () => {
+                    if (id === titlePitcher) scene.removeAttribute('data-pitcher-pending');
+                });
             }
-            showTitlePitcher();
+            const initialTitlePitcher = showTitlePitcher();
+        </script>
+
+        <script>
+            (() => {
+                const studio = document.getElementById('studio-splash');
+                const stamp = studio.querySelector('img');
+                const splash = document.getElementById('splash-screen');
+                const logo = splash.querySelector('.game-title img');
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+                let leavingStudio = false;
+                const showTitle = async () => {
+                    if (leavingStudio) return;
+                    leavingStudio = true;
+                    clearTimeout(stampFallback);
+                    // Keep the studio screen in place for a short wait on a cold cache.
+                    await Promise.race([initialTitlePitcher, new Promise(resolve => setTimeout(resolve, 650))]);
+                    studio.remove();
+                    splash.classList.remove('hidden');
+                    if (reduceMotion.matches) {
+                        splash.classList.remove('splash-loading');
+                        return;
+                    }
+                    const reveal = () => {
+                        clearTimeout(logoFallback);
+                        splash.classList.replace('splash-loading', 'splash-opening');
+                    };
+                    const logoFallback = setTimeout(reveal, 450);
+                    if (typeof logo.decode === 'function') logo.decode().then(reveal, reveal);
+                    else reveal();
+                };
+                const stampReady = () => {
+                    if (!studio.isConnected) return;
+                    if (!stamp.naturalWidth) {
+                        showTitle();
+                        return;
+                    }
+                    clearTimeout(stampFallback);
+                    // Match the one-shot GIF, including its last-frame hold.
+                    setTimeout(showTitle, reduceMotion.matches ? 850 : 2280);
+                };
+                const stampFallback = setTimeout(showTitle, 1500);
+                if (stamp.complete) stampReady();
+                else {
+                    stamp.addEventListener('load', stampReady, { once: true });
+                    stamp.addEventListener('error', stampReady, { once: true });
+                }
+            })();
         </script>
 
         <div id="title-pitcher-modal" class="screen comic-popup-layer hidden" onclick="if (event.target === this) closeTitlePitcherPicker()">
@@ -4308,7 +4346,7 @@
             </div>
             <header class="battle-lobby-cover">
                 <img src="./images/showa-world8-roster.webp?v=blond-pitcher" alt="" width="1600" height="534">
-                <img class="friend-lobby-only friend-cover-art" src="./images/showa-friend-cover.webp" alt="" loading="lazy" width="1200" height="482">
+                <img class="friend-lobby-only friend-cover-art" data-pitcher-art="friend-cover" src="./images/showa-friend-cover.webp" alt="" loading="lazy" width="1200" height="482">
                 <h1 class="battle-title" id="battle-screen-title">세계 8인 배틀</h1>
             </header>
             <div class="battle-header-badges">
@@ -4412,7 +4450,7 @@
         </div>
 
         <div id="flashball-announce" class="special-cutin" data-move="flashball" lang="en">
-            <img src="./images/showa-cutin-flashball.webp" alt="" fetchpriority="low">
+            <img data-pitcher-art="flashball" src="./images/showa-cutin-flashball.webp" alt="" fetchpriority="low">
             <strong class="special-cutin-title">
                 <span>FLASHBALL</span>
                 <img class="special-title-art" src="./images/showa-letter-flashball.webp" alt="FLASHBALL" fetchpriority="low" hidden onload="this.hidden = false; this.previousElementSibling.hidden = true">
@@ -4420,7 +4458,7 @@
         </div>
 
         <div id="stripeball-announce" class="special-cutin" data-move="stripeball" lang="en">
-            <img src="./images/showa-cutin-stripeball.webp" alt="" fetchpriority="low">
+            <img data-pitcher-art="stripeball" src="./images/showa-cutin-stripeball.webp" alt="" fetchpriority="low">
             <strong class="special-cutin-title">
                 <span>STRIPEBALL</span>
                 <img class="special-title-art" src="./images/showa-letter-stripeball.webp" alt="STRIPEBALL" fetchpriority="low" hidden onload="this.hidden = false; this.previousElementSibling.hidden = true">
@@ -4428,7 +4466,7 @@
         </div>
 
         <div id="mirrorball-announce" class="special-cutin" data-move="mirrorball" lang="en">
-            <img src="./images/showa-cutin-mirrorball.webp" alt="" fetchpriority="low">
+            <img data-pitcher-art="mirrorball" src="./images/showa-cutin-mirrorball.webp" alt="" fetchpriority="low">
             <strong class="special-cutin-title">
                 <span>MIRRORBALL</span>
                 <img class="special-title-art" src="./images/showa-letter-mirrorball.webp" alt="MIRRORBALL" fetchpriority="low" hidden onload="this.hidden = false; this.previousElementSibling.hidden = true">
@@ -4436,7 +4474,7 @@
         </div>
 
         <div id="fireball-announce" class="special-cutin" data-move="fireball" lang="en">
-            <img src="./images/showa-cutin-fireball.webp" alt="" fetchpriority="low">
+            <img data-pitcher-art="fireball" src="./images/showa-cutin-fireball.webp" alt="" fetchpriority="low">
             <strong class="special-cutin-title">
                 <span>FIREBALL</span>
                 <img class="special-title-art" src="./images/showa-letter-fireball.webp" alt="FIREBALL" fetchpriority="low" hidden onload="this.hidden = false; this.previousElementSibling.hidden = true">
@@ -4555,6 +4593,41 @@
             pitcherAtlas.src = `./images/pitcher-motion/${titlePitcher}.webp`;
         }
         loadSelectedPitcherAtlas();
+
+        const defaultPitcherArt = {
+            solo: 'showa-comic-results/determined-ink-bubble.webp',
+            record: 'showa-comic-results/celebrate-ink-bubble.webp',
+            world8: 'showa-battle-result-panel.webp',
+            'friend-result': 'showa-friend-result-panel.webp?v=lobby-characters',
+            'friend-cover': 'showa-friend-cover.webp',
+            fireball: 'showa-cutin-fireball.webp',
+            mirrorball: 'showa-cutin-mirrorball.webp',
+            stripeball: 'showa-cutin-stripeball.webp',
+            flashball: 'showa-cutin-flashball.webp'
+        };
+
+        function pitcherArtUrl(key) {
+            const art = titlePitcher === '1' ? defaultPitcherArt[key] : `pitcher-illustrations/${titlePitcher}/${key}.webp`;
+            return `./images/${art}`;
+        }
+
+        function loadPitcherIllustrations() {
+            const wrapper = document.getElementById('game-wrapper');
+            for (const key of ['solo', 'record', 'world8', 'friend-result']) {
+                const src = pitcherArtUrl(key);
+                wrapper.style.setProperty(`--pitcher-${key}-art`, `url('${src}')`);
+                if (titlePitcher !== '1') {
+                    const preload = new Image();
+                    preload.fetchPriority = 'low';
+                    preload.src = src;
+                }
+            }
+            for (const image of document.querySelectorAll('[data-pitcher-art]')) {
+                const src = pitcherArtUrl(image.dataset.pitcherArt);
+                if (image.getAttribute('src') !== src) image.src = src;
+            }
+        }
+        loadPitcherIllustrations();
 
         const ingameFieldBgImg = loadGameArt('field-perspective');
         const ingameStadiumBgImg = loadGameArt('stadium-perspective');
@@ -5762,6 +5835,7 @@
             try { localStorage.setItem(TITLE_PITCHER_KEY, id); } catch {}
             showTitlePitcher();
             loadSelectedPitcherAtlas();
+            loadPitcherIllustrations();
             closeTitlePitcherPicker();
             playSfx('click', 0.7);
             triggerHaptic('light');
@@ -7815,7 +7889,7 @@
                 const { prevBest, ranks } = evaluateScore(finalScore);
                 updateGameOverWorld8PromoUI();
                 const breaksRecord = finalScore > prevBest;
-                if (breaksRecord) new Image().src = './images/showa-comic-results/celebrate-ink-bubble.webp';
+                if (breaksRecord) new Image().src = pitcherArtUrl('record');
                 rows[0].dataset.flagArt = normalizeFlagArtCode(userCountry);
                 record.classList.remove('is-new-best');
                 bestValue.textContent = prevBest;
