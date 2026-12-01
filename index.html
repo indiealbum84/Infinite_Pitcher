@@ -11787,32 +11787,11 @@
                 checkUnlock: (stats) => stats.wins >= 20
             },
             {
-                id: 'flame',
-                name: { ko: '골든 프레임', ja: 'ゴールデンフレーム', en: 'Golden Flame', 'zh-TW': '黃金烈焰', es: 'Llama Dorada' },
-                desc: { ko: '타오르는 황금 불꽃 궤적<br>+ 황금 오라', ja: '燃え上がる黄金軌跡<br>＋ ゴールドオーラ', en: 'Golden flame trail<br>& blazing aura', 'zh-TW': '燃燒黃金火焰軌跡<br>＋ 金色光環', es: 'Estela fuego dorado<br>y aura ardiente' },
-                condition: { ko: '하루에 배틀 50판 플레이 달성', ja: '1日にバトル50回プレイ達成', en: 'Play 50 Battles in a single day', 'zh-TW': '單日遊玩對戰達 50 場', es: 'Juega 50 Batallas en un día' },
-                checkUnlock: (stats, bestScore, maxStreak, rating, dailyMax) => (dailyMax || getDailyBattleMaxMatches()) >= 50
-            },
-            {
                 id: 'spark',
                 name: { ko: '블루 스파크', ja: 'ブルースパーク', en: 'Blue Spark', 'zh-TW': '藍色電光', es: 'Chispa Azul' },
                 desc: { ko: '푸른 번개 스파크 궤적<br>+ 일렉트릭 오라', ja: '青い雷撃スパーク軌跡<br>＋ 電撃オーラ', en: 'Blue lightning trail<br>& electric aura', 'zh-TW': '藍色雷電火花軌跡<br>＋ 電擊光環', es: 'Estela rayo azul<br>y aura eléctrica' },
                 condition: { ko: '8인 배틀 100승 달성', ja: '8人バトル100勝達成', en: 'Win 100 Battle matches', 'zh-TW': '8人對戰累計 100 勝', es: 'Gana 100 Batallas 8P' },
                 checkUnlock: (stats) => stats.wins >= 100
-            },
-            {
-                id: 'sakura',
-                name: { ko: '사쿠라 블룸', ja: 'サクラブルーム', en: 'Sakura Bloom', 'zh-TW': '櫻花綻放', es: 'Flor de Sakura' },
-                desc: { ko: '흩날리는 벚꽃잎 궤적<br>+ 핑크 스프링 오라', ja: '舞い散る桜の花びら軌跡<br>＋ ピンクオーラ', en: 'Drifting sakura trail<br>& pink aura', 'zh-TW': '飄落櫻花瓣軌跡<br>＋ 粉櫻光環', es: 'Estela pétalos sakura<br>y aura rosa' },
-                condition: { ko: '나홀로 특훈 200점 돌파', ja: 'ひとり特訓200点突破', en: 'Reach 200+ pts in Solo mode', 'zh-TW': '單人特訓突破 200 分', es: 'Supera 200 pts en modo Solo' },
-                checkUnlock: (stats, bestScore) => bestScore >= 200
-            },
-            {
-                id: 'emperor',
-                name: { ko: '황제 크라운', ja: 'エンペラークラウン', en: 'Emperor Crown', 'zh-TW': '皇帝皇冠', es: 'Corona Imperial' },
-                desc: { ko: '백금·황금 별빛 궤적<br>+ 황제 크라운 오라', ja: '白金・黄金の星光軌跡<br>＋ 皇帝オーラ', en: 'Royal gold starlight trail<br>& crown aura', 'zh-TW': '白金黃金星光軌跡<br>＋ 皇帝光環', es: 'Estela estelar dorada<br>y aura imperial' },
-                condition: { ko: '나홀로 특훈 500점 돌파', ja: 'ひとり特訓500点突破', en: 'Reach 500+ pts in Solo mode', 'zh-TW': '單人特訓突破 500 分', es: 'Supera 500 pts en modo Solo' },
-                checkUnlock: (stats, bestScore) => bestScore >= 500
             },
             {
                 id: 'rainbow',
@@ -11827,6 +11806,27 @@
                 desc: { ko: '찬란한 쌍무지개 잔상<br>+ 은하수 네온 오라', ja: '輝く二重虹の残像<br>＋ 天の川ネオンオーラ', en: 'Double rainbow trail<br>& galaxy aura', 'zh-TW': '璀璨雙彩虹殘影<br>＋ 銀河霓虹光環', es: 'Estela doble arcoíris<br>y aura galáctica' },
                 condition: { ko: '8인 배틀 20연승 달성', ja: '8人バトル20連勝達成', en: 'Achieve 20 Win Streak in Battle', 'zh-TW': '8人對戰達成 20 連勝', es: 'Logra 20 victorias seguidas en Batalla' },
                 checkUnlock: (stats, bestScore, maxStreak) => maxStreak >= 20
+            },
+            {
+                id: 'flame',
+                name: { ko: '골든 프레임', ja: 'ゴールデンフレーム', en: 'Golden Flame', 'zh-TW': '黃金烈焰', es: 'Llama Dorada' },
+                desc: { ko: '타오르는 황금 불꽃 궤적<br>+ 황금 오라', ja: '燃え上がる黄金軌跡<br>＋ ゴールドオーラ', en: 'Golden flame trail<br>& blazing aura', 'zh-TW': '燃燒黃金火焰軌跡<br>＋ 金色光環', es: 'Estela fuego dorado<br>y aura ardiente' },
+                condition: { ko: '하루에 배틀 50판 플레이 달성', ja: '1日にバトル50回プレイ達成', en: 'Play 50 Battles in a single day', 'zh-TW': '單日遊玩對戰達 50 場', es: 'Juega 50 Batallas en un día' },
+                checkUnlock: (stats, bestScore, maxStreak, rating, dailyMax) => (dailyMax || getDailyBattleMaxMatches()) >= 50
+            },
+            {
+                id: 'sakura',
+                name: { ko: '사쿠라 블룸', ja: 'サクラブルーム', en: 'Sakura Bloom', 'zh-TW': '櫻花綻放', es: 'Flor de Sakura' },
+                desc: { ko: '흩날리는 벚꽃잎 궤적<br>+ 핑크 스프링 오라', ja: '舞い散る桜の花びら軌跡<br>＋ ピンクオーラ', en: 'Drifting sakura trail<br>& pink aura', 'zh-TW': '飄落櫻花瓣軌跡<br>＋ 粉櫻光環', es: 'Estela pétalos sakura<br>y aura rosa' },
+                condition: { ko: '나홀로 특훈 200점 돌파', ja: 'ひとり特訓200点突破', en: 'Reach 200+ pts in Solo mode', 'zh-TW': '單人特訓突破 200 分', es: 'Supera 200 pts en modo Solo' },
+                checkUnlock: (stats, bestScore) => bestScore >= 200
+            },
+            {
+                id: 'emperor',
+                name: { ko: '황제 크라운', ja: 'エンペラークラウン', en: 'Emperor Crown', 'zh-TW': '皇帝皇冠', es: 'Corona Imperial' },
+                desc: { ko: '백금·황금 별빛 궤적<br>+ 황제 크라운 오라', ja: '白金・黄金の星光軌跡<br>＋ 皇帝オーラ', en: 'Royal gold starlight trail<br>& crown aura', 'zh-TW': '白金黃金星光軌跡<br>＋ 皇帝光環', es: 'Estela estelar dorada<br>y aura imperial' },
+                condition: { ko: '나홀로 특훈 500점 돌파', ja: 'ひとり特訓500点突破', en: 'Reach 500+ pts in Solo mode', 'zh-TW': '單人特訓突破 500 分', es: 'Supera 500 pts en modo Solo' },
+                checkUnlock: (stats, bestScore) => bestScore >= 500
             },
             {
                 id: 'prism',
