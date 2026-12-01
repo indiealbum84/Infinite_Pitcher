@@ -4250,7 +4250,7 @@
 
             <div id="result-actions" class="hidden">
                 <div id="gameover-world8-wrap" class="gameover-world8-wrap">
-                    <div id="gameover-world8-badge" class="gameover-world8-badge">🛡️ 첫 10판 점수 하락 면제 · 첫 1승 스킨 보상!</div>
+                    <div id="gameover-world8-badge" class="gameover-world8-badge">🛡️ 첫 5판 점수 하락 면제 · 첫 1승 스킨 보상!</div>
                     <button type="button" id="gameover-world8-btn" class="start-btn gameover-world8-btn w8-battle-card locked" aria-labelledby="result-w8-button-label" aria-describedby="result-w8-lock-hint" disabled onclick="goDirectToWorld8BattleFromGameOver()">
                         <span id="result-w8-button-label" class="w8-button-label">세계 8인 배틀 출전하기</span>
                         <span class="w8-lock-overlay">
@@ -8047,7 +8047,7 @@
                 unlockConfirmBtn: '확인',
                 goBattleNowBtn: '⚡ 지금 세계 8인 배틀 출전하기',
                 gameOverBtn: '세계 8인 배틀 출전하기',
-                gameOverBadgeNew: '🎁 NEW! 첫 10판 감점 면제 · 첫 1승 스킨 보상!',
+                gameOverBadgeNew: '🎁 NEW! 첫 5판 감점 면제 · 첫 1승 스킨 보상!',
                 gameOverBadgeShield: (m, max) => `🛡️ 초심자 보호 적용 중 (${m}/${max}판 · 감점 면제)`,
                 newBadge: '🔥 NEW!'
             },
@@ -8056,7 +8056,7 @@
                 unlockConfirmBtn: 'OK',
                 goBattleNowBtn: '⚡ Enter World 8P Battle Now',
                 gameOverBtn: 'Play World 8P Battle',
-                gameOverBadgeNew: '🎁 NEW! First 10 Matches No Loss · 1st Win Skin!',
+                gameOverBadgeNew: '🎁 NEW! First 5 Matches No Loss · 1st Win Skin!',
                 gameOverBadgeShield: (m, max) => `🛡️ Rookie Shield Active (${m}/${max} · No Loss)`,
                 newBadge: '🔥 NEW!'
             },
@@ -8065,7 +8065,7 @@
                 unlockConfirmBtn: '確認',
                 goBattleNowBtn: '⚡ 今すぐ世界8人バトルへ参戦',
                 gameOverBtn: '世界8人バトルへ参戦',
-                gameOverBadgeNew: '🎁 NEW! 最初の10戦レート低下なし・初勝利報酬！',
+                gameOverBadgeNew: '🎁 NEW! 最初の5戦レート低下なし・初勝利報酬！',
                 gameOverBadgeShield: (m, max) => `🛡️ 初心者保護適用中 (${m}/${max}戦・低下なし)`,
                 newBadge: '🔥 NEW!'
             },
@@ -8074,7 +8074,7 @@
                 unlockConfirmBtn: '確定',
                 goBattleNowBtn: '⚡ 立即參加世界8人對戰',
                 gameOverBtn: '參加世界8人對戰',
-                gameOverBadgeNew: '🎁 NEW! 前10場不扣積分・首勝送專屬造型！',
+                gameOverBadgeNew: '🎁 NEW! 前5場不扣積分・首勝送專屬造型！',
                 gameOverBadgeShield: (m, max) => `🛡️ 新手保護生效中 (${m}/${max}場・不扣積分)`,
                 newBadge: '🔥 NEW!'
             },
@@ -8083,7 +8083,7 @@
                 unlockConfirmBtn: 'OK',
                 goBattleNowBtn: '⚡ Entrar a Batalla Mundial 8P',
                 gameOverBtn: 'Jugar Batalla Mundial 8P',
-                gameOverBadgeNew: '🎁 ¡NUEVO! 10 partidas sin bajar · Premio 1ª victoria',
+                gameOverBadgeNew: '🎁 ¡NUEVO! 5 partidas sin bajar · Premio 1ª victoria',
                 gameOverBadgeShield: (m, max) => `🛡️ Escudo Novato Activo (${m}/${max} · Sin bajar)`,
                 newBadge: '🔥 ¡NUEVO!'
             }
@@ -12241,7 +12241,7 @@
         }
 
         // ── 1,000명 고유 봇 생태계 (20개국 야구 인기 가중치 배분 + 일반 850명/마스터 150명 0G 0W 출발 + Firebase 실시간 전적 합산) ──
-        const ROOKIE_SHIELD_MATCHES = 10;
+        const ROOKIE_SHIELD_MATCHES = 5;
         const SHARED_BOT_FIREBASE_ROOM_KEY = '_BOT'; // battles/$roomId (.write: $roomId.length === 4 규칙 즉시 호환)
         const SHARED_BOT_LOCAL_STORAGE_KEY = 'infinitePitcherSharedBots_v1';
         const RECENT_BOT_INDICES_KEY = 'infinitePitcherRecentBotIndices_v1';
@@ -12521,7 +12521,7 @@
                 const rank = Number(botPlayer.rank || 8);
                 const rawDelta = getBattleRankDelta(rank, cur.rating);
                 const nextMatches = cur.matches + 1;
-                // 봇도 첫 10판은 감점 면제 (오르는 점수만 반영)
+                // 봇도 첫 5판은 감점 면제 (오르는 점수만 반영)
                 const effectiveDelta = (nextMatches <= ROOKIE_SHIELD_MATCHES && rawDelta < 0) ? 0 : rawDelta;
                 const nextRating = Math.max(MIN_BATTLE_RATING, Math.min(10000, cur.rating + effectiveDelta));
                 const nextWins = cur.wins + (rank === 1 ? 1 : 0);
@@ -13509,7 +13509,7 @@
                         targetScore = Math.max(25, Math.round(36 + (Math.random() * 12 - 6)));
                     }
                 } else if (isBeginnerShieldTier) {
-                    // 4~10판 초심자 보호 구간 & 1,040 PT 이하: 21번 파이어볼~51번 미러볼 전후 경쟁
+                    // 4~5판 초심자 보호 구간 & 1,040 PT 이하: 21번 파이어볼~51번 미러볼 전후 경쟁
                     if (tier === 0) {
                         targetScore = Math.max(14, Math.round(20 + (Math.random() * 10 - 5) + (isHotHand ? 5 : (isUpset ? -5 : 0))));
                     } else if (tier === 1) {
