@@ -3954,14 +3954,9 @@
             </div>
         </div>
         <div id="title-scenery" aria-hidden="true"><div class="title-baseball"></div></div>
+        <script src="./pitcher-art.js?v=athlete-guides"></script>
         <script>
-            const TITLE_PITCHER_KEY = 'infinite_pitcher_title_pitcher';
-            const TITLE_PITCHER_IDS = ['1', '2', '3', '4', '5', '6', '7', '8'];
-            let titlePitcher = '1';
-            try {
-                const savedPitcher = localStorage.getItem(TITLE_PITCHER_KEY);
-                if (TITLE_PITCHER_IDS.includes(savedPitcher)) titlePitcher = savedPitcher;
-            } catch {}
+            let titlePitcher = getSavedPitcher();
 
             function showTitlePitcher() {
                 const id = titlePitcher;
@@ -3981,7 +3976,7 @@
                     overlay.addEventListener('load', resolve, { once: true });
                     overlay.addEventListener('error', reject, { once: true });
                 });
-                overlay.src = `./images/title-pitchers/${id}-overlay.webp?v=roster`;
+                overlay.src = getPitcherArtUrl(id, 'cover');
                 return loaded.then(() => overlay.decode?.().catch(() => {})).then(() => {
                     if (id !== titlePitcher) return;
                     const currentOverlay = scene.querySelector('.title-pitcher-overlay');
@@ -4346,7 +4341,7 @@
             </div>
             <header class="battle-lobby-cover">
                 <img src="./images/showa-world8-roster.webp?v=blond-pitcher" alt="" width="1600" height="534">
-                <img class="friend-lobby-only friend-cover-art" data-pitcher-art="friend-cover" src="./images/showa-friend-cover.webp" alt="" loading="lazy" width="1200" height="482">
+                <img class="friend-lobby-only friend-cover-art" data-pitcher-art="friend-cover" alt="" loading="lazy" width="1200" height="482">
                 <h1 class="battle-title" id="battle-screen-title">세계 8인 배틀</h1>
             </header>
             <div class="battle-header-badges">
@@ -4434,12 +4429,12 @@
                 <h2 id="pre-pitch-title"></h2>
                 <div class="pre-pitch-panels">
                     <div class="pre-pitch-panel">
-                        <div class="pre-pitch-art pre-pitch-art-move" aria-hidden="true"><span>←</span><img src="./images/showa-pitcher-ready.webp" alt=""><span>→</span></div>
+                        <div class="pre-pitch-art pre-pitch-art-move" aria-hidden="true"><span>←</span><img data-pitcher-art="guide-ready" alt=""><span>→</span></div>
                         <strong id="pre-pitch-move"></strong>
                         <p id="pre-pitch-aim"></p>
                     </div>
                     <div class="pre-pitch-panel">
-                        <div class="pre-pitch-art pre-pitch-art-throw" aria-hidden="true"><span class="pre-pitch-targets"><b>1</b><b>2</b><b>3</b></span><img src="./images/showa-pitcher-upfield-throw.webp" alt=""></div>
+                        <div class="pre-pitch-art pre-pitch-art-throw" aria-hidden="true"><span class="pre-pitch-targets"><b>1</b><b>2</b><b>3</b></span><img data-pitcher-art="guide-throw" alt=""></div>
                         <strong id="pre-pitch-throw"></strong>
                         <p id="pre-pitch-order"></p>
                     </div>
@@ -4450,7 +4445,7 @@
         </div>
 
         <div id="flashball-announce" class="special-cutin" data-move="flashball" lang="en">
-            <img data-pitcher-art="flashball" src="./images/showa-cutin-flashball.webp" alt="" fetchpriority="low">
+            <img data-pitcher-art="flashball" alt="" fetchpriority="low">
             <strong class="special-cutin-title">
                 <span>FLASHBALL</span>
                 <img class="special-title-art" src="./images/showa-letter-flashball.webp" alt="FLASHBALL" fetchpriority="low" hidden onload="this.hidden = false; this.previousElementSibling.hidden = true">
@@ -4458,7 +4453,7 @@
         </div>
 
         <div id="stripeball-announce" class="special-cutin" data-move="stripeball" lang="en">
-            <img data-pitcher-art="stripeball" src="./images/showa-cutin-stripeball.webp" alt="" fetchpriority="low">
+            <img data-pitcher-art="stripeball" alt="" fetchpriority="low">
             <strong class="special-cutin-title">
                 <span>STRIPEBALL</span>
                 <img class="special-title-art" src="./images/showa-letter-stripeball.webp" alt="STRIPEBALL" fetchpriority="low" hidden onload="this.hidden = false; this.previousElementSibling.hidden = true">
@@ -4466,7 +4461,7 @@
         </div>
 
         <div id="mirrorball-announce" class="special-cutin" data-move="mirrorball" lang="en">
-            <img data-pitcher-art="mirrorball" src="./images/showa-cutin-mirrorball.webp" alt="" fetchpriority="low">
+            <img data-pitcher-art="mirrorball" alt="" fetchpriority="low">
             <strong class="special-cutin-title">
                 <span>MIRRORBALL</span>
                 <img class="special-title-art" src="./images/showa-letter-mirrorball.webp" alt="MIRRORBALL" fetchpriority="low" hidden onload="this.hidden = false; this.previousElementSibling.hidden = true">
@@ -4474,7 +4469,7 @@
         </div>
 
         <div id="fireball-announce" class="special-cutin" data-move="fireball" lang="en">
-            <img data-pitcher-art="fireball" src="./images/showa-cutin-fireball.webp" alt="" fetchpriority="low">
+            <img data-pitcher-art="fireball" alt="" fetchpriority="low">
             <strong class="special-cutin-title">
                 <span>FIREBALL</span>
                 <img class="special-title-art" src="./images/showa-letter-fireball.webp" alt="FIREBALL" fetchpriority="low" hidden onload="this.hidden = false; this.previousElementSibling.hidden = true">
@@ -4582,7 +4577,7 @@
         const pitcherStumbleImg = loadGameArt('pitcher-buckling');
         const pitcherKneelImg = loadGameArt('pitcher-kneel');
         const PITCHER_ATLAS_COLUMNS = 4;
-        const PITCHER_ATLAS_TILE_WIDTH = 380;
+        const PITCHER_ATLAS_TILE_WIDTH = 576;
         const PITCHER_ATLAS_TILE_HEIGHT = 440;
         let pitcherAtlas = null;
 
@@ -4590,25 +4585,12 @@
             pitcherAtlas = null;
             if (titlePitcher === '1') return;
             pitcherAtlas = new Image();
-            pitcherAtlas.src = `./images/pitcher-motion/${titlePitcher}.webp`;
+            pitcherAtlas.src = `./images/pitcher-motion/${titlePitcher}.webp?v=athlete-builds`;
         }
         loadSelectedPitcherAtlas();
 
-        const defaultPitcherArt = {
-            solo: 'showa-comic-results/determined-ink-bubble.webp',
-            record: 'showa-comic-results/celebrate-ink-bubble.webp',
-            world8: 'showa-battle-result-panel.webp',
-            'friend-result': 'showa-friend-result-panel.webp?v=lobby-characters',
-            'friend-cover': 'showa-friend-cover.webp',
-            fireball: 'showa-cutin-fireball.webp',
-            mirrorball: 'showa-cutin-mirrorball.webp',
-            stripeball: 'showa-cutin-stripeball.webp',
-            flashball: 'showa-cutin-flashball.webp'
-        };
-
         function pitcherArtUrl(key) {
-            const art = titlePitcher === '1' ? defaultPitcherArt[key] : `pitcher-illustrations/${titlePitcher}/${key}.webp`;
-            return `./images/${art}`;
+            return getPitcherArtUrl(titlePitcher, key);
         }
 
         function loadPitcherIllustrations() {
@@ -4622,10 +4604,7 @@
                     preload.src = src;
                 }
             }
-            for (const image of document.querySelectorAll('[data-pitcher-art]')) {
-                const src = pitcherArtUrl(image.dataset.pitcherArt);
-                if (image.getAttribute('src') !== src) image.src = src;
-            }
+            updatePitcherImages(titlePitcher);
         }
         loadPitcherIllustrations();
 
@@ -9983,9 +9962,11 @@
                 if (isSpriteReady(pitcherAtlas)) {
                     const atlasX = index % PITCHER_ATLAS_COLUMNS * PITCHER_ATLAS_TILE_WIDTH;
                     const atlasY = Math.floor(index / PITCHER_ATLAS_COLUMNS) * PITCHER_ATLAS_TILE_HEIGHT;
-                    ctx.drawImage(pitcherAtlas, atlasX, atlasY, sprite.naturalWidth, sprite.naturalHeight,
-                        left, top, pitcherW, pitcherH);
-                } else {
+                    // Each pose is registered to the original foot pivot within a wider tile.
+                    const atlasWidth = pitcherH * PITCHER_ATLAS_TILE_WIDTH / sprite.naturalHeight;
+                    ctx.drawImage(pitcherAtlas, atlasX, atlasY, PITCHER_ATLAS_TILE_WIDTH, sprite.naturalHeight,
+                        left + (pitcherW - atlasWidth) / 2, top, atlasWidth, pitcherH);
+                } else if (!pitcherAtlas || pitcherAtlas.complete) {
                     ctx.drawImage(sprite, left, top, pitcherW, pitcherH);
                 }
                 if (gameState === 'COUNTDOWN' && showPitcherPreGameBubble && pitcherPreGameQuote) {

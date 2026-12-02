@@ -1,9 +1,10 @@
 const path = require('node:path');
+const os = require('node:os');
 const fs = require('node:fs/promises');
 const sharp = require('sharp');
 
 const imageDir = path.resolve(__dirname, '..', 'images');
-const tileWidth = 380;
+const tileWidth = 576;
 const tileHeight = 440;
 const sheetWidth = tileWidth * 4;
 const sheetHeight = tileHeight * 2;
@@ -138,14 +139,15 @@ async function main() {
     if (width > tileWidth || height > tileHeight) throw new Error(`Sprite exceeds its atlas cell: ${frame.file}`);
     return { data, width, height, masks: spriteMasks(data, width, height, frame) };
   }));
-  const destination = path.join(imageDir, 'pitcher-motion');
+  // Recolors are pose guides. The shipped athletes have individually drawn bodies.
+  const destination = path.join(os.tmpdir(), 'infinite-pitcher-pose-guides');
   await fs.mkdir(destination, { recursive: true });
   for (const [id, palette] of Object.entries(colors)) {
     const atlas = Buffer.alloc(sheetWidth * sheetHeight * 4);
     for (const [index, original] of originals.entries()) {
       const sprite = renderSprite(original, palette);
       const stride = original.width * 4;
-      const left = (index % 4) * tileWidth;
+      const left = (index % 4) * tileWidth + Math.round((tileWidth - original.width) / 2);
       const top = Math.floor(index / 4) * tileHeight;
       for (let y = 0; y < original.height; y++) {
         sprite.copy(atlas, ((top + y) * sheetWidth + left) * 4, y * stride, (y + 1) * stride);
@@ -154,6 +156,7 @@ async function main() {
     await sharp(atlas, { raw: { width: sheetWidth, height: sheetHeight, channels: 4 } })
       .webp({ lossless: true, effort: 6 }).toFile(path.join(destination, `${id}.webp`));
   }
+  console.log(destination);
 }
 
 main().catch(error => {

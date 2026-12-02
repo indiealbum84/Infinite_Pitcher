@@ -21,7 +21,7 @@ const copyRecursive = (src, dest) => {
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
-const items = ['index.html', 'game-art.css', 'manifest.json', 'privacy.html', 'fonts', 'images', 'sounds'];
+const items = ['index.html', 'guide.html', 'pitcher-art.js', 'game-art.css', 'manifest.json', 'privacy.html', 'fonts', 'images', 'sounds'];
 for (const item of items) {
   const src = path.join(root, item);
   if (fs.existsSync(src)) {

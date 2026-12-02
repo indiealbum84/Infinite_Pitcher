@@ -1,0 +1,40 @@
+const TITLE_PITCHER_KEY = 'infinite_pitcher_title_pitcher';
+const TITLE_PITCHER_IDS = ['1', '2', '3', '4', '5', '6', '7', '8'];
+
+function getSavedPitcher() {
+    try {
+        const id = localStorage.getItem(TITLE_PITCHER_KEY);
+        if (TITLE_PITCHER_IDS.includes(id)) return id;
+    } catch {}
+    return '1';
+}
+
+const defaultPitcherArt = {
+    'guide-ready': 'showa-pitcher-ready.webp',
+    'guide-throw': 'showa-pitcher-upfield-throw.webp',
+    solo: 'showa-comic-results/determined-ink-bubble.webp',
+    record: 'showa-comic-results/celebrate-ink-bubble.webp',
+    world8: 'showa-battle-result-panel.webp',
+    'friend-result': 'showa-friend-result-panel.webp?v=lobby-characters',
+    'friend-cover': 'showa-friend-cover.webp',
+    fireball: 'showa-cutin-fireball.webp',
+    mirrorball: 'showa-cutin-mirrorball.webp',
+    stripeball: 'showa-cutin-stripeball.webp',
+    flashball: 'showa-cutin-flashball.webp'
+};
+
+function getPitcherArtUrl(id, key) {
+    if (key === 'cover') {
+        return id === '1' ? './images/title-pitch-follow-through-v4.webp'
+            : `./images/title-pitchers/${id}-overlay.webp?v=athlete-builds`;
+    }
+    return id === '1' ? `./images/${defaultPitcherArt[key]}`
+        : `./images/pitcher-illustrations/${id}/${key}.webp?v=athlete-builds`;
+}
+
+function updatePitcherImages(id) {
+    for (const image of document.querySelectorAll('[data-pitcher-art]')) {
+        const src = getPitcherArtUrl(id, image.dataset.pitcherArt);
+        if (image.getAttribute('src') !== src) image.src = src;
+    }
+}

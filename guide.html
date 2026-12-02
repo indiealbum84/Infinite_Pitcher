@@ -594,7 +594,7 @@
         <p class="hero-copy">캐릭터를 이동해서 자동으로 날아가는 공을 숫자판에 맞히세요. 1부터 순서대로 맞힐수록 점수가 오르고, 특수공이 등장할수록 숫자판은 점점 헷갈리게 바뀝니다.</p>
       </div>
       <div class="hero-shot">
-        <img src="images/thumbnail.png" alt="무한피칭 게임 화면" onerror="this.style.display='none'">
+        <img data-pitcher-art="cover" alt="선택한 투수의 투구 자세">
       </div>
     </section>
 
@@ -611,14 +611,14 @@
       <div class="control-grid">
         <div class="control-card">
           <div class="action-mock">
-            <img src="images/showa-pitcher-ready.webp" alt="투구를 준비하는 선수">
+            <img data-pitcher-art="guide-ready" alt="투구를 준비하는 선수">
           </div>
           <span class="kbd">MOVE</span>
           <p class="pad-label"><b>좌우로 이동</b><br>드래그해 다음 숫자에 맞추세요.</p>
         </div>
         <div class="control-card">
           <div class="action-mock">
-            <img src="images/showa-pitcher-upfield-throw.webp" alt="공을 던지는 선수">
+            <img data-pitcher-art="guide-throw" alt="공을 던지는 선수">
           </div>
           <span class="kbd">AUTO</span>
           <p class="pad-label"><b>자동 투구</b><br>1, 2, 3 순서대로 맞히세요.</p>
@@ -721,7 +721,17 @@
 
   </main>
 
+  <script src="./pitcher-art.js?v=athlete-guides"></script>
   <script>
+    function refreshGuidePitcher() {
+      updatePitcherImages(getSavedPitcher());
+    }
+    refreshGuidePitcher();
+    window.addEventListener('pageshow', refreshGuidePitcher);
+    window.addEventListener('storage', event => {
+      if (!event.key || event.key === TITLE_PITCHER_KEY) refreshGuidePitcher();
+    });
+
     (function () {
       var KEY = "infinitePitcher.guide.theme";
       var root = document.documentElement;
