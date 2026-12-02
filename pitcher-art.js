@@ -23,13 +23,17 @@ const defaultPitcherArt = {
     flashball: 'showa-cutin-flashball.webp'
 };
 
+function pitcherArtVersion(id) {
+    return ['2', '4', '8'].includes(id) ? 'athlete-builds-4' : 'athlete-builds';
+}
+
 function getPitcherArtUrl(id, key) {
     if (key === 'cover') {
         return id === '1' ? './images/title-pitch-follow-through-v4.webp'
-            : `./images/title-pitchers/${id}-overlay.webp?v=athlete-builds`;
+            : `./images/title-pitchers/${id}-overlay.webp?v=${pitcherArtVersion(id)}`;
     }
     return id === '1' ? `./images/${defaultPitcherArt[key]}`
-        : `./images/pitcher-illustrations/${id}/${key}.webp?v=athlete-builds`;
+        : `./images/pitcher-illustrations/${id}/${key}.webp?v=${pitcherArtVersion(id)}`;
 }
 
 function updatePitcherImages(id) {

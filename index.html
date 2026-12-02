@@ -3954,7 +3954,7 @@
             </div>
         </div>
         <div id="title-scenery" aria-hidden="true"><div class="title-baseball"></div></div>
-        <script src="./pitcher-art.js?v=athlete-guides"></script>
+        <script src="./pitcher-art.js?v=athlete-builds-4"></script>
         <script>
             let titlePitcher = getSavedPitcher();
 
@@ -4585,7 +4585,7 @@
             pitcherAtlas = null;
             if (titlePitcher === '1') return;
             pitcherAtlas = new Image();
-            pitcherAtlas.src = `./images/pitcher-motion/${titlePitcher}.webp?v=athlete-builds`;
+            pitcherAtlas.src = `./images/pitcher-motion/${titlePitcher}.webp?v=${pitcherArtVersion(titlePitcher)}`;
         }
         loadSelectedPitcherAtlas();
 
