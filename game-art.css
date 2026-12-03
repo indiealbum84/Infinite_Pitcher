@@ -2574,19 +2574,39 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
 .title-pitcher-choice[aria-pressed="true"] { background: #ffd66a26; }
 .title-pitcher-selected {
     position: absolute;
-    inset-block-end: 12px;
+    inset-block-end: 58px;
     inset-inline-start: calc((var(--bottom-left) + var(--bottom-right)) / 2);
     transform: translateX(-50%);
     z-index: 1;
     display: grid;
-    width: 56px;
-    height: 56px;
+    width: 52px;
+    height: 52px;
     place-items: center;
     border: 3px solid var(--showa-ink);
     border-radius: 50%;
     background: var(--showa-gold);
-    font: 800 37px/1 var(--font-game);
+    font: 800 34px/1 var(--font-game);
     pointer-events: none;
+}
+.title-pitcher-name {
+    position: absolute;
+    inset-block-end: 10px;
+    inset-inline-start: calc((var(--bottom-left) + var(--bottom-right)) / 2);
+    transform: translateX(-50%);
+    z-index: 1;
+    padding: 4px 12px;
+    border: 3px solid var(--showa-ink);
+    border-radius: 999px;
+    background: var(--showa-paper);
+    color: var(--showa-ink);
+    box-shadow: 2px 3px 0 var(--showa-ink);
+    font: 900 25px/1.05 var(--font-game);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.title-pitcher-choice[aria-pressed="true"] .title-pitcher-name {
+    background: var(--showa-gold);
 }
 .title-pitcher-choice:focus-visible { background: #ffef975c; }
 .comic-popup-actions {

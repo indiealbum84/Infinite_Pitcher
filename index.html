@@ -5767,12 +5767,23 @@
 
         const comicPopupOpeners = new WeakMap();
 
+        const TITLE_PITCHER_NAMES = {
+            '1': 'Ian',
+            '2': 'Camila',
+            '3': 'Hank',
+            '4': 'Rin',
+            '5': 'Malik',
+            '6': 'Leo',
+            '7': 'Marco',
+            '8': 'Ariana'
+        };
+
         const TITLE_PITCHER_COPY = {
-            ko: { heading: '투수 선택', starter: '주인공', option: id => `투수 ${id}` },
-            en: { heading: 'Choose a pitcher', starter: 'Original', option: id => `Pitcher ${id}` },
-            ja: { heading: '投手を選ぶ', starter: '主人公', option: id => `投手 ${id}` },
-            'zh-TW': { heading: '選擇投手', starter: '主角', option: id => `投手 ${id}` },
-            es: { heading: 'Elige un lanzador', starter: 'Original', option: id => `Lanzador ${id}` }
+            ko: { heading: '투수 선택' },
+            en: { heading: 'Choose a pitcher' },
+            ja: { heading: '投手を選ぶ' },
+            'zh-TW': { heading: '選擇投手' },
+            es: { heading: 'Elige un lanzador' }
         };
 
         function openTitlePitcherPicker() {
@@ -5787,13 +5798,17 @@
                 { ids: TITLE_PITCHER_IDS.slice(4), top: [110, 309, 509, 708, 855], bottom: [4, 203, 402, 602, 855] }
             ];
             const percent = x => `${x / 855 * 100}%`;
-            const card = (id, slot, top, bottom) => `
-                <button type="button" class="title-pitcher-choice" aria-label="${id === '1' ? copy.starter : copy.option(id)}"
+            const card = (id, slot, top, bottom) => {
+                const name = TITLE_PITCHER_NAMES[id] || id;
+                return `
+                <button type="button" class="title-pitcher-choice" aria-label="${name}"
                     style="--top-left:${percent(top[slot])};--top-right:${percent(top[slot + 1])};--bottom-left:${percent(bottom[slot])};--bottom-right:${percent(bottom[slot + 1])}"
                     aria-pressed="${titlePitcher === id}" onclick="selectTitlePitcher('${id}')">
                     ${titlePitcher === id ? '<span class="title-pitcher-selected" aria-hidden="true">✓</span>' : ''}
+                    <span class="title-pitcher-name">${name}</span>
                 </button>
             `;
+            };
             grid.innerHTML = strips.map(({ ids, top, bottom }) => `
                 <div class="title-pitcher-strip" style="--top-left:${percent(top[0])};--top-right:${percent(top[4])};--bottom-left:${percent(bottom[0])};--bottom-right:${percent(bottom[4])}">
                     <img src="./images/showa-world8-roster.webp?v=blond-pitcher" width="1600" height="534" alt="" draggable="false">
