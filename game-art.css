@@ -2608,6 +2608,31 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
 .title-pitcher-choice[aria-pressed="true"] .title-pitcher-name {
     background: var(--showa-gold);
 }
+.title-pitcher-bio {
+    flex: none;
+    margin: 4px 24px 16px;
+    padding: 16px 20px;
+    border: 4px solid var(--showa-ink);
+    border-radius: 14px;
+    background: var(--showa-paper);
+    color: var(--showa-ink);
+    box-shadow: 3px 4px 0 var(--showa-ink);
+    text-align: left;
+}
+.title-pitcher-bio-name {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 4px 14px;
+    border: 3px solid var(--showa-ink);
+    border-radius: 999px;
+    background: var(--showa-gold);
+    font: 900 26px/1.1 var(--font-game);
+}
+.title-pitcher-bio-text {
+    margin: 0;
+    font: 700 26px/1.42 var(--font-game);
+    word-break: keep-all;
+}
 .title-pitcher-choice:focus-visible { background: #ffef975c; }
 .comic-popup-actions {
     display: flex;

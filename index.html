@@ -4044,6 +4044,10 @@
                     <button type="button" class="comic-popup-close" onclick="closeTitlePitcherPicker()" aria-label="닫기">×</button>
                 </header>
                 <div class="comic-popup-body" id="title-pitcher-grid"></div>
+                <div class="title-pitcher-bio" id="title-pitcher-bio" aria-live="polite"></div>
+                <footer class="comic-popup-actions">
+                    <button type="button" class="comic-popup-action primary" id="title-pitcher-confirm-btn" onclick="closeTitlePitcherPicker()">확인</button>
+                </footer>
             </section>
         </div>
 
@@ -5778,19 +5782,90 @@
             '8': 'Ariana'
         };
 
-        const TITLE_PITCHER_COPY = {
-            ko: { heading: '투수 선택' },
-            en: { heading: 'Choose a pitcher' },
-            ja: { heading: '投手を選ぶ' },
-            'zh-TW': { heading: '選擇投手' },
-            es: { heading: 'Elige un lanzador' }
+        const TITLE_PITCHER_BIOS = {
+            '1': {
+                ko: '남들보다 늦게 공을 잡았지만, 누구보다 오래 마운드에 남아 땀 흘리는 지독한 연습벌레. 지칠 줄 모르는 무한 체력으로 마운드의 끝까지 공을 뿌린다.',
+                en: 'Started pitching later than others, but outworks everyone with relentless mound sessions. Throws until the very last pitch with boundless stamina.',
+                ja: '人より遅くボールを握ったが、誰よりも長くマウンドで汗を流す練習の虫。尽きない無尽蔵の体力で最後まで投げ抜く。',
+                'zh-TW': '雖然比別人晚拿起球，卻是比誰都待在投手丘上更久的練習狂。以不知疲倦的無限體力投到最後一球。',
+                es: 'Empezó a lanzar más tarde que otros, pero entrena más horas que nadie en el montículo. Lanza hasta el final con energía inagotable.'
+            },
+            '2': {
+                ko: '육상 투척 유망주에서 마운드의 승부사로 변신한 강견의 소유자. 탄탄한 하체와 폭발적인 어깨에서 뿜어져 나오는 강속구가 포수 미트를 강타한다.',
+                en: 'A former track-and-field throwing prodigy turned fierce pitcher. Unleashes blistering fastballs powered by rock-solid legs and an explosive shoulder.',
+                ja: '陸上投擲の有望株からマウンドの勝負師へ転身した強肩の持ち主。強靭な下半身と爆発的な肩から放たれる剛速球がミットを打ち抜く。',
+                'zh-TW': '從田徑投擲新星轉戰投手丘的強肩好手。穩固下盤與爆發力十足的肩膀所催出的剛猛速球直擊捕手手套。',
+                es: 'De promesa del lanzamiento atlético a competidora feroz en el montículo. Sus rectas explosivas nacen de piernas firmes y un brazo potente.'
+            },
+            '3': {
+                ko: '화려한 이름값 대신 평생의 내공으로 대학 팀을 이끄는 베테랑 감독. 마운드를 향한 무한한 열정으로 지금도 시니어리그에서 노련한 공을 던진다.',
+                en: 'A veteran college coach who leads with lifelong craft rather than flashy fame. Still fires seasoned, cagey pitches in the senior league with undying passion.',
+                ja: '派手な名声より生涯の経験で大学チームを率いるベテラン監督。マウンドへの尽きない情熱で今もシニアリーグで老獪な球を投じる。',
+                'zh-TW': '不靠華麗名氣，而是憑一生功力帶領大學球隊的資深教練。懷抱對投手丘的無限熱情，至今仍在長青聯盟投出老練好球。',
+                es: 'Veterano entrenador universitario que lidera con toda una vida de oficio. Aún lanza con astucia en la liga sénior gracias a su pasión intacta.'
+            },
+            '4': {
+                ko: '소프트볼 무대를 평정하고 야구 마운드에 도전장을 내민 인기 스타. 작아진 공에 실린 기묘한 회전과 정교한 궤적이 스트라이크 존을 수놓는다.',
+                en: 'A star who conquered softball before stepping onto the baseball mound. Paints the strike zone with uncanny spin and razor-sharp trajectories.',
+                ja: 'ソフトボール界を制覇し野球のマウンドへ挑む人気スター。小さくなった球に乗せた独特の回転と精密な軌道がストライクゾーンを彩る。',
+                'zh-TW': '稱霸壘球舞台後轉戰棒球投手丘的人氣明星。將奇特轉速與精準軌跡灌注於小球之中，劃破好球帶。',
+                es: 'Estrella que dominó el sóftbol antes de desafiar el montículo de béisbol. Pinta la zona de strike con giros únicos y trayectorias precisas.'
+            },
+            '5': {
+                ko: '프로 지명의 문턱에서 고배를 마셨지만, 헬스장에서 땀 흘리며 재기를 노리는 청년. 무한 반복의 웨이트로 다져진 압도적 피지컬에서 묵직한 강속구를 뿜어낸다.',
+                en: 'Missed the pro draft by a hair, now grinding in the gym for a comeback. Fires heavy, overpowering fastballs built on endless reps and raw physique.',
+                ja: 'プロ指名の目前で涙を飲んだが、ジムで汗を流し再起を狙う青年。無限のウェイトで鍛え上げた圧倒的フィジカルから重い剛速球を放つ。',
+                'zh-TW': '雖在職棒選秀門檻前飲恨，仍在健身房揮汗蓄勢再起的青年。從無數重訓鍛鍊出的壓倒性體格中催出沉重速球。',
+                es: 'Se quedó a las puertas del draft profesional y ahora entrena duro para volver. Lanza rectas pesadas nacidas de una fuerza física imponente.'
+            },
+            '6': {
+                ko: '야구선수인 형과 매일 공을 주고받으며 일찍이 기본기를 완성한 유망주. 흐트러짐 없는 투구 폼으로 포수 미트 한가운데를 정확히 꿰뚫는다.',
+                en: 'A prodigy who perfected his fundamentals playing catch daily with his pro-player brother. Drills the center of the catcher’s mitt with textbook mechanics.',
+                ja: '野球選手の兄と毎日キャッチボールをして早くから基礎を完成させた逸材。乱れのない投球フォームでミットのど真ん中を正確に射抜く。',
+                'zh-TW': '每天與身為棒球員的哥哥傳接球而早早練就紮實基本功的新星。以毫無破綻的投球姿勢精準貫穿捕手手套正中央。',
+                es: 'Promesa que pulió sus fundamentos jugando a diario con su hermano pelotero. Clava la bola en el centro del guante con una mecánica impecable.'
+            },
+            '7': {
+                ko: '야구와 농구를 모두 섭렵해 즐거운 고민에 빠진 무한한 가능성의 스포츠 천재. 코트에서 길러진 남다른 탄력과 유연한 손목 스냅으로 살아 숨 쉬는 공을 구사한다.',
+                en: 'A two-sport prodigy torn between baseball and basketball. Commands lively, dancing pitches powered by court-honed spring and whip-like wrist snap.',
+                ja: '野球とバスケの両方を極め嬉しい悩みを抱える無限の可能性の天才。コートで培ったバネとしなやかな手首のスナップで生き物のような球を操る。',
+                'zh-TW': '精通棒球與籃球、陷入幸福煩惱的無限潛力運動天才。以球場磨練出的驚人彈力與靈活手腕扣殺，投出充滿生命力的球路。',
+                es: 'Genio multideporte que domina el béisbol y el baloncesto. Lanza envíos llenos de vida gracias a su impulso y muñeca elástica de la cancha.'
+            },
+            '8': {
+                ko: '휴일마저 마운드 위에서 보내는, 야구밖에 모르는 마이너리그 현역 심판. 스트라이크 존의 경계를 읽어내는 매서운 눈으로 보더라인 구석구석을 찌른다.',
+                en: 'An active minor-league umpire who spends even her days off on the mound. Nips every corner of the borderline with an eagle eye for the strike zone.',
+                ja: '休日さえマウンドで過ごす野球一筋のマイナーリーグ現役審判。ストライクゾーンの境界を見抜く鋭い眼でコーナーの隅々を突く。',
+                'zh-TW': '連休假日都在投手丘度過、眼中只有棒球的小聯盟現役裁判。以洞察好球帶邊界的銳利雙眼精準刺進邊角。',
+                es: 'Árbitra activa de ligas menores que pasa hasta sus días libres en el montículo. Ataca cada esquina del plato con ojo clínico para la zona de strike.'
+            }
         };
+
+        const TITLE_PITCHER_COPY = {
+            ko: { heading: '투수 선택', confirm: '확인' },
+            en: { heading: 'Choose a pitcher', confirm: 'OK' },
+            ja: { heading: '投手を選ぶ', confirm: '確認' },
+            'zh-TW': { heading: '選擇投手', confirm: '確定' },
+            es: { heading: 'Elige un lanzador', confirm: 'OK' }
+        };
+
+        function renderTitlePitcherBio() {
+            const box = document.getElementById('title-pitcher-bio');
+            if (!box) return;
+            const lang = currentLang || 'ko';
+            const name = TITLE_PITCHER_NAMES[titlePitcher] || titlePitcher;
+            const bioPack = TITLE_PITCHER_BIOS[titlePitcher] || {};
+            const bio = bioPack[lang] || bioPack.en || '';
+            box.innerHTML = `<strong class="title-pitcher-bio-name">${name}</strong><p class="title-pitcher-bio-text">${bio}</p>`;
+        }
 
         function openTitlePitcherPicker() {
             const copy = TITLE_PITCHER_COPY[currentLang] || TITLE_PITCHER_COPY.en;
             const modal = document.getElementById('title-pitcher-modal');
             modal.querySelector('h3').textContent = copy.heading;
             modal.querySelector('.comic-popup-close').setAttribute('aria-label', comicPopupCopy().close);
+            const confirmBtn = document.getElementById('title-pitcher-confirm-btn');
+            if (confirmBtn) confirmBtn.textContent = copy.confirm;
             const grid = document.getElementById('title-pitcher-grid');
             // Seam positions in the original 1600×534 banner, measured in each 855 px window.
             const strips = [
@@ -5801,7 +5876,7 @@
             const card = (id, slot, top, bottom) => {
                 const name = TITLE_PITCHER_NAMES[id] || id;
                 return `
-                <button type="button" class="title-pitcher-choice" aria-label="${name}"
+                <button type="button" class="title-pitcher-choice" data-pitcher-id="${id}" aria-label="${name}"
                     style="--top-left:${percent(top[slot])};--top-right:${percent(top[slot + 1])};--bottom-left:${percent(bottom[slot])};--bottom-right:${percent(bottom[slot + 1])}"
                     aria-pressed="${titlePitcher === id}" onclick="selectTitlePitcher('${id}')">
                     ${titlePitcher === id ? '<span class="title-pitcher-selected" aria-hidden="true">✓</span>' : ''}
@@ -5815,6 +5890,7 @@
                     ${ids.map((id, slot) => card(id, slot, top, bottom)).join('')}
                 </div>
             `).join('');
+            renderTitlePitcherBio();
             showComicPopup(modal.id, '[aria-pressed="true"]');
             grid.querySelector('[aria-pressed="true"]').scrollIntoView({ block: 'nearest' });
         }
@@ -5830,7 +5906,21 @@
             showTitlePitcher();
             loadSelectedPitcherAtlas();
             loadPitcherIllustrations();
-            closeTitlePitcherPicker();
+            document.querySelectorAll('#title-pitcher-grid .title-pitcher-choice').forEach(btn => {
+                const selected = btn.dataset.pitcherId === id;
+                btn.setAttribute('aria-pressed', String(selected));
+                let badge = btn.querySelector('.title-pitcher-selected');
+                if (selected && !badge) {
+                    badge = document.createElement('span');
+                    badge.className = 'title-pitcher-selected';
+                    badge.setAttribute('aria-hidden', 'true');
+                    badge.textContent = '✓';
+                    btn.prepend(badge);
+                } else if (!selected && badge) {
+                    badge.remove();
+                }
+            });
+            renderTitlePitcherBio();
             playSfx('click', 0.7);
             triggerHaptic('light');
         }
