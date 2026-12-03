@@ -13443,17 +13443,26 @@
                 }
             }
 
-            const shuffleArray = (arr) => {
-                for (let i = arr.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    const temp = arr[i];
-                    arr[i] = arr[j];
-                    arr[j] = temp;
-                }
+            // 봇 고유 인덱스 기반 5단계 활동량(매칭 빈도) 가중치 — 매번 같은 봇만 나오지 않도록 recentSet(8판 제외)과 함께 동작
+            const getBotActivityWeight = (botIndex) => {
+                const h = ((botIndex * 2654435761) >>> 0) % 100;
+                if (h < 5) return 10.0;   // 1부류: 헤비 유저 (5%)
+                if (h < 20) return 4.5;   // 2부류: 열혈 유저 (15%)
+                if (h < 50) return 2.0;   // 3부류: 일반 유저 (30%)
+                if (h < 80) return 0.8;   // 4부류: 라이트 유저 (30%)
+                return 0.25;              // 5부류: 극소량 유저 (20%)
             };
-            shuffleArray(rookieIndices);
-            shuffleArray(solidIndices);
-            shuffleArray(aceIndices);
+            const weightedShuffleArray = (arr) => {
+                const scored = arr.map(idx => ({
+                    idx,
+                    key: Math.pow(Math.max(1e-9, Math.random()), 1 / getBotActivityWeight(idx))
+                }));
+                scored.sort((a, b) => b.key - a.key);
+                for (let i = 0; i < arr.length; i++) arr[i] = scored[i].idx;
+            };
+            weightedShuffleArray(rookieIndices);
+            weightedShuffleArray(solidIndices);
+            weightedShuffleArray(aceIndices);
 
             const myStats = typeof getBattleStats === 'function' ? getBattleStats() : { matches: 0, wins: 0 };
             const myMatches = Number(myStats.matches || 0);
