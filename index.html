@@ -3824,7 +3824,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=world8-me-card-art">
+    <link rel="stylesheet" href="./game-art.css?v=world8-all-cards-portrait">
 
 </head>
 
@@ -13399,6 +13399,7 @@
                     league: myLeague,
                     streak: myStreak,
                     skin: typeof getEquippedSkin === 'function' ? getEquippedSkin() : 'classic',
+                    pitcherId: typeof titlePitcher !== 'undefined' ? titlePitcher : getSavedPitcher(),
                     country: typeof userCountry === 'string' ? userCountry : 'KR',
                     isHost: false,
                     isBot: false,
@@ -13483,6 +13484,7 @@
                 league: myLeague,
                 streak: myStreak,
                 skin: typeof getEquippedSkin === 'function' ? getEquippedSkin() : 'classic',
+                pitcherId: typeof titlePitcher !== 'undefined' ? titlePitcher : getSavedPitcher(),
                 country: typeof userCountry === 'string' ? userCountry : 'KR',
                 isHost: true,
                 isBot: false,
@@ -14920,7 +14922,8 @@
             const lang = currentLang || 'ko';
             const copy = battleCoverText();
             const renderedCards = players.map((player, index) => {
-                const label = escapeBattleText(getBattlePlayerLabel(player, index));
+                const rawLabel = getBattlePlayerLabel(player, index).replace(/^(?:\p{Regional_Indicator}{2}\s*)+/u, '').trim();
+                const label = escapeBattleText(rawLabel || `P${index + 1}`);
                 const flag = battlePlayerFlagArt(player);
                 const isMe = player.id === battlePlayerId;
                 const meClass = isMe ? ' me' : '';
@@ -14940,19 +14943,26 @@
                     es: `${streak} racha`
                 };
 
+                const myPitcherId = typeof titlePitcher !== 'undefined' ? titlePitcher : getSavedPitcher();
+                let pitcherIdx = index % 8;
+                if (isMe) {
+                    const idx = TITLE_PITCHER_IDS.indexOf(String(myPitcherId));
+                    pitcherIdx = idx >= 0 ? idx : 0;
+                } else if (player && player.pitcherId && TITLE_PITCHER_IDS.includes(String(player.pitcherId))) {
+                    pitcherIdx = TITLE_PITCHER_IDS.indexOf(String(player.pitcherId));
+                } else if (player && typeof player.botIndex === 'number') {
+                    pitcherIdx = ((player.botIndex % 8) + 8) % 8;
+                }
+
                 const flagAttr = flag ? ` data-flag-art="${flag}"` : '';
-                const myArtStyle = (isMe && typeof getPitcherArtUrl === 'function')
-                    ? ` style="--my-pitcher-art: url('${getPitcherArtUrl(typeof titlePitcher !== 'undefined' ? titlePitcher : getSavedPitcher(), 'guide-ready')}')"`
-                    : '';
-                return `<div class="battle-player-pill${meClass}${leagueClass}"${flagAttr}${myArtStyle}>
+                const posX = (pitcherIdx / 7 * 100).toFixed(3);
+                return `<div class="battle-player-pill${meClass}${leagueClass}"${flagAttr} style="--pitcher-pos-x: ${posX}%">
                     <span class="bpp-slot">${index + 1}P</span>
-                    ${isMe ? `<span class="bpp-joined-mark" aria-hidden="true">✓</span>
-                        <strong class="bpp-name">${textFor('selfLabel')}</strong><small>${copy.joined}</small>`
-                    : `<span class="bpp-skin-icon">${renderSkinBadge(skinId)}</span>
-                        <strong class="bpp-name">${label}</strong>
-                        <span class="bpp-score-val">${rating} PT</span>
-                        <span class="bpp-stat-tag">${matches}G · ${wins}W</span>
-                        ${streak >= 1 ? `<small class="bpp-streak-tag">${streakMap[lang] || streakMap.en}</small>` : ''}`}
+                    <span class="bpp-skin-icon">${renderSkinBadge(skinId)}</span>
+                    <strong class="bpp-name">${label}</strong>
+                    <span class="bpp-score-val">${rating} PT</span>
+                    <span class="bpp-stat-tag">${matches}G · ${wins}W</span>
+                    ${streak >= 1 ? `<small class="bpp-streak-tag">${streakMap[lang] || streakMap.en}</small>` : ''}
                 </div>`;
             });
             document.getElementById('battle-player-list').innerHTML = renderedCards.join('') + emptyBattleSlots(players.length, copy.waiting);

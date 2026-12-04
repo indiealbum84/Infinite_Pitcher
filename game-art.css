@@ -2304,49 +2304,57 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     box-shadow: 4px 5px 0 var(--showa-ink);
     overflow: hidden;
 }
-#game-wrapper[data-battle-view="world8"] #battle-player-list [data-flag-art] {
-    background-image: linear-gradient(#fff2cf72, #fff2cfed), var(--country-flag-art, none);
-    background-position: center;
-    background-size: cover;
-}
-#game-wrapper[data-battle-view="world8"] #battle-player-list .me {
+#game-wrapper[data-battle-view="world8"] #battle-player-list .battle-player-pill:not(.empty) {
     position: relative;
-    border-color: var(--showa-red);
-}
-#game-wrapper[data-battle-view="world8"] #battle-player-list .me[data-flag-art] {
     background-image: none;
-    background-color: #ffde85;
+    background-color: #fff2cf;
 }
-#game-wrapper[data-battle-view="world8"] #battle-player-list .me::before {
+#game-wrapper[data-battle-view="world8"] #battle-player-list .battle-player-pill:not(.empty)::before {
     content: '';
     position: absolute;
     inset: 0 0 46% 0;
-    background-image: linear-gradient(#ffde8538, #ffde8570), var(--my-pitcher-art, none);
-    background-position: center 15%;
-    background-size: cover;
+    background-image: linear-gradient(#fff2cf30, #fff2cf72), url('./images/showa-world8-roster.webp?v=blond-pitcher');
+    background-position: var(--pitcher-pos-x, 0%) 10%;
+    background-size: 800% auto;
     background-repeat: no-repeat;
     border-bottom: 3px solid #19273830;
     pointer-events: none;
     z-index: 0;
 }
-#game-wrapper[data-battle-view="world8"] #battle-player-list .me[data-flag-art]::after {
+#game-wrapper[data-battle-view="world8"] #battle-player-list [data-flag-art]::after {
     content: '';
     position: absolute;
     inset: 54% 0 0 0;
-    background-image: linear-gradient(#ffde8548, #ffde85b8), var(--country-flag-art, none);
+    background-image: linear-gradient(#fff2cf48, #fff2cfcc), var(--country-flag-art, none);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
     pointer-events: none;
     z-index: 0;
 }
-#game-wrapper[data-battle-view="world8"] #battle-player-list .me > * {
+#game-wrapper[data-battle-view="world8"] #battle-player-list .me {
+    border-color: var(--showa-red);
+    background-color: #ffde85;
+}
+#game-wrapper[data-battle-view="world8"] #battle-player-list .me::before {
+    background-image: linear-gradient(#ffde8530, #ffde8572), url('./images/showa-world8-roster.webp?v=blond-pitcher');
+}
+#game-wrapper[data-battle-view="world8"] #battle-player-list .me[data-flag-art]::after {
+    background-image: linear-gradient(#ffde8548, #ffde85cc), var(--country-flag-art, none);
+}
+#game-wrapper[data-battle-view="world8"] #battle-player-list .battle-player-pill:not(.empty) > * {
     position: relative;
     z-index: 1;
 }
-#game-wrapper[data-battle-view="world8"] #battle-player-list .me > .bpp-slot {
+#game-wrapper[data-battle-view="world8"] #battle-player-list .battle-player-pill:not(.empty) > .bpp-slot {
     position: absolute;
     z-index: 2;
+}
+#game-wrapper[data-battle-view="world8"] #battle-player-list .battle-player-pill:not(.empty) :is(.bpp-name, .bpp-score-val, .bpp-stat-tag, .bpp-streak-tag) {
+    text-shadow: 0 1px 2px #fff2cf, 0 0 6px #fff2cf;
+}
+#game-wrapper[data-battle-view="world8"] #battle-player-list .me :is(.bpp-name, .bpp-score-val, .bpp-stat-tag, .bpp-streak-tag) {
+    text-shadow: 0 1px 2px #ffde85, 0 0 6px #ffde85;
 }
 [data-battle-view="world8"] #battle-player-list .empty {
     padding: 6px;
