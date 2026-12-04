@@ -339,7 +339,7 @@ html[lang="zh-TW"] {
 #game-over-screen #gameover-world8-btn {
     background:
         linear-gradient(90deg, #141f2b66, #141f2bb3 29% 71%, #141f2b66),
-        #243146 url('./images/showa-world8-roster.webp?v=blond-pitcher') center 42% / cover no-repeat !important;
+        #243146 url('./images/showa-pitcher-picker.webp') center 42% / cover no-repeat !important;
     text-shadow: 0 3px 6px #101a25;
 }
 .w8-button-label {
