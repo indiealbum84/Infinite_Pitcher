@@ -13608,6 +13608,13 @@
                 if (h < 80) return 0.8;   // 4부류: 라이트 유저 (30%)
                 return 0.25;              // 5부류: 극소량 유저 (20%)
             };
+            const shuffleArray = (arr) => {
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+                return arr;
+            };
             const weightedShuffleArray = (arr) => {
                 const scored = arr.map(idx => ({
                     idx,
@@ -13925,7 +13932,8 @@
                         if (battleRoomId === roomId && battleRole === 'host') startBattleRoom();
                     }, 3000);
                 });
-            }).catch(() => {
+            }).catch(err => {
+                console.error('[QuickMatch] finalizeQuickMatchCountdown error:', err);
                 if (battleRoomId !== roomId) return;
                 cancelBattleAfterMatchError();
             });
