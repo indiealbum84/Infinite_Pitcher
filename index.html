@@ -3824,7 +3824,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=shared-pitcher-roster">
+    <link rel="stylesheet" href="./game-art.css?v=pitcher-picker-no-scroll-4">
 
 </head>
 
@@ -4040,7 +4040,7 @@
         <div id="title-pitcher-modal" class="screen comic-popup-layer hidden" onclick="if (event.target === this) closeTitlePitcherPicker()">
             <section class="comic-popup" role="dialog" aria-modal="true" aria-labelledby="title-pitcher-heading">
                 <header class="comic-popup-head">
-                    <h3 id="title-pitcher-heading">투수 선택</h3>
+                    <h3 id="title-pitcher-heading">캐릭터 선택</h3>
                     <button type="button" class="comic-popup-close" onclick="closeTitlePitcherPicker()" aria-label="닫기">×</button>
                 </header>
                 <div class="comic-popup-body" id="title-pitcher-grid"></div>
@@ -5211,8 +5211,8 @@
                 introBubbleGuideBattle: '1000 PTからスタートして、結果次第でレートが上下するよ。<br>世界一を目指そう！',
                 leagueStandard: '一般リーグ',
                 leagueMaster: 'マスターリーグ',
-                leagueStandardDesc: '1200 PT以下',
-                leagueMasterDesc: '1200 PT超過',
+                leagueStandardDesc: '1500 PT以下',
+                leagueMasterDesc: '1500 PT超過',
                 skinModalTitle: '🏆 コレクション',
                 skinModalSubtitle: '実績を達成して特別なボールとピッチャーのコレクションを獲得しよう！',
                 skinEquipped: '装着中',
@@ -5336,8 +5336,8 @@
                 introBubbleGuideBattle: 'Start at 1000 PT—win to climb, lose to drop.<br>Aim to become the world’s best!',
                 leagueStandard: 'Standard League',
                 leagueMaster: 'Master League',
-                leagueStandardDesc: '1200 PT & Under',
-                leagueMasterDesc: 'Over 1200 PT',
+                leagueStandardDesc: '1500 PT & Under',
+                leagueMasterDesc: 'Over 1500 PT',
                 skinModalTitle: '🏆 Collection',
                 skinModalSubtitle: 'Complete achievements to unlock special ball & pitcher collections!',
                 skinEquipped: 'EQUIPPED',
@@ -5461,8 +5461,8 @@
                 introBubbleGuideBattle: '1000 PT부터 시작해 결과에 따라 점수가 오르내려.<br>세계 최고가 돼 보자!',
                 leagueStandard: '일반 리그',
                 leagueMaster: '마스터 리그',
-                leagueStandardDesc: '1200 PT 이하',
-                leagueMasterDesc: '1200 PT 초과',
+                leagueStandardDesc: '1500 PT 이하',
+                leagueMasterDesc: '1500 PT 초과',
                 skinModalTitle: '🏆 컬렉션',
                 skinModalSubtitle: '업적을 달성하여 특별한 볼과 피처 컬렉션을 획득하세요!',
                 skinEquipped: '장착중',
@@ -5586,8 +5586,8 @@
                 introBubbleGuideBattle: '從 1000 PT 開始，依比賽結果升降積分。<br>朝世界第一邁進吧！',
                 leagueStandard: '一般聯賽',
                 leagueMaster: '大師聯賽',
-                leagueStandardDesc: '1200 PT 以下',
-                leagueMasterDesc: '超過 1200 PT',
+                leagueStandardDesc: '1500 PT 以下',
+                leagueMasterDesc: '超過 1500 PT',
                 skinModalTitle: '🏆 收藏館',
                 skinModalSubtitle: '達成成就來解鎖特別的棒球與投手特效！',
                 skinEquipped: '使用中',
@@ -5711,8 +5711,8 @@
                 introBubbleGuideBattle: 'Empiezas con 1000 PT y subes o bajas según el resultado.<br>¡Sé el mejor del mundo!',
                 leagueStandard: 'Liga Estándar',
                 leagueMaster: 'Liga Maestra',
-                leagueStandardDesc: '1200 PT o menos',
-                leagueMasterDesc: 'Más de 1200 PT',
+                leagueStandardDesc: '1500 PT o menos',
+                leagueMasterDesc: 'Más de 1500 PT',
                 skinModalTitle: '🏆 Colección',
                 skinModalSubtitle: '¡Completa logros para desbloquear bolas y efectos especiales!',
                 skinEquipped: 'EN USO',
@@ -5842,12 +5842,77 @@
         };
 
         const TITLE_PITCHER_COPY = {
-            ko: { heading: '투수 선택', confirm: '확인' },
-            en: { heading: 'Choose a pitcher', confirm: 'OK' },
-            ja: { heading: '投手を選ぶ', confirm: '確認' },
-            'zh-TW': { heading: '選擇投手', confirm: '確定' },
-            es: { heading: 'Elige un lanzador', confirm: 'OK' }
+            ko: { heading: '캐릭터 선택', confirm: '확인' },
+            en: { heading: 'Choose a character', confirm: 'OK' },
+            ja: { heading: 'キャラクター選択', confirm: '確認' },
+            'zh-TW': { heading: '選擇角色', confirm: '確定' },
+            es: { heading: 'Elige un personaje', confirm: 'OK' }
         };
+
+        const TITLE_PITCHER_INTRO_QUOTES = {
+            '1': {
+                ko: '좋아! 세계 최고의 투수가 되기 위해<br>오늘도 특훈이다!',
+                en: '<span class="bubble-nowrap">All right! To be the best pitcher,</span><br>time to train again today!',
+                ja: 'よしっ！世界一のピッチャーに<br>なるために、今日も特訓だ！',
+                'zh-TW': '好！為了成為世界第一的投手，<br>今天也要全力特訓！',
+                es: '¡Bien! Para ser el mejor lanzador,<br>¡hoy también toca entrenar!'
+            },
+            '2': {
+                ko: '누구보다 빠르게, 더 강하게!<br>내 강속구를 막을 자는 없어!',
+                en: 'Faster and stronger than anyone!<br>No one can stop my fastball!',
+                ja: '誰よりも速く、もっと強く！<br>私の剛速球は誰にも止められない！',
+                'zh-TW': '比誰都快、比誰都強！<br>沒有人能擋住我的剛猛速球！',
+                es: '¡Más rápido y más fuerte que nadie!<br>¡Nadie podrá detener mi recta!'
+            },
+            '3': {
+                ko: '세월이 흘러도 마운드가 좋아.<br>노련한 한 구를 보여줄 때군!',
+                en: 'Years pass, yet I still love the mound.<br>Time to show a veteran’s pitch!',
+                ja: '歳を重ねてもマウンドが恋しい。<br>老獪な一球を見せてやろう！',
+                'zh-TW': '歲月流逝，我依然熱愛投手丘。<br>該展現老將沉穩的一球了！',
+                es: 'Pasan los años, pero amo el montículo.<br>¡Hora de mostrar un envío veterano!'
+            },
+            '4': {
+                ko: '예측할 수 없는 회전과 궤적!<br>내 마구에 놀랄 준비 됐어?',
+                en: 'Unpredictable spin and movement!<br>Ready to be amazed by my pitch?',
+                ja: '予測不能な回転と軌道！<br>私の魔球に驚く準備はいい？',
+                'zh-TW': '難以預測的轉速與軌跡！<br>準備好被我的魔球驚豔了嗎？',
+                es: '¡Giro y trayectoria impredecibles!<br>¿Listo para sorprenderte con mi envío?'
+            },
+            '5': {
+                ko: '포기란 없어, 다시 정상으로!<br>압도적인 힘으로 꽂아주지!',
+                en: 'No giving up—back to the top!<br>I’ll fire it in with pure power!',
+                ja: '諦めない、再び頂点へ！<br>圧倒的なパワーで叩き込む！',
+                'zh-TW': '絕不放棄，重返巔峰！<br>用壓倒性的力量投進好球帶！',
+                es: '¡Sin rendirse, de vuelta a la cima!<br>¡Lo clavaré con pura potencia!'
+            },
+            '6': {
+                ko: '형처럼 프로 야구 선수가 될거야!',
+                en: 'I’m gonna be a pro baseball player<br>just like my brother!',
+                ja: 'お兄ちゃんみたいな<br>プロ野球選手になるんだ！',
+                'zh-TW': '我要像哥哥一樣<br>成為職業棒球選手！',
+                es: '¡Voy a ser jugador profesional<br>igual que mi hermano!'
+            },
+            '7': {
+                ko: '야구든 농구든 내 무대지!<br>이 탄력과 스냅, 감당할 수 있겠어?',
+                en: 'Baseball or basketball, it’s my stage!<br>Can you handle this spring and snap?',
+                ja: '野球もバスケも俺の舞台だ！<br>このバネとスナップ、受け止められるか？',
+                'zh-TW': '棒球還是籃球都是我的舞台！<br>接得住這股彈力與手腕爆發力嗎？',
+                es: '¡Béisbol o básquet, es mi escenario!<br>¿Aguantas este salto y muñeca?'
+            },
+            '8': {
+                ko: '스트라이크 존은 내 손안에 있어.<br>빈틈없는 보더라인 제구를 보여주지!',
+                en: 'The strike zone is in my hands.<br>Watch my pinpoint borderline control!',
+                ja: 'ストライクゾーンは私の掌中。<br>隙のないコーナーワークを見せるわ！',
+                'zh-TW': '好球帶就在我掌握之中。<br>見識一下零死角的邊角控球吧！',
+                es: 'La zona de strike está en mis manos.<br>¡Mira mi control milimétrico en las esquinas!'
+            }
+        };
+
+        function getTitlePitcherIntroQuote(id = titlePitcher, lang = currentLang) {
+            const pack = TITLE_PITCHER_INTRO_QUOTES[id] || TITLE_PITCHER_INTRO_QUOTES['1'];
+            const l = lang || 'ko';
+            return pack[l] || pack.en || pack.ko;
+        }
 
         function renderTitlePitcherBio() {
             const box = document.getElementById('title-pitcher-bio');
@@ -5892,7 +5957,6 @@
             `).join('');
             renderTitlePitcherBio();
             showComicPopup(modal.id, '[aria-pressed="true"]');
-            grid.querySelector('[aria-pressed="true"]').scrollIntoView({ block: 'nearest' });
         }
 
         function closeTitlePitcherPicker() {
@@ -5921,6 +5985,8 @@
                 }
             });
             renderTitlePitcherBio();
+            const introQuoteEl = document.getElementById('intro-bubble-quote');
+            if (introQuoteEl) introQuoteEl.innerHTML = getTitlePitcherIntroQuote(id, currentLang);
             playSfx('click', 0.7);
             triggerHaptic('light');
         }
@@ -6125,7 +6191,7 @@
                 if (el && html !== undefined) el.innerHTML = html;
             };
 
-            setHtml('intro-bubble-quote', t.introBubble);
+            setHtml('intro-bubble-quote', getTitlePitcherIntroQuote(titlePitcher, currentLang));
             updateIntroGuideUI();
             if (typeof updateSpecialGuideModalLang === 'function') updateSpecialGuideModalLang();
             setTxt('start-btn-id', menuModeLabel(t.startBtn));
@@ -11734,8 +11800,8 @@
         const ROOM_AUTO_CLOSE_SECONDS = 5;
 
         // 2개 리그 분리 매칭 큐 (Firebase 보안 규칙 $roomId.length === 4 충족: 4글자)
-        const QUICK_MATCH_QUEUE_STANDARD = '_QP1'; // 일반 리그 (1,200 PT 이하)
-        const QUICK_MATCH_QUEUE_MASTER = '_QP2';   // 마스터 리그 (1,200 PT 초과)
+        const QUICK_MATCH_QUEUE_STANDARD = '_QP1'; // 일반 리그 (1,500 PT 이하)
+        const QUICK_MATCH_QUEUE_MASTER = '_QP2';   // 마스터 리그 (1,500 PT 초과)
 
         // 랭킹 승점(PT) & 연승 & 스킨 저장소 키 및 상수
         const BATTLE_RATING_KEY = 'infinitePitcherBattleRating_v1';
@@ -11746,7 +11812,7 @@
 
         const DEFAULT_BATTLE_RATING = 1000;
         const MIN_BATTLE_RATING = 600;
-        const MASTER_LEAGUE_THRESHOLD = 1200;
+        const MASTER_LEAGUE_THRESHOLD = 1500;
 
         // 구간별 승점 배분표
         // ~1,499 PT: 1위 +20 / 2위 +12 / 3위 +6 / 4위 +1 / 5위 -1 / 6위 -6 / 7위 -12 / 8위 -20
@@ -11876,7 +11942,7 @@
                     badge: '👑',
                     color: '#ffb300',
                     queueKey: QUICK_MATCH_QUEUE_MASTER,
-                    desc: { ko: '1200 PT 초과', en: 'Over 1200 PT', ja: '1200 PT超過', 'zh-TW': '超過 1200 PT', es: 'Más de 1200 PT' }
+                    desc: { ko: '1500 PT 초과', en: 'Over 1500 PT', ja: '1500 PT超過', 'zh-TW': '超過 1500 PT', es: 'Más de 1500 PT' }
                 };
             }
             return {
@@ -11885,7 +11951,7 @@
                 badge: '🥈',
                 color: '#94a3b8',
                 queueKey: QUICK_MATCH_QUEUE_STANDARD,
-                desc: { ko: '1200 PT 이하', en: '1200 PT & Under', ja: '1200 PT以下', 'zh-TW': '1200 PT 以下', es: '1200 PT o menos' }
+                desc: { ko: '1500 PT 이하', en: '1500 PT & Under', ja: '1500 PT以下', 'zh-TW': '1500 PT 以下', es: '1500 PT o menos' }
             };
         }
 
@@ -12497,7 +12563,7 @@
             '🇫🇮': ['Sauna9', 'Sisu7', 'Lumi9', 'Karhu', 'Poron', 'Salmi', 'Hki_x', 'Tuli7']
         };
 
-        // 1,000명 고유 봇 로스터 생성 (0~849: 일반 리그 1,000 PT / 0G 0W, 850~999: 마스터 리그 1,220 PT / 0G 0W)
+        // 1,000명 고유 봇 로스터 생성 (0~849: 일반 리그 1,000 PT / 0G 0W, 850~999: 마스터 리그 1,520 PT / 0G 0W)
         const BOT_ROSTER_1000 = (() => {
             const stdEntries = [];
             const mstEntries = [];
@@ -12550,7 +12616,7 @@
 
                 const tierMod = idx % 10;
                 const tier = tierMod < 3 ? 0 : (tierMod < 8 ? 1 : 2); // 0: 루키 30%, 1: 중수 50%, 2: 에이스 20%
-                const initialRating = isMaster ? 1220 : 1000;
+                const initialRating = isMaster ? 1520 : 1000;
                 const baseTarget = isMaster
                     ? (tier === 0 ? 52 : (tier === 1 ? 76 : 104))
                     : (tier === 0 ? 15 : (tier === 1 ? 26 : 38));
@@ -12598,7 +12664,7 @@
                         sharedBotStatsCache = { ...sharedBotStatsCache, ...val };
                         persistSharedBotStatsLocal();
                     } else if (val === null) {
-                        // 최초 1회: Firebase에 1,000명 초기 상태(일반 850명 1,000 PT / 마스터 150명 1,220 PT, 0G 0W) 시드 생성
+                        // 최초 1회: Firebase에 1,000명 초기 상태(일반 850명 1,000 PT / 마스터 150명 1,520 PT, 0G 0W) 시드 생성
                         const seedPayload = {};
                         BOT_ROSTER_1000.forEach(b => {
                             seedPayload[b.botKey] = { r: b.initialRating, m: 0, w: 0, s: 0 };
@@ -13581,10 +13647,10 @@
                 lobbyDifficulty = 'easy';
             } else if (isBeginnerShieldTier || myRating <= 1080) {
                 lobbyDifficulty = lobbyRoll < 0.55 ? 'easy' : 'normal';
-            } else if (myRating <= 1150) {
+            } else if (myRating <= 1450) {
                 lobbyDifficulty = lobbyRoll < 0.15 ? 'easy' : (lobbyRoll < 0.75 ? 'normal' : 'hard');
             } else {
-                // 1,151 ~ 1,200 PT: 마스터 승급 관문 구간 (easy 제거)
+                // 1,451 ~ 1,500 PT: 마스터 승급 관문 구간 (easy 제거)
                 lobbyDifficulty = lobbyRoll < 0.55 ? 'normal' : 'hard';
             }
 
@@ -13611,11 +13677,11 @@
                 neededSolid = count - neededAce - neededRookie;
             }
 
-            // 승급 관문(1,151~1,200) 및 마스터 1,500+ 이상에서는 최소 2명의 에이스 수문장 보장
+            // 승급 관문(1,451~1,500) 및 마스터(1,501+)에서는 최소 2명의 에이스 수문장 보장
             if (activeLeague === 'master') {
                 if (myRating >= 2000) neededAce = Math.max(neededAce, Math.min(count, 3));
-                else if (myRating >= 1500) neededAce = Math.max(neededAce, Math.min(count, 2));
-            } else if (myRating >= 1151) {
+                else neededAce = Math.max(neededAce, Math.min(count, 2));
+            } else if (myRating >= 1451) {
                 neededAce = Math.max(neededAce, Math.min(count, 2));
             }
             if (isHotStreak) {
@@ -13692,8 +13758,8 @@
                         targetScore = Math.max(33, Math.round(46 + (Math.random() * 14 - 7) + (isHotHand ? 11 : (isUpset ? -11 : 0))));
                     }
                 } else {
-                    // 일반 리그 중상위 (1,041 ~ 1,200 PT): 51번 미러볼~101번 스트라이프볼 구간까지 치열한 경쟁
-                    const highTierBoost = myRating >= 1120 ? 8 : 0;
+                    // 일반 리그 중상위 (1,041 ~ 1,500 PT): 51번 미러볼~101번 스트라이프볼 구간까지 치열한 경쟁
+                    const highTierBoost = myRating >= 1300 ? 12 : (myRating >= 1120 ? 8 : 0);
                     if (tier === 0) {
                         const base = (lobbyDifficulty === 'easy' ? 20 : (lobbyDifficulty === 'hard' ? 30 : 25)) + highTierBoost;
                         targetScore = Math.max(16, Math.round(base + (Math.random() * 10 - 5) + (isHotHand ? 6 : (isUpset ? -5 : 0))));

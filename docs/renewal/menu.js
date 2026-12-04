@@ -45,7 +45,7 @@ let equippedIndex = 0;
 let language = 'ja';
 const volume = { bgm: 80, sfx: 80 };
 
-const league = () => player.rating > 1200 ? 'マスターリーグ' : '一般リーグ';
+const league = () => player.rating > 1500 ? 'マスターリーグ' : '一般リーグ';
 const canEnterWorld = () => player.best >= WORLD_UNLOCK_SCORE;
 
 function panel(title, body, back = 'home', subtitle = '') {

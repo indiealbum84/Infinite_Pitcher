@@ -2531,12 +2531,31 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     scrollbar-width: thin;
     scrollbar-color: #987e5d transparent;
 }
-#title-pitcher-modal { z-index: 100; }
+#title-pitcher-modal {
+    z-index: 100;
+    padding: 12px 24px;
+}
+#title-pitcher-modal > .comic-popup {
+    width: min(900px, 100%);
+    max-height: 100%;
+}
+#title-pitcher-modal .comic-popup-head {
+    padding: 12px 24px;
+}
+#title-pitcher-modal .title-pitcher-bio {
+    margin: 4px 24px 12px;
+    padding: 12px 18px;
+}
+#title-pitcher-modal .comic-popup-actions {
+    padding: 16px 24px 20px;
+}
 #title-pitcher-grid {
     display: grid;
     grid-auto-rows: max-content;
     align-content: start;
-    gap: 21px;
+    gap: 12px;
+    padding: 12px 24px;
+    overflow: visible;
     scroll-padding-block: 12px;
     touch-action: pan-y;
 }
