@@ -13908,6 +13908,7 @@
                             league: bot.league,
                             streak: bot.streak,
                             skin: bot.skin || 'classic',
+                            pitcherId: '1',
                             isHost: false,
                             isBot: true,
                             botIndex: typeof bot.botIndex === 'number' ? bot.botIndex : null,
@@ -14685,6 +14686,7 @@
                             league: bot.league,
                             streak: bot.streak,
                             skin: bot.skin || 'classic',
+                            pitcherId: '1',
                             isHost: false,
                             isBot: true,
                             botIndex: typeof bot.botIndex === 'number' ? bot.botIndex : null,
@@ -14945,14 +14947,12 @@
 
                 const ROSTER_SLOT_ORDER = ['1', '7', '3', '4', '5', '2', '6', '8'];
                 const myPitcherId = typeof titlePitcher !== 'undefined' ? titlePitcher : getSavedPitcher();
-                let pitcherIdx = index % 8;
+                let pitcherIdx = 0;
                 if (isMe) {
                     const idx = ROSTER_SLOT_ORDER.indexOf(String(myPitcherId));
                     pitcherIdx = idx >= 0 ? idx : 0;
-                } else if (player && player.pitcherId && ROSTER_SLOT_ORDER.includes(String(player.pitcherId))) {
+                } else if (player && !player.isBot && player.pitcherId && ROSTER_SLOT_ORDER.includes(String(player.pitcherId))) {
                     pitcherIdx = ROSTER_SLOT_ORDER.indexOf(String(player.pitcherId));
-                } else if (player && typeof player.botIndex === 'number') {
-                    pitcherIdx = ((player.botIndex % 8) + 8) % 8;
                 }
 
                 const flagAttr = flag ? ` data-flag-art="${flag}"` : '';
