@@ -3824,7 +3824,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=pitcher-picker-no-scroll-4">
+    <link rel="stylesheet" href="./game-art.css?v=world8-me-card-art">
 
 </head>
 
@@ -14941,7 +14941,10 @@
                 };
 
                 const flagAttr = flag ? ` data-flag-art="${flag}"` : '';
-                return `<div class="battle-player-pill${meClass}${leagueClass}"${flagAttr}>
+                const myArtStyle = (isMe && typeof getPitcherArtUrl === 'function')
+                    ? ` style="--my-pitcher-art: url('${getPitcherArtUrl(typeof titlePitcher !== 'undefined' ? titlePitcher : getSavedPitcher(), 'guide-ready')}')"`
+                    : '';
+                return `<div class="battle-player-pill${meClass}${leagueClass}"${flagAttr}${myArtStyle}>
                     <span class="bpp-slot">${index + 1}P</span>
                     ${isMe ? `<span class="bpp-joined-mark" aria-hidden="true">✓</span>
                         <strong class="bpp-name">${textFor('selfLabel')}</strong><small>${copy.joined}</small>`
