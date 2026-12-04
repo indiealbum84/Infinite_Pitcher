@@ -7571,9 +7571,547 @@
             }
         };
 
+        const PITCHER_PREGAME_QUOTES_BY_ID = {
+            '1': PITCHER_PREGAME_QUOTES,
+            '2': {
+                solo: {
+                    ko: [
+                        '탄탄한 하체로 중심 잡고 힘껏 던진다!',
+                        '폭발적인 어깨 감각, 오늘도 최고 컨디션!',
+                        '투척 유망주 시절의 탄력, 마운드에 쏟자!',
+                        '더 빠르게, 더 강하게 기록을 깨 보자!',
+                        '자, 포수 미트를 뚫을 듯이 쏘아 볼까?'
+                    ],
+                    en: [
+                        'Plant strong legs and fire with everything!',
+                        'Explosive shoulder feel—peak form today!',
+                        'Bring that track-and-field power to the mound!',
+                        'Faster and stronger—let’s shatter the record!',
+                        'Ready to fire straight through the mitt?'
+                    ],
+                    ja: [
+                        '強靭な下半身で踏ん張り思い切り投げる！',
+                        '爆発的な肩のキレ、今日も絶好調！',
+                        '投擲有望株のバネをマウンドに注ごう！',
+                        'もっと速く、もっと強く記録を更新しよう！',
+                        'さあ、ミットを突き抜ける一球を放つか！'
+                    ],
+                    'zh-TW': [
+                        '穩住下盤重心，全力投出每一球！',
+                        '爆發力十足的肩膀手感，今天狀態絕佳！',
+                        '把田徑投擲的彈力全傾注到投手丘上！',
+                        '更快、更強，一起打破紀錄吧！',
+                        '來吧，投出彷彿要貫穿捕手手套的速球！'
+                    ],
+                    es: [
+                        '¡Firme en las piernas y a lanzar con todo!',
+                        '¡Hombro explosivo y en plena forma hoy!',
+                        '¡Llevemos esa potencia atlética al montículo!',
+                        '¡Más rápido, más fuerte, a romper el récord!',
+                        '¿Listo para atravesar el guante del receptor?'
+                    ]
+                },
+                battle: {
+                    ko: [
+                        '내 폭발적인 강속구, 눈으로 쫓을 수 있을까?',
+                        '누구보다 빠른 공으로 승부를 끝내주지!',
+                        '마운드 위 승부사는 절대 물러서지 않아!',
+                        '강견의 위력이 뭔지 제대로 보여줄게!',
+                        '자, 전력 투구 승부 시작한다!'
+                    ],
+                    en: [
+                        'Can your eyes even track my blazing fastball?',
+                        'I’ll end this duel with unmatched velocity!',
+                        'A true competitor never backs down on the mound!',
+                        'Time to show the power of a cannon arm!',
+                        'Now, let the full-power showdown begin!'
+                    ],
+                    ja: [
+                        '私の爆発的な剛速球、目で追えるかな？',
+                        '誰よりも速い球で勝負を決めてやる！',
+                        'マウンドの勝負師は絶対に退かない！',
+                        '強肩の威力を思い知らせてあげる！',
+                        'さあ、全力投球の真剣勝負だ！'
+                    ],
+                    'zh-TW': [
+                        '我爆發力十足的剛猛速球，眼睛跟得上嗎？',
+                        '用比誰都快的球速直接終結勝負！',
+                        '投手丘上的勝負師絕不退縮！',
+                        '讓你們見識一下強肩的真正威力！',
+                        '來吧，全力投球的對決開始了！'
+                    ],
+                    es: [
+                        '¿Podrás seguir con la vista mi recta explosiva?',
+                        '¡Terminaré este duelo con velocidad imparable!',
+                        '¡Una competidora jamás retrocede en el montículo!',
+                        '¡Te mostraré el poder de un brazo de cañón!',
+                        '¡Comienza el duelo a máxima potencia!'
+                    ]
+                }
+            },
+            '3': {
+                solo: {
+                    ko: [
+                        '기본기가 탄탄해야 공이 흔들리지 않지.',
+                        '세월이 가도 마운드에 서면 설레는군.',
+                        '감독도 직접 던져 봐야 감을 잃지 않는 법!',
+                        '자, 오늘도 노련하게 폼을 다듬어 볼까.',
+                        '열정에는 나이가 없는 법이지!'
+                    ],
+                    en: [
+                        'Solid fundamentals keep every pitch steady.',
+                        'No matter the years, the mound still thrills me.',
+                        'Even a coach has to throw to stay sharp!',
+                        'Let’s polish my veteran mechanics today.',
+                        'True passion knows no age!'
+                    ],
+                    ja: [
+                        '基本が盤石であってこそ球はブレない。',
+                        '歳月を重ねてもマウンドに立てば胸が躍るな。',
+                        '監督も自ら投げてこそ感覚を失わないものだ！',
+                        'さあ、今日も老練にフォームを整えるとしよう。',
+                        '情熱に年齢は関係ないのさ！'
+                    ],
+                    'zh-TW': [
+                        '基本功紮實，球路才不會動搖。',
+                        '無論過了多少年，站上投手丘依然令人熱血沸騰。',
+                        '教練也得親自上陣投球，才不會生疏！',
+                        '來，今天也沉穩地調整投球姿勢吧。',
+                        '熱情是沒有年齡界線的！'
+                    ],
+                    es: [
+                        'Con fundamentos sólidos, ningún envío tiembla.',
+                        'Pasen los años, el montículo aún me emociona.',
+                        '¡Hasta el entrenador debe lanzar para no oxidarse!',
+                        'Pulamos la mecánica con oficio un día más.',
+                        '¡La pasión no entiende de edad!'
+                    ]
+                },
+                battle: {
+                    ko: [
+                        '젊은 친구들, 베테랑의 내공을 보여주지!',
+                        '강속구만이 전부가 아니라는 걸 알려주마.',
+                        '노련한 한 구로 승부를 가려 볼까!',
+                        '마운드의 연륜이 무엇인지 똑똑히 보게!',
+                        '자, 시니어리그 에이스의 투구 시작이다!'
+                    ],
+                    en: [
+                        'Youngsters, witness a veteran’s lifelong craft!',
+                        'I’ll prove raw speed isn’t everything.',
+                        'Let’s settle this with one seasoned pitch!',
+                        'See what true mound experience looks like!',
+                        'Here comes the senior league ace!'
+                    ],
+                    ja: [
+                        '若い諸君、ベテランの年季を見せてやろう！',
+                        '剛速球だけがすべてではないと教えてやる。',
+                        '老獪な一球で勝負を決めようじゃないか！',
+                        'マウンドの経験とは何か、しかと見よ！',
+                        'さあ、シニアリーグのエースが投げるぞ！'
+                    ],
+                    'zh-TW': [
+                        '年輕人們，見識一下老將的深厚功力吧！',
+                        '讓你們知道球速並不是一切。',
+                        '就用老練的一球分出勝負吧！',
+                        '看清楚什麼才是投手丘上的資歷與經驗！',
+                        '來吧，長青聯盟王牌要投球了！'
+                    ],
+                    es: [
+                        '¡Jóvenes, vean el oficio de todo un veterano!',
+                        'Demostraré que la velocidad no lo es todo.',
+                        '¡Decidamos esto con un envío experimentado!',
+                        '¡Miren lo que vale la experiencia en la loma!',
+                        '¡Aquí lanza el as de la liga sénior!'
+                    ]
+                }
+            },
+            '4': {
+                solo: {
+                    ko: [
+                        '작아진 야구공, 손끝 감각 제대로 익혀 볼까?',
+                        '오늘도 스트라이크 존에 정확히 꽂아 보자!',
+                        '정교한 컨트롤, 한 번 더 다듬어 볼까?',
+                        '인기 스타도 연습을 게을리할 순 없지!',
+                        '손끝 감각이 살아 있는 걸? 좋아!'
+                    ],
+                    en: [
+                        'Smaller baseball—time to dial in my fingertips!',
+                        'Let’s hit the strike zone with pinpoint accuracy!',
+                        'One more session to sharpen my precision control!',
+                        'Even a star never skips practice!',
+                        'My fingertip feel is on point today. Nice!'
+                    ],
+                    ja: [
+                        '小さくなった硬式球、指先の感覚を掴もうか？',
+                        '今日もストライクゾーンへ正確に投げ込もう！',
+                        '精密なコントロール、もう一段磨いてみようか？',
+                        '人気スターでも練習はサボれないよね！',
+                        '指先の感覚が冴えてる！いい感じ！'
+                    ],
+                    'zh-TW': [
+                        '換成較小的棒球，好好熟悉指尖的手感吧！',
+                        '今天也要精準投進好球帶！',
+                        '把細膩的控球再打磨得更銳利吧！',
+                        '就算是人氣明星也不能疏於練習！',
+                        '指尖手感很敏銳呢，太好了！'
+                    ],
+                    es: [
+                        'Bola más pequeña, ¡a afinar el toque en los dedos!',
+                        '¡Clavemos cada envío en la zona de strike!',
+                        '¡Pulamos una vez más este control milimétrico!',
+                        '¡Ni una estrella puede saltarse el entrenamiento!',
+                        '¡Qué gran sensibilidad en los dedos hoy!'
+                    ]
+                },
+                battle: {
+                    ko: [
+                        '소프트볼 여왕의 한 구, 감당할 수 있겠어?',
+                        '빈틈없는 정교함으로 승부해 줄게!',
+                        '스트라이크 존 구석구석 놓치지 않을걸?',
+                        '야구 마운드의 주인공도 바로 나야!',
+                        '자, 이제 내 실력을 보여줄 차례야!'
+                    ],
+                    en: [
+                        'Can you handle a pitch from the softball queen?',
+                        'I’ll win this with flawless precision!',
+                        'I won’t miss a single corner of the zone!',
+                        'I’m taking the spotlight on the baseball mound too!',
+                        'Now it’s my turn to show what I’ve got!'
+                    ],
+                    ja: [
+                        'ソフトボールの女王の一球、受け止められる？',
+                        '隙のない精密さで勝負してあげる！',
+                        'ストライクゾーンの隅々まで逃さないよ？',
+                        '野球のマウンドの主役も私なんだから！',
+                        'さあ、私の実力を見せる番だよ！'
+                    ],
+                    'zh-TW': [
+                        '壘球女王的一球，你接得住嗎？',
+                        '就用零破綻的精準控球決勝負吧！',
+                        '好球帶的每個角落我都不會放過喔！',
+                        '棒球投手丘的主角也非我莫屬！',
+                        '來吧，現在輪到我展現實力了！'
+                    ],
+                    es: [
+                        '¿Aguantarás un envío de la reina del sóftbol?',
+                        '¡Te venceré con precisión impecable!',
+                        '¡No perdonaré ni una esquina de la zona!',
+                        '¡También seré la protagonista en este montículo!',
+                        '¡Ahora es mi turno de demostrar lo que valgo!'
+                    ]
+                }
+            },
+            '5': {
+                solo: {
+                    ko: [
+                        '단련한 이 피지컬, 오늘도 한계를 넘는다!',
+                        '무한 반복의 땀방울은 절대 배신하지 않아!',
+                        '묵직한 강속구 감각, 제대로 끌어올리자!',
+                        '포기하지 않으면 기회는 반드시 온다!',
+                        '자, 한 세트 더 하듯 힘차게 던져 볼까!'
+                    ],
+                    en: [
+                        'Forged physique—breaking my limits again today!',
+                        'Endless reps and sweat never betray you!',
+                        'Time to dial up that heavy fastball!',
+                        'Never quit, and your shot will come!',
+                        'Let’s throw like it’s one more heavy set!'
+                    ],
+                    ja: [
+                        '鍛え上げたフィジカル、今日も限界を超える！',
+                        '無限の反復と汗は絶対に裏切らない！',
+                        '重い剛速球の感覚、しっかり引き上げよう！',
+                        '諦めなければチャンスは必ず来る！',
+                        'さあ、もう1セットこなすように力強く投げるぞ！'
+                    ],
+                    'zh-TW': [
+                        '千錘百鍊的體格，今天也要突破極限！',
+                        '無數次重複的汗水絕對不會背叛自己！',
+                        '把沉重速球的手感徹底拉到巔峰吧！',
+                        '只要不放棄，機會就一定會到來！',
+                        '來吧，像多做一組重訓那樣全力投出！'
+                    ],
+                    es: [
+                        '¡Físico forjado a pulso, hoy rompo otro límite!',
+                        '¡El sudor y las repeticiones jamás traicionan!',
+                        '¡A poner a punto esa recta pesada!',
+                        '¡Si no te rindes, tu oportunidad llegará!',
+                        '¡A lanzar con fuerza como en una serie extra!'
+                    ]
+                },
+                battle: {
+                    ko: [
+                        '압도적인 힘의 차이를 보여주지!',
+                        '내 묵직한 강속구, 버틸 수 있겠어?',
+                        '웨이트로 다진 이 어깨, 흔들림은 없다!',
+                        '정상을 향해 전력으로 꽂아 넣는다!',
+                        '자, 파워로 밀어붙이는 승부 시작이다!'
+                    ],
+                    en: [
+                        'Let me show you an overwhelming gap in power!',
+                        'Think you can handle my heavy fastball?',
+                        'Built in the weight room—this shoulder never wavers!',
+                        'Firing at full throttle toward the top!',
+                        'Now, let’s overwhelm them with pure power!'
+                    ],
+                    ja: [
+                        '圧倒的なパワーの差を見せてやる！',
+                        '俺の重い剛速球に耐えられるか？',
+                        'ウェイトで鍛えたこの肩にブレはない！',
+                        '頂点へ向けて全力で叩き込む！',
+                        'さあ、パワーで押し切る勝負の始まりだ！'
+                    ],
+                    'zh-TW': [
+                        '讓你們看看壓倒性的力量差距！',
+                        '我這記沉重速球，撐得住嗎？',
+                        '重訓鍛鍊出的這雙肩膀，絕不動搖！',
+                        '朝著頂峰全力灌注每一球！',
+                        '來吧，靠力量硬碰硬的對決開始了！'
+                    ],
+                    es: [
+                        '¡Les mostraré una diferencia de poder abrumadora!',
+                        '¿Crees que aguantarás mi recta pesada?',
+                        '¡Hombro forjado con pesas, cero dudas!',
+                        '¡Lanzando a toda potencia rumbo a la cima!',
+                        '¡Comienza el duelo a pura fuerza bruta!'
+                    ]
+                }
+            },
+            '6': {
+                solo: {
+                    ko: [
+                        '형과 연습하던 기본기 그대로 던져 보자!',
+                        '흐트러짐 없는 폼으로 오늘도 완벽하게!',
+                        '흔들림 없는 제구로 한가운데를 꿰뚫자!',
+                        '매일 던지다 보면 형처럼 될 수 있을 거야!',
+                        '자, 차분하게 호흡 가다듬고 시작하자!'
+                    ],
+                    en: [
+                        'Let’s throw with the basics I practiced with my brother!',
+                        'Textbook form—clean and steady today too!',
+                        'Right down the middle with rock-solid control!',
+                        'Throw every day, and I’ll catch up to my brother!',
+                        'Take a calm breath and let’s begin!'
+                    ],
+                    ja: [
+                        '兄ちゃんと練習した基本通りに投げよう！',
+                        '乱れのないフォームで今日も完璧に！',
+                        'ブレない制球でど真ん中を射抜こう！',
+                        '毎日投げればきっと兄ちゃんみたいになれる！',
+                        'さあ、落ち着いて呼吸を整えて始めよう！'
+                    ],
+                    'zh-TW': [
+                        '就照著跟哥哥一起練習的基本功投球吧！',
+                        '用毫無破綻的姿勢，今天也要投出完美表現！',
+                        '用穩如泰山的控球貫穿正中央吧！',
+                        '只要每天練習，一定能像哥哥一樣厲害！',
+                        '好，冷靜調整呼吸再開始吧！'
+                    ],
+                    es: [
+                        '¡Lanzaré con las bases que practiqué con mi hermano!',
+                        '¡Mecánica impecable y perfecta un día más!',
+                        '¡Directo al centro con control firme!',
+                        '¡Lanzando cada día seré como mi hermano!',
+                        '¡Respira hondo y empecemos con calma!'
+                    ]
+                },
+                battle: {
+                    ko: [
+                        '어리다고 방심하면 큰코다칠걸요!',
+                        '완벽한 기본기로 정면 승부할게요!',
+                        '미트 한가운데를 정확히 꿰뚫어 주겠어!',
+                        '형한테 배운 실력, 다 보여줄 거예요!',
+                        '형처럼 될 수 있다는 걸 증명해 보이겠어!'
+                    ],
+                    en: [
+                        'Underestimate me because I’m young and you’ll regret it!',
+                        'I’ll take you head-on with textbook fundamentals!',
+                        'I’ll drill it straight through the center!',
+                        'I’ll show you everything my brother taught me!',
+                        'I’ll prove I can become just like my brother!'
+                    ],
+                    ja: [
+                        '若いと油断したら痛い目を見るよ！',
+                        '完璧な基本で正面勝負するよ！',
+                        'ど真ん中を正確に射抜いてみせる！',
+                        '兄ちゃんに教わった実力、全部見せるよ！',
+                        '兄ちゃんみたいになれるって証明してみせる！'
+                    ],
+                    'zh-TW': [
+                        '因為我年紀小就輕敵的話可是會吃苦頭的喔！',
+                        '我要用最紮實的基本功正面對決！',
+                        '一定會精準貫穿手套正中央！',
+                        '哥哥教我的實力，我會全部展現出來！',
+                        '我一定會證明自己也能像哥哥一樣！'
+                    ],
+                    es: [
+                        '¡Si me subestimas por joven, te vas a arrepentir!',
+                        '¡Iré de frente con fundamentos perfectos!',
+                        '¡Clavaré la bola justo en el centro!',
+                        '¡Mostraré todo lo que me enseñó mi hermano!',
+                        '¡Demostraré que puedo llegar a ser como mi hermano!'
+                    ]
+                }
+            },
+            '7': {
+                solo: {
+                    ko: [
+                        '코트 위 탄력 그대로 마운드에서 쏜다!',
+                        '오늘도 손목 스냅 컨디션 최고조!',
+                        '야구공도 농구공처럼 자유자재로!',
+                        '천재도 연습은 거르지 않는 법이지!',
+                        '리듬 타고 가볍게 던져 볼까?'
+                    ],
+                    en: [
+                        'Bringing my court bounce straight to the mound!',
+                        'Wrist snap is in peak condition today!',
+                        'Commanding a baseball as effortlessly as a basketball!',
+                        'Even a prodigy never skips a workout!',
+                        'Catch the rhythm and let it fly!'
+                    ],
+                    ja: [
+                        'コートのバネそのままにマウンドから放つ！',
+                        '今日も手首のスナップは絶好調！',
+                        '野球ボールもバスケのように自由自在！',
+                        '天才でも練習は欠かさないものさ！',
+                        'リズムに乗って軽快に投げてみようか！'
+                    ],
+                    'zh-TW': [
+                        '把球場上的彈力原封不動帶上投手丘！',
+                        '今天手腕爆發力的狀態也是巔峰！',
+                        '連棒球也能像籃球一樣隨心所欲操控！',
+                        '就算是天才也不會偷懶不練習！',
+                        '抓好節奏輕鬆投出吧！'
+                    ],
+                    es: [
+                        '¡Del salto en la cancha directo al montículo!',
+                        '¡La muñeca está en su punto máximo hoy!',
+                        '¡Controlo la pelota igual que el balón!',
+                        '¡Hasta un genio entrena todos los días!',
+                        '¿Cogemos el ritmo y lanzamos sueltos?'
+                    ]
+                },
+                battle: {
+                    ko: [
+                        '야구든 농구든 승리는 내 차지!',
+                        '내 탄력과 스냅, 따라올 수 있겠어?',
+                        '코트에서도 마운드에서도 내가 에이스!',
+                        '살아 숨 쉬는 공으로 제압해 주지!',
+                        '자, 스포츠 천재의 쇼타임 시작이다!'
+                    ],
+                    en: [
+                        'Baseball or basketball, victory is mine!',
+                        'Can you keep up with my bounce and snap?',
+                        'Ace on the court, ace on the mound!',
+                        'I’ll overpower you with lively, dancing pitches!',
+                        'Showtime for the two-sport prodigy!'
+                    ],
+                    ja: [
+                        '野球でもバスケでも勝利は俺のもの！',
+                        'このバネとスナップ、ついてこれるか？',
+                        'コートでもマウンドでも俺がエースだ！',
+                        '生き物のような球で制圧してやる！',
+                        'さあ、スポーツの天才のショータイムだ！'
+                    ],
+                    'zh-TW': [
+                        '不管是棒球還是籃球，勝利都是我的！',
+                        '這股彈力與手腕爆發力，跟得上嗎？',
+                        '球場上和投手丘上的王牌都是我！',
+                        '用充滿生命力的球路壓制全場！',
+                        '來吧，運動天才的表演時間開始了！'
+                    ],
+                    es: [
+                        '¡En béisbol o básquet, la victoria es mía!',
+                        '¿Podrás seguir mi impulso y muñeca?',
+                        '¡As en la cancha y as en el montículo!',
+                        '¡Te dominaré con envíos llenos de vida!',
+                        '¡Empieza el espectáculo del genio multideporte!'
+                    ]
+                }
+            },
+            '8': {
+                solo: {
+                    ko: [
+                        '휴일에도 역시 마운드 위가 제일 좋지.',
+                        '스트라이크 존의 경계를 몸에 익혀 두자.',
+                        '보더라인 구석구석, 한 치의 오차도 없이!',
+                        '심판의 눈으로 본 존, 직접 찔러 볼까?',
+                        '자, 오늘도 완벽한 스트라이크를 던지자!'
+                    ],
+                    en: [
+                        'Even on my day off, the mound is the best place to be.',
+                        'Let’s lock the edges of the strike zone into muscle memory.',
+                        'Every corner of the borderline—zero margin for error!',
+                        'Time to attack the zone I see with an umpire’s eye!',
+                        'Let’s throw flawless strikes again today!'
+                    ],
+                    ja: [
+                        '休日もやっぱりマウンドが一番ね。',
+                        'ストライクゾーンの境界を体に覚えさせよう。',
+                        'コーナーの隅々まで、一分の狂いもなく！',
+                        '審判の眼で見極めたゾーン、自ら突いてみようか？',
+                        'さあ、今日も完璧なストライクを投げるわよ！'
+                    ],
+                    'zh-TW': [
+                        '休假日果然還是待在投手丘上最棒了。',
+                        '把好球帶的邊界深深記在身體裡吧。',
+                        '邊角每一處，不容絲毫誤差！',
+                        '用裁判之眼看穿的好球帶，親自刺進去吧！',
+                        '來，今天也要投出完美的好球！'
+                    ],
+                    es: [
+                        'Hasta en mi día libre, el montículo es mi lugar.',
+                        'Grabemos cada borde de la zona de strike.',
+                        '¡Cada esquina al límite, sin margen de error!',
+                        '¿Atacamos la zona que veo con ojo de árbitra?',
+                        '¡Hoy también lanzaremos strikes perfectos!'
+                    ]
+                },
+                battle: {
+                    ko: [
+                        '내 매서운 눈과 제구는 속일 수 없어.',
+                        '보더라인 끝자락까지 정확히 꽂아주지!',
+                        '스트라이크 존은 내가 가장 잘 알고 있어.',
+                        '빈틈없는 판정처럼 빈틈없는 투구를 보게!',
+                        '자, 플레이 볼! 진검승부 시작이야!'
+                    ],
+                    en: [
+                        'Nothing gets past my sharp eye and pinpoint control.',
+                        'I’ll paint the very edge of the borderline!',
+                        'Nobody knows the strike zone better than me.',
+                        'Watch pitches as airtight as my calls!',
+                        'Play ball! The real showdown starts now!'
+                    ],
+                    ja: [
+                        '私の鋭い眼と制球はごまかせないわ。',
+                        'ボーダーラインのギリギリまで正確に突き刺す！',
+                        'ストライクゾーンは私が一番よく知っているの。',
+                        '隙のないジャッジのように、隙のない投球を見なさい！',
+                        'さあ、プレイボール！真剣勝負の始まりよ！'
+                    ],
+                    'zh-TW': [
+                        '我銳利的雙眼與控球可不會被騙過。',
+                        '我會精準刺進好球帶最邊緣的角落！',
+                        '沒有人比我更了解好球帶了。',
+                        '見識一下如同零失誤判決般毫無破綻的投球吧！',
+                        '來吧，Play Ball！真正的對決開始了！'
+                    ],
+                    es: [
+                        'Nada engaña a mi ojo clínico y mi control.',
+                        '¡Clavaré la bola en el borde mismo de la línea!',
+                        'Nadie conoce la zona de strike mejor que yo.',
+                        '¡Mira envíos tan impecables como mis decisiones!',
+                        '¡Play ball! ¡Comienza el verdadero duelo!'
+                    ]
+                }
+            }
+        };
+
         function pickPitcherPreGameQuote() {
+            const id = typeof titlePitcher !== 'undefined' ? String(titlePitcher) : getSavedPitcher();
+            const charPack = PITCHER_PREGAME_QUOTES_BY_ID[id] || PITCHER_PREGAME_QUOTES;
             const modeKey = (typeof isWorldBattleRules === 'function' && isWorldBattleRules()) ? 'battle' : 'solo';
-            const langPack = PITCHER_PREGAME_QUOTES[modeKey][currentLang] || PITCHER_PREGAME_QUOTES[modeKey].ko;
+            const langPack = charPack[modeKey][currentLang] || charPack[modeKey].ko;
             return langPack[Math.floor(Math.random() * langPack.length)] || '';
         }
 
