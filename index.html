@@ -11,7 +11,7 @@
     <link rel="manifest" href="./manifest.json?v=infinite-pitching">
     <link rel="icon" type="image/png" href="./images/showa-app-icon-192.png">
     <link rel="apple-touch-icon" href="./images/showa-app-icon-192.png">
-    <link rel="preload" as="image" href="./images/title-pitch-follow-through-v4.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="./images/title-pitch-follow-through-v5.webp" fetchpriority="high">
     <title>INFINITE PITCHING</title>
     <link rel="stylesheet" href="./fonts/fonts.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -154,7 +154,7 @@
             position: absolute;
             inset: 0;
             z-index: 9;
-            background: #f9edcf url('./images/title-pitch-follow-through-v4.webp') center / cover no-repeat;
+            background: #f9edcf url('./images/title-pitch-follow-through-v5.webp') center / cover no-repeat;
             pointer-events: none;
         }
 
@@ -3954,7 +3954,7 @@
             </div>
         </div>
         <div id="title-scenery" aria-hidden="true"><div class="title-baseball"></div></div>
-        <script src="./pitcher-art.js?v=athlete-builds-4"></script>
+        <script src="./pitcher-art.js?v=seedream-cleats"></script>
         <script>
             let titlePitcher = getSavedPitcher();
 
@@ -5867,10 +5867,10 @@
             const confirmBtn = document.getElementById('title-pitcher-confirm-btn');
             if (confirmBtn) confirmBtn.textContent = copy.confirm;
             const grid = document.getElementById('title-pitcher-grid');
-            // Seam positions in the original 1600×534 banner, measured in each 855 px window.
+            // Seam positions of the picker artwork in each 855 px window.
             const strips = [
-                { ids: TITLE_PITCHER_IDS.slice(0, 4), top: [0, 254, 454, 655, 855], bottom: [0, 148, 347, 548, 749] },
-                { ids: TITLE_PITCHER_IDS.slice(4), top: [110, 309, 509, 708, 855], bottom: [4, 203, 402, 602, 855] }
+                { ids: ['1', '7', '3', '4'], top: [0, 254, 454, 655, 855], bottom: [0, 148, 347, 548, 749] },
+                { ids: ['5', '2', '6', '8'], top: [110, 309, 509, 708, 855], bottom: [4, 203, 402, 602, 855] }
             ];
             const percent = x => `${x / 855 * 100}%`;
             const card = (id, slot, top, bottom) => {
@@ -5886,7 +5886,7 @@
             };
             grid.innerHTML = strips.map(({ ids, top, bottom }) => `
                 <div class="title-pitcher-strip" style="--top-left:${percent(top[0])};--top-right:${percent(top[4])};--bottom-left:${percent(bottom[0])};--bottom-right:${percent(bottom[4])}">
-                    <img src="./images/showa-world8-roster.webp?v=blond-pitcher" width="1600" height="534" alt="" draggable="false">
+                    <img src="./images/showa-pitcher-picker.webp" width="1600" height="534" alt="" draggable="false">
                     ${ids.map((id, slot) => card(id, slot, top, bottom)).join('')}
                 </div>
             `).join('');
