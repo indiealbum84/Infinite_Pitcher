@@ -13908,7 +13908,7 @@
                             league: bot.league,
                             streak: bot.streak,
                             skin: bot.skin || 'classic',
-                            pitcherId: '1',
+                            pitcherId: (Number(bot.matches || 0) >= 500) ? '7' : '1',
                             isHost: false,
                             isBot: true,
                             botIndex: typeof bot.botIndex === 'number' ? bot.botIndex : null,
@@ -14686,7 +14686,7 @@
                             league: bot.league,
                             streak: bot.streak,
                             skin: bot.skin || 'classic',
-                            pitcherId: '1',
+                            pitcherId: (Number(bot.matches || 0) >= 500) ? '7' : '1',
                             isHost: false,
                             isBot: true,
                             botIndex: typeof bot.botIndex === 'number' ? bot.botIndex : null,
@@ -14951,7 +14951,10 @@
                 if (isMe) {
                     const idx = ROSTER_SLOT_ORDER.indexOf(String(myPitcherId));
                     pitcherIdx = idx >= 0 ? idx : 0;
-                } else if (player && !player.isBot && player.pitcherId && ROSTER_SLOT_ORDER.includes(String(player.pitcherId))) {
+                } else if (player && player.isBot) {
+                    const botPitcherId = (player.pitcherId === '7' || matches >= 500) ? '7' : '1';
+                    pitcherIdx = ROSTER_SLOT_ORDER.indexOf(botPitcherId);
+                } else if (player && player.pitcherId && ROSTER_SLOT_ORDER.includes(String(player.pitcherId))) {
                     pitcherIdx = ROSTER_SLOT_ORDER.indexOf(String(player.pitcherId));
                 }
 
