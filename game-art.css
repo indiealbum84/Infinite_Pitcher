@@ -2313,7 +2313,7 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     content: '';
     position: absolute;
     inset: 0 0 46% 0;
-    background-image: linear-gradient(#fff2cf30, #fff2cf72), url('./images/showa-world8-roster.webp?v=blond-pitcher');
+    background-image: linear-gradient(#fff2cf30, #fff2cf72), url('./images/showa-pitcher-picker.webp');
     background-position: var(--pitcher-pos-x, 0%) 10%;
     background-size: 800% auto;
     background-repeat: no-repeat;
@@ -2337,7 +2337,7 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     background-color: #ffde85;
 }
 #game-wrapper[data-battle-view="world8"] #battle-player-list .me::before {
-    background-image: linear-gradient(#ffde8530, #ffde8572), url('./images/showa-world8-roster.webp?v=blond-pitcher');
+    background-image: linear-gradient(#ffde8530, #ffde8572), url('./images/showa-pitcher-picker.webp');
 }
 #game-wrapper[data-battle-view="world8"] #battle-player-list .me[data-flag-art]::after {
     background-image: linear-gradient(#ffde8548, #ffde85cc), var(--country-flag-art, none);

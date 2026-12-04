@@ -3824,7 +3824,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=world8-all-cards-portrait">
+    <link rel="stylesheet" href="./game-art.css?v=world8-all-cards-portrait-2">
 
 </head>
 
@@ -5829,7 +5829,7 @@
                 ko: '야구와 농구를 모두 섭렵해 즐거운 고민에 빠진 무한한 가능성의 스포츠 천재. 코트에서 길러진 남다른 탄력과 유연한 손목 스냅으로 살아 숨 쉬는 공을 구사한다.',
                 en: 'A two-sport prodigy torn between baseball and basketball. Commands lively, dancing pitches powered by court-honed spring and whip-like wrist snap.',
                 ja: '野球とバスケの両方を極め嬉しい悩みを抱える無限の可能性の天才。コートで培ったバネとしなやかな手首のスナップで生き物のような球を操る。',
-                'zh-TW': '精通棒球與籃球、陷入幸福煩惱的無限潛力運動天才。以球場磨練出的驚人彈力與靈活手腕扣殺，投出充滿生命力的球路。',
+                'zh-TW': '精通棒球與籃球、陷入幸福煩惱的無限潛力運動天才。以球場磨練出的驚人彈力與靈活手腕，投出充滿生命力的球路。',
                 es: 'Genio multideporte que domina el béisbol y el baloncesto. Lanza envíos llenos de vida gracias a su impulso y muñeca elástica de la cancha.'
             },
             '8': {
@@ -5862,12 +5862,12 @@
                 en: 'Faster and stronger than anyone!<br>No one can stop my fastball!',
                 ja: '誰よりも速く、もっと強く！<br>私の剛速球は誰にも止められない！',
                 'zh-TW': '比誰都快、比誰都強！<br>沒有人能擋住我的剛猛速球！',
-                es: '¡Más rápido y más fuerte que nadie!<br>¡Nadie podrá detener mi recta!'
+                es: '¡Más rápida y más fuerte que nadie!<br>¡Nadie podrá detener mi recta!'
             },
             '3': {
                 ko: '세월이 흘러도 마운드가 좋아.<br>노련한 한 구를 보여줄 때군!',
-                en: 'Years pass, yet I still love the mound.<br>Time to show a veteran’s pitch!',
-                ja: '歳を重ねてもマウンドが恋しい。<br>老獪な一球を見せてやろう！',
+                en: 'Years pass, yet I still love the mound.<br>Time to throw a veteran’s pitch!',
+                ja: '歳を重ねてもマウンドが好きだ。<br>老獪な一球を見せてやろう！',
                 'zh-TW': '歲月流逝，我依然熱愛投手丘。<br>該展現老將沉穩的一球了！',
                 es: 'Pasan los años, pero amo el montículo.<br>¡Hora de mostrar un envío veterano!'
             },
@@ -5883,26 +5883,26 @@
                 en: 'No giving up—back to the top!<br>I’ll fire it in with pure power!',
                 ja: '諦めない、再び頂点へ！<br>圧倒的なパワーで叩き込む！',
                 'zh-TW': '絕不放棄，重返巔峰！<br>用壓倒性的力量投進好球帶！',
-                es: '¡Sin rendirse, de vuelta a la cima!<br>¡Lo clavaré con pura potencia!'
+                es: '¡Sin rendirse, de vuelta a la cima!<br>¡La clavaré con pura potencia!'
             },
             '6': {
-                ko: '형처럼 프로 야구 선수가 될거야!',
+                ko: '형처럼 프로 야구 선수가 될 거야!',
                 en: 'I’m gonna be a pro baseball player<br>just like my brother!',
                 ja: 'お兄ちゃんみたいな<br>プロ野球選手になるんだ！',
                 'zh-TW': '我要像哥哥一樣<br>成為職業棒球選手！',
-                es: '¡Voy a ser jugador profesional<br>igual que mi hermano!'
+                es: '¡Voy a ser beisbolista profesional<br>igual que mi hermano!'
             },
             '7': {
                 ko: '야구든 농구든 내 무대지!<br>이 탄력과 스냅, 감당할 수 있겠어?',
-                en: 'Baseball or basketball, it’s my stage!<br>Can you handle this spring and snap?',
+                en: 'Baseball or basketball, it’s my stage!<br>Can you handle this bounce and snap?',
                 ja: '野球もバスケも俺の舞台だ！<br>このバネとスナップ、受け止められるか？',
                 'zh-TW': '棒球還是籃球都是我的舞台！<br>接得住這股彈力與手腕爆發力嗎？',
-                es: '¡Béisbol o básquet, es mi escenario!<br>¿Aguantas este salto y muñeca?'
+                es: '¡Béisbol o básquet, es mi escenario!<br>¿Podrás con este salto y muñeca?'
             },
             '8': {
                 ko: '스트라이크 존은 내 손안에 있어.<br>빈틈없는 보더라인 제구를 보여주지!',
                 en: 'The strike zone is in my hands.<br>Watch my pinpoint borderline control!',
-                ja: 'ストライクゾーンは私の掌中。<br>隙のないコーナーワークを見せるわ！',
+                ja: 'ストライクゾーンは私のもの。<br>隙のないコーナーワークを見せるわ！',
                 'zh-TW': '好球帶就在我掌握之中。<br>見識一下零死角的邊角控球吧！',
                 es: 'La zona de strike está en mis manos.<br>¡Mira mi control milimétrico en las esquinas!'
             }
@@ -14943,13 +14943,14 @@
                     es: `${streak} racha`
                 };
 
+                const ROSTER_SLOT_ORDER = ['1', '7', '3', '4', '5', '2', '6', '8'];
                 const myPitcherId = typeof titlePitcher !== 'undefined' ? titlePitcher : getSavedPitcher();
                 let pitcherIdx = index % 8;
                 if (isMe) {
-                    const idx = TITLE_PITCHER_IDS.indexOf(String(myPitcherId));
+                    const idx = ROSTER_SLOT_ORDER.indexOf(String(myPitcherId));
                     pitcherIdx = idx >= 0 ? idx : 0;
-                } else if (player && player.pitcherId && TITLE_PITCHER_IDS.includes(String(player.pitcherId))) {
-                    pitcherIdx = TITLE_PITCHER_IDS.indexOf(String(player.pitcherId));
+                } else if (player && player.pitcherId && ROSTER_SLOT_ORDER.includes(String(player.pitcherId))) {
+                    pitcherIdx = ROSTER_SLOT_ORDER.indexOf(String(player.pitcherId));
                 } else if (player && typeof player.botIndex === 'number') {
                     pitcherIdx = ((player.botIndex % 8) + 8) % 8;
                 }
