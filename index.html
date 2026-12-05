@@ -3824,7 +3824,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=world8-all-cards-portrait-2">
+    <link rel="stylesheet" href="./game-art.css?v=world8-gold-player-frame">
 
 </head>
 
@@ -3954,7 +3954,7 @@
             </div>
         </div>
         <div id="title-scenery" aria-hidden="true"><div class="title-baseball"></div></div>
-        <script src="./pitcher-art.js?v=seedream-gloves"></script>
+        <script src="./pitcher-art.js?v=camila-athletic-v2"></script>
         <script>
             let titlePitcher = getSavedPitcher();
 
@@ -4344,7 +4344,7 @@
                 <button id="friend-join-open" class="friend-entry-panel" type="button" aria-haspopup="dialog" aria-controls="friend-join-dialog"><span class="friend-entry-caption"><span id="friend-join-label"></span><span class="friend-entry-arrow" aria-hidden="true">›</span></span></button>
             </div>
             <header class="battle-lobby-cover">
-                <img src="./images/showa-pitcher-picker.webp" alt="" width="1600" height="534">
+                <img class="world8-cover-art" src="./images/showa-world8-stadium-cover.webp?v=full" alt="" width="900" height="380">
                 <img class="friend-lobby-only friend-cover-art" data-pitcher-art="friend-cover" alt="" loading="lazy" width="1200" height="482">
                 <h1 class="battle-title" id="battle-screen-title">세계 8인 배틀</h1>
             </header>
@@ -13623,11 +13623,11 @@
         }
 
         const BATTLE_COVER_TEXT = {
-            ko: { back: '뒤로', cancel: '매칭 취소', start: '매칭 시작', idle: '전 세계 플레이어와 대결하세요', matching: '매칭 중', search: '다른 플레이어를 찾는 중', ready: '매칭 완료', entering: '경기장으로 입장 중', unit: '초', waiting: '대기 중', joined: '참가 완료', league: '리그 정보', description: '배틀 레이팅에 따라 같은 리그의 상대와 매칭됩니다.', rating: '내 배틀 레이팅', current: '현재 리그' },
-            en: { back: 'Back', cancel: 'Cancel Matchmaking', start: 'Start Matchmaking', idle: 'Play against pitchers worldwide', matching: 'Matching', search: 'Searching for other players', ready: 'Match Found', entering: 'Entering the ballpark', unit: 's', waiting: 'Waiting', joined: 'Joined', league: 'League Info', description: 'Your battle rating matches you with players in the same league.', rating: 'My Battle Rating', current: 'Current League' },
-            ja: { back: '戻る', cancel: 'マッチング中止', start: 'マッチング開始', idle: '世界中のプレイヤーと対戦', matching: 'マッチング中', search: '対戦相手を検索中', ready: 'マッチング完了', entering: '球場に入場中', unit: '秒', waiting: '待機中', joined: '参加済み', league: 'リーグ情報', description: 'バトルレーティングに応じて同じリーグの相手と対戦します。', rating: '自分のバトルレーティング', current: '現在のリーグ' },
-            'zh-TW': { back: '返回', cancel: '取消配對', start: '開始配對', idle: '和世界各地的玩家對戰', matching: '配對中', search: '正在尋找其他玩家', ready: '配對完成', entering: '正在進入球場', unit: '秒', waiting: '等待中', joined: '已加入', league: '聯賽資訊', description: '系統會依據對戰評分配對同一聯賽的對手。', rating: '我的對戰評分', current: '目前聯賽' },
-            es: { back: 'Volver', cancel: 'Cancelar búsqueda', start: 'Buscar partida', idle: 'Juega contra rivales de todo el mundo', matching: 'Buscando', search: 'Buscando a otros jugadores', ready: 'Partida lista', entering: 'Entrando al estadio', unit: 's', waiting: 'En espera', joined: 'En partida', league: 'Información de liga', description: 'Tu puntuación te empareja con jugadores de la misma liga.', rating: 'Mi puntuación de batalla', current: 'Liga actual' }
+            ko: { back: '뒤로', cancel: '매칭 취소', start: '매칭 시작', idle: '전 세계 플레이어와 대결하세요', matching: '매칭 중', search: '다른 플레이어를 찾는 중', ready: '매칭 완료', entering: '경기장으로 입장 중', unit: '초', waiting: '대기 중', joined: '참가 완료', myPitcher: '내 선수', league: '리그 정보', description: '배틀 레이팅에 따라 같은 리그의 상대와 매칭됩니다.', rating: '내 배틀 레이팅', current: '현재 리그' },
+            en: { back: 'Back', cancel: 'Cancel Matchmaking', start: 'Start Matchmaking', idle: 'Play against pitchers worldwide', matching: 'Matching', search: 'Searching for other players', ready: 'Match Found', entering: 'Entering the ballpark', unit: 's', waiting: 'Waiting', joined: 'Joined', myPitcher: 'My Pitcher', league: 'League Info', description: 'Your battle rating matches you with players in the same league.', rating: 'My Battle Rating', current: 'Current League' },
+            ja: { back: '戻る', cancel: 'マッチング中止', start: 'マッチング開始', idle: '世界中のプレイヤーと対戦', matching: 'マッチング中', search: '対戦相手を検索中', ready: 'マッチング完了', entering: '球場に入場中', unit: '秒', waiting: '待機中', joined: '参加済み', myPitcher: '自分の投手', league: 'リーグ情報', description: 'バトルレーティングに応じて同じリーグの相手と対戦します。', rating: '自分のバトルレーティング', current: '現在のリーグ' },
+            'zh-TW': { back: '返回', cancel: '取消配對', start: '開始配對', idle: '和世界各地的玩家對戰', matching: '配對中', search: '正在尋找其他玩家', ready: '配對完成', entering: '正在進入球場', unit: '秒', waiting: '等待中', joined: '已加入', myPitcher: '我的投手', league: '聯賽資訊', description: '系統會依據對戰評分配對同一聯賽的對手。', rating: '我的對戰評分', current: '目前聯賽' },
+            es: { back: 'Volver', cancel: 'Cancelar búsqueda', start: 'Buscar partida', idle: 'Juega contra rivales de todo el mundo', matching: 'Buscando', search: 'Buscando a otros jugadores', ready: 'Partida lista', entering: 'Entrando al estadio', unit: 's', waiting: 'En espera', joined: 'En partida', myPitcher: 'Mi lanzador', league: 'Información de liga', description: 'Tu puntuación te empareja con jugadores de la misma liga.', rating: 'Mi puntuación de batalla', current: 'Liga actual' }
         };
 
         function battleCoverText() {
@@ -15473,7 +15473,6 @@
                 const matches = Math.max(0, parseInt(player && player.matches, 10) || 0);
                 const wins = Math.max(0, parseInt(player && player.wins, 10) || 0);
                 const streak = Math.max(0, parseInt(player && player.streak, 10) || 0);
-                const skinId = (player && player.skin) ? player.skin : (isMe && typeof getEquippedSkin === 'function' ? getEquippedSkin() : 'classic');
 
                 const streakMap = {
                     ko: `${streak}연승`,
@@ -15483,28 +15482,25 @@
                     es: `${streak} racha`
                 };
 
-                const ROSTER_SLOT_ORDER = ['1', '7', '3', '4', '5', '2', '6', '8'];
-                const myPitcherId = typeof titlePitcher !== 'undefined' ? titlePitcher : getSavedPitcher();
-                let pitcherIdx = 0;
-                if (isMe) {
-                    const idx = ROSTER_SLOT_ORDER.indexOf(String(myPitcherId));
-                    pitcherIdx = idx >= 0 ? idx : 0;
-                } else if (player && player.isBot) {
-                    const botPitcherId = (player.pitcherId === '7' || matches >= 500) ? '7' : '1';
-                    pitcherIdx = ROSTER_SLOT_ORDER.indexOf(botPitcherId);
-                } else if (player && player.pitcherId && ROSTER_SLOT_ORDER.includes(String(player.pitcherId))) {
-                    pitcherIdx = ROSTER_SLOT_ORDER.indexOf(String(player.pitcherId));
-                }
+                let equippedPitcher = isMe ? titlePitcher : String(player.pitcherId || '');
+                if (!isMe && player.isBot) equippedPitcher = equippedPitcher === '7' || matches >= 500 ? '7' : '1';
+                const pitcherId = TITLE_PITCHER_IDS.includes(equippedPitcher) ? equippedPitcher : '1';
+                const portraitName = TITLE_PITCHER_NAMES[pitcherId];
+                const position = `${index + 1}P`;
+                const flagMarkup = flag ? `<span class="bpp-card-flag" data-flag-art="${flag}" role="img" aria-label="${flag}">${countryToFlag(flag)}</span>` : '';
 
-                const flagAttr = flag ? ` data-flag-art="${flag}"` : '';
-                const posX = (pitcherIdx / 7 * 100).toFixed(3);
-                return `<div class="battle-player-pill${meClass}${leagueClass}"${flagAttr} style="--pitcher-pos-x: ${posX}%">
-                    <span class="bpp-slot">${index + 1}P</span>
-                    <span class="bpp-skin-icon">${renderSkinBadge(skinId)}</span>
-                    <strong class="bpp-name">${label}</strong>
-                    <span class="bpp-score-val">${rating} PT</span>
-                    <span class="bpp-stat-tag">${matches}G · ${wins}W</span>
-                    ${streak >= 1 ? `<small class="bpp-streak-tag">${streakMap[lang] || streakMap.en}</small>` : ''}
+                return `<div class="battle-player-pill${meClass}${leagueClass}">
+                    <img class="bpp-portrait" src="./images/pitcher-portraits/${pitcherId}.webp" alt="${portraitName}" width="156" height="214" draggable="false">
+                    <div class="bpp-card-top">
+                        ${isMe ? `<span class="bpp-card-mine" aria-label="${copy.myPitcher}, ${position}">${copy.myPitcher}</span>` : `<span class="bpp-slot">${position}</span>`}
+                        ${flagMarkup}
+                    </div>
+                    <div class="bpp-card-info">
+                        <strong class="bpp-name">${label}</strong>
+                        <span class="bpp-score-val">${rating} PT</span>
+                        <span class="bpp-stat-tag">${matches}G · ${wins}W</span>
+                        ${streak >= 1 ? `<small class="bpp-streak-tag">${streakMap[lang] || streakMap.en}</small>` : ''}
+                    </div>
                 </div>`;
             });
             document.getElementById('battle-player-list').innerHTML = renderedCards.join('') + emptyBattleSlots(players.length, copy.waiting);

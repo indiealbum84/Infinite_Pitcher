@@ -2098,16 +2098,20 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
 [data-battle-view="world8"] .battle-lobby-cover {
     display: block;
     position: relative;
+    overflow: hidden;
     background: var(--showa-ink);
     border: 8px solid var(--showa-ink);
     box-shadow: 8px 10px 0 var(--showa-ink);
 }
-[data-battle-view="world8"] .battle-lobby-cover img {
+[data-battle-view="world8"] .battle-lobby-cover .world8-cover-art {
     display: block;
     width: 100%;
     height: auto;
 }
 #game-wrapper[data-battle-view="world8"] .battle-lobby-cover .battle-title {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
     max-width: none;
     padding: 7px 22px 12px;
     margin: 0;
@@ -2115,7 +2119,9 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     line-height: 1.02;
     text-align: left;
     color: var(--showa-paper);
-    text-shadow: 5px 7px 0 #8b211c;
+    -webkit-text-stroke: 9px var(--showa-ink);
+    paint-order: stroke fill;
+    text-shadow: 5px 7px 0 #8b211c, 7px 10px 0 var(--showa-ink);
     letter-spacing: -.035em;
     rotate: -2deg;
 }
@@ -2305,56 +2311,79 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     overflow: hidden;
 }
 #game-wrapper[data-battle-view="world8"] #battle-player-list .battle-player-pill:not(.empty) {
-    position: relative;
-    background-image: none;
-    background-color: #fff2cf;
+    isolation: isolate;
+    justify-content: flex-end;
+    align-items: stretch;
+    padding: 0;
+    gap: 0;
+    text-align: left;
+    background: #77644b;
 }
-#game-wrapper[data-battle-view="world8"] #battle-player-list .battle-player-pill:not(.empty)::before {
-    content: '';
+[data-battle-view="world8"] #battle-player-list .bpp-portrait {
     position: absolute;
-    inset: 0 0 46% 0;
-    background-image: linear-gradient(#fff2cf30, #fff2cf72), url('./images/showa-pitcher-picker.webp');
-    background-position: var(--pitcher-pos-x, 0%) 10%;
-    background-size: 800% auto;
-    background-repeat: no-repeat;
-    border-bottom: 3px solid #19273830;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 33%;
     pointer-events: none;
-    z-index: 0;
-}
-#game-wrapper[data-battle-view="world8"] #battle-player-list [data-flag-art]::after {
-    content: '';
-    position: absolute;
-    inset: 54% 0 0 0;
-    background-image: linear-gradient(#fff2cf48, #fff2cfcc), var(--country-flag-art, none);
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    pointer-events: none;
-    z-index: 0;
 }
 #game-wrapper[data-battle-view="world8"] #battle-player-list .me {
-    border-color: var(--showa-red);
-    background-color: #ffde85;
+    border-color: var(--showa-gold);
+    box-shadow: 0 0 0 2px var(--showa-ink), 4px 5px 0 var(--showa-ink);
 }
-#game-wrapper[data-battle-view="world8"] #battle-player-list .me::before {
-    background-image: linear-gradient(#ffde8530, #ffde8572), url('./images/showa-pitcher-picker.webp');
-}
-#game-wrapper[data-battle-view="world8"] #battle-player-list .me[data-flag-art]::after {
-    background-image: linear-gradient(#ffde8548, #ffde85cc), var(--country-flag-art, none);
-}
-#game-wrapper[data-battle-view="world8"] #battle-player-list .battle-player-pill:not(.empty) > * {
-    position: relative;
+[data-battle-view="world8"] #battle-player-list .bpp-card-top {
+    position: absolute;
+    inset: 8px 8px auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
     z-index: 1;
 }
-#game-wrapper[data-battle-view="world8"] #battle-player-list .battle-player-pill:not(.empty) > .bpp-slot {
+[data-battle-view="world8"] #battle-player-list .me .bpp-card-top {
+    inset: 0 0 auto;
+    padding: 4px 8px;
+    min-height: 39px;
+    border-bottom: 2px solid var(--showa-ink);
+    background: var(--showa-gold);
+    color: var(--showa-ink);
+}
+[data-battle-view="world8"] #battle-player-list .bpp-card-mine {
+    color: var(--showa-ink);
+    font-size: 26px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+[data-battle-view="world8"] #battle-player-list .bpp-card-flag {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 44px;
+    height: 29px;
+    margin-inline-start: auto;
+    border: 2px solid var(--showa-paper);
+    box-shadow: 0 2px 2px #16263470;
+    font-size: 23px;
+    line-height: 1;
+    overflow: hidden;
+    position: relative;
+}
+[data-battle-view="world8"] #battle-player-list .bpp-card-flag::after {
+    content: '';
     position: absolute;
-    z-index: 2;
+    inset: 0;
+    background: var(--country-flag-art, none) center / cover no-repeat;
+    pointer-events: none;
 }
-#game-wrapper[data-battle-view="world8"] #battle-player-list .battle-player-pill:not(.empty) :is(.bpp-name, .bpp-score-val, .bpp-stat-tag, .bpp-streak-tag) {
-    text-shadow: 0 1px 2px #fff2cf, 0 0 6px #fff2cf;
-}
-#game-wrapper[data-battle-view="world8"] #battle-player-list .me :is(.bpp-name, .bpp-score-val, .bpp-stat-tag, .bpp-streak-tag) {
-    text-shadow: 0 1px 2px #ffde85, 0 0 6px #ffde85;
+[data-battle-view="world8"] #battle-player-list .bpp-card-info {
+    display: grid;
+    gap: 3px;
+    padding: 12px 10px 9px;
+    background: linear-gradient(0deg, #142332c9 3%, #1423329c 43%, #14233256 78%, #14233205);
+    color: var(--showa-paper);
+    text-shadow: 0 2px 4px #0d161e, 0 0 8px #0d161e;
 }
 [data-battle-view="world8"] #battle-player-list .empty {
     padding: 6px;
@@ -2363,45 +2392,41 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     box-shadow: none;
 }
 [data-battle-view="world8"] #battle-player-list .bpp-slot {
-    position: absolute;
-    top: 8px;
-    left: 10px;
-    min-width: 0;
-    padding: 0;
-    font-size: 27px;
-    color: #584733;
-    background: none;
+    padding: 3px 7px;
     border: 0;
+    border-radius: 0;
+    background: #152432e8;
+    color: var(--showa-paper);
+    font-size: 24px;
 }
-[data-battle-view="world8"] .bpp-skin-icon,
-[data-battle-view="world8"] .bpp-skin-icon .skin-art-badge {
-    width: 80px;
-    height: 80px;
-}
-[data-battle-view="world8"] .bpp-name {
+[data-battle-view="world8"] #battle-player-list .bpp-name {
     max-width: 100%;
-    width: 100%;
+    min-width: 0;
     font-size: 34px;
     line-height: 1.05;
+    color: inherit;
 }
-[data-battle-view="world8"] .bpp-score-val {
-    font-size: 33px;
+[data-battle-view="world8"] #battle-player-list .bpp-score-val {
+    color: #ffd477;
+    font-size: 32px;
     line-height: 1;
     white-space: nowrap;
+    text-shadow: inherit;
 }
-[data-battle-view="world8"] :is(.bpp-stat-tag, .bpp-streak-tag) {
+[data-battle-view="world8"] #battle-player-list :is(.bpp-stat-tag, .bpp-streak-tag) {
     padding: 0;
     border: 0;
     background: none;
-    color: var(--showa-ink);
-    font-size: 28px;
+    color: inherit;
+    font-size: 26px;
+    line-height: 1.1;
+    white-space: nowrap;
 }
-[data-battle-view="world8"] .bpp-streak-tag { color: #8b2523; }
-[data-battle-view="world8"] .bpp-joined-mark {
-    font: 800 81px/1 system-ui, sans-serif;
-    color: var(--showa-green);
+[data-battle-view="world8"] #battle-player-list .bpp-streak-tag {
+    color: #ffd477;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
-[data-battle-view="world8"] .battle-player-pill.me :is(strong, small) { font-size: 36px; }
 [data-battle-view="world8"] .bpp-empty-inner {
     flex-direction: column;
     gap: 8px;
