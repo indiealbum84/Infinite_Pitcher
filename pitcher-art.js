@@ -29,7 +29,8 @@ function pitcherArtVersion(id) {
 
 function getPitcherArtUrl(id, key) {
     if (key === 'cover') {
-        const version = id === '2' ? 'camila-athletic-v2' : 'seedream-gloves';
+        const coverVersions = { '2': 'camila-athletic-v2', '4': 'rin-soft-silhouette-v2' };
+        const version = coverVersions[id] || 'seedream-gloves';
         return id === '1' ? './images/title-pitch-follow-through-v6.webp'
             : `./images/title-pitchers/${id}-overlay.webp?v=${version}`;
     }
