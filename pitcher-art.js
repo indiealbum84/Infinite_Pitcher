@@ -28,6 +28,10 @@ function pitcherArtVersion(id) {
 }
 
 function getPitcherArtUrl(id, key) {
+    if (key === 'portrait') {
+        const portraitId = TITLE_PITCHER_IDS.includes(id) ? id : '1';
+        return `./images/pitcher-portraits/${portraitId}.webp?v=dedicated-v1`;
+    }
     if (key === 'cover') {
         const coverVersions = { '2': 'camila-athletic-v2', '4': 'rin-soft-silhouette-v2' };
         const version = coverVersions[id] || 'seedream-gloves';

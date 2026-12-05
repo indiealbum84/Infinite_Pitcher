@@ -3824,7 +3824,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=world8-gold-player-frame">
+    <link rel="stylesheet" href="./game-art.css?v=world8-portrait-scale">
 
 </head>
 
@@ -3954,7 +3954,7 @@
             </div>
         </div>
         <div id="title-scenery" aria-hidden="true"><div class="title-baseball"></div></div>
-        <script src="./pitcher-art.js?v=rin-soft-silhouette-v2"></script>
+        <script src="./pitcher-art.js?v=dedicated-portraits-v1"></script>
         <script>
             let titlePitcher = getSavedPitcher();
 
@@ -15486,20 +15486,26 @@
                 if (!isMe && player.isBot) equippedPitcher = equippedPitcher === '7' || matches >= 500 ? '7' : '1';
                 const pitcherId = TITLE_PITCHER_IDS.includes(equippedPitcher) ? equippedPitcher : '1';
                 const portraitName = TITLE_PITCHER_NAMES[pitcherId];
+                const badge = renderSkinBadge(isMe ? getEquippedSkin() : player.skin);
                 const position = `${index + 1}P`;
                 const flagMarkup = flag ? `<span class="bpp-card-flag" data-flag-art="${flag}" role="img" aria-label="${flag}">${countryToFlag(flag)}</span>` : '';
 
                 return `<div class="battle-player-pill${meClass}${leagueClass}">
-                    <img class="bpp-portrait" src="./images/pitcher-portraits/${pitcherId}.webp" alt="${portraitName}" width="156" height="214" draggable="false">
+                    <img class="bpp-portrait" src="${getPitcherArtUrl(pitcherId, 'portrait')}" alt="${portraitName}" width="384" height="576" draggable="false">
                     <div class="bpp-card-top">
                         ${isMe ? `<span class="bpp-card-mine" aria-label="${copy.myPitcher}, ${position}">${copy.myPitcher}</span>` : `<span class="bpp-slot">${position}</span>`}
                         ${flagMarkup}
                     </div>
                     <div class="bpp-card-info">
                         <strong class="bpp-name">${label}</strong>
-                        <span class="bpp-score-val">${rating} PT</span>
-                        <span class="bpp-stat-tag">${matches}G · ${wins}W</span>
-                        ${streak >= 1 ? `<small class="bpp-streak-tag">${streakMap[lang] || streakMap.en}</small>` : ''}
+                        <div class="bpp-card-record">
+                            <div class="bpp-card-stats">
+                                <span class="bpp-score-val">${rating} PT</span>
+                                <span class="bpp-stat-tag">${matches}G · ${wins}W</span>
+                                ${streak >= 1 ? `<small class="bpp-streak-tag">${streakMap[lang] || streakMap.en}</small>` : ''}
+                            </div>
+                            ${badge}
+                        </div>
                     </div>
                 </div>`;
             });
