@@ -29,8 +29,8 @@ function pitcherArtVersion(id) {
 
 function getPitcherArtUrl(id, key) {
     if (key === 'cover') {
-        return id === '1' ? './images/title-pitch-follow-through-v5.webp'
-            : `./images/title-pitchers/${id}-overlay.webp?v=seedream-cleats`;
+        return id === '1' ? './images/title-pitch-follow-through-v6.webp'
+            : `./images/title-pitchers/${id}-overlay.webp?v=seedream-gloves`;
     }
     return id === '1' ? `./images/${defaultPitcherArt[key]}`
         : `./images/pitcher-illustrations/${id}/${key}.webp?v=${pitcherArtVersion(id)}`;
