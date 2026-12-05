@@ -4287,7 +4287,7 @@
 
             <div id="result-actions" class="hidden">
                 <div id="gameover-world8-wrap" class="gameover-world8-wrap">
-                    <div id="gameover-world8-badge" class="gameover-world8-badge">🛡️ 첫 5판 점수 하락 면제 · 첫 1승 스킨 보상!</div>
+                    <div id="gameover-world8-badge" class="gameover-world8-badge">🛡️ 첫 5판 점수 하락 면제 · 10승 스킨 보상!</div>
                     <button type="button" id="gameover-world8-btn" class="start-btn gameover-world8-btn w8-battle-card locked" aria-labelledby="result-w8-button-label" aria-describedby="result-w8-lock-hint" disabled onclick="goDirectToWorld8BattleFromGameOver()">
                         <span id="result-w8-button-label" class="w8-button-label">세계 8인 배틀 출전하기</span>
                         <span class="w8-lock-overlay">
@@ -8813,7 +8813,7 @@
                 unlockConfirmBtn: '확인',
                 goBattleNowBtn: '⚡ 지금 세계 8인 배틀 출전하기',
                 gameOverBtn: '세계 8인 배틀 출전하기',
-                gameOverBadgeNew: '🎁 NEW! 첫 5판 감점 면제 · 첫 1승 스킨 보상!',
+                gameOverBadgeNew: '🎁 NEW! 첫 5판 감점 면제 · 10승 스킨 보상!',
                 gameOverBadgeShield: (m, max) => `🛡️ 초심자 보호 적용 중 (${m}/${max}판 · 감점 면제)`,
                 newBadge: '🔥 NEW!'
             },
@@ -8822,7 +8822,7 @@
                 unlockConfirmBtn: 'OK',
                 goBattleNowBtn: '⚡ Enter World 8P Battle Now',
                 gameOverBtn: 'Play World 8P Battle',
-                gameOverBadgeNew: '🎁 NEW! First 5 Matches No Loss · 1st Win Skin!',
+                gameOverBadgeNew: '🎁 NEW! First 5 Matches No Loss · 10-Win Skin!',
                 gameOverBadgeShield: (m, max) => `🛡️ Rookie Shield Active (${m}/${max} · No Loss)`,
                 newBadge: '🔥 NEW!'
             },
@@ -8831,7 +8831,7 @@
                 unlockConfirmBtn: '確認',
                 goBattleNowBtn: '⚡ 今すぐ世界8人バトルへ参戦',
                 gameOverBtn: '世界8人バトルへ参戦',
-                gameOverBadgeNew: '🎁 NEW! 最初の5戦レート低下なし・初勝利報酬！',
+                gameOverBadgeNew: '🎁 NEW! 最初の5戦レート低下なし・10勝スキン報酬！',
                 gameOverBadgeShield: (m, max) => `🛡️ 初心者保護適用中 (${m}/${max}戦・低下なし)`,
                 newBadge: '🔥 NEW!'
             },
@@ -8840,7 +8840,7 @@
                 unlockConfirmBtn: '確定',
                 goBattleNowBtn: '⚡ 立即參加世界8人對戰',
                 gameOverBtn: '參加世界8人對戰',
-                gameOverBadgeNew: '🎁 NEW! 前5場不扣積分・首勝送專屬造型！',
+                gameOverBadgeNew: '🎁 NEW! 前5場不扣積分・10勝送專屬造型！',
                 gameOverBadgeShield: (m, max) => `🛡️ 新手保護生效中 (${m}/${max}場・不扣積分)`,
                 newBadge: '🔥 NEW!'
             },
@@ -8849,7 +8849,7 @@
                 unlockConfirmBtn: 'OK',
                 goBattleNowBtn: '⚡ Entrar a Batalla Mundial 8P',
                 gameOverBtn: 'Jugar Batalla Mundial 8P',
-                gameOverBadgeNew: '🎁 ¡NUEVO! 5 partidas sin bajar · Premio 1ª victoria',
+                gameOverBadgeNew: '🎁 ¡NUEVO! 5 partidas sin bajar · Premio 10 victorias',
                 gameOverBadgeShield: (m, max) => `🛡️ Escudo Novato Activo (${m}/${max} · Sin bajar)`,
                 newBadge: '🔥 ¡NUEVO!'
             }
@@ -12544,22 +12544,22 @@
                 id: 'emerald',
                 name: { ko: '루키 에메랄드', ja: 'ルーキーエメラルド', en: 'Rookie Emerald', 'zh-TW': '新秀翡翠', es: 'Esmeralda Novato' },
                 desc: { ko: '산뜻한 에메랄드 궤적<br>+ 잔디 오라', ja: '爽やかなエメラルド軌跡<br>＋ 芝生オーラ', en: 'Fresh emerald trail<br>& turf aura', 'zh-TW': '清新翡翠軌跡<br>＋ 草地光環', es: 'Estela esmeralda<br>y aura de césped' },
-                condition: { ko: '8인 배틀 첫 1승 달성', ja: '8人バトル初勝利達成', en: 'Win your first Battle match', 'zh-TW': '8人對戰獲得首勝', es: 'Gana tu primera Batalla 8P' },
-                checkUnlock: (stats) => stats.wins >= 1
+                condition: { ko: '8인 배틀 10승 달성', ja: '8人バトル10勝達成', en: 'Win 10 Battle matches', 'zh-TW': '8人對戰累計 10 勝', es: 'Gana 10 Batallas 8P' },
+                checkUnlock: (stats) => stats.wins >= 10
             },
             {
                 id: 'sunset',
                 name: { ko: '선셋 레트로', ja: 'サンセットレトロ', en: 'Sunset Retro', 'zh-TW': '夕陽復古', es: 'Atardecer Retro' },
                 desc: { ko: '노을빛 주황·자홍 궤적<br>+ 황혼 구장 오라', ja: '夕焼けグラデ軌跡<br>＋ 黄昏オーラ', en: 'Sunset orange trail<br>& dusk aura', 'zh-TW': '晚霞橘紫漸層軌跡<br>＋ 黃昏光環', es: 'Estela ocaso naranja<br>y aura crepuscular' },
-                condition: { ko: '8인 배틀 20승 달성', ja: '8人バトル20勝達成', en: 'Win 20 Battle matches', 'zh-TW': '8人對戰累計 20 勝', es: 'Gana 20 Batallas 8P' },
-                checkUnlock: (stats) => stats.wins >= 20
+                condition: { ko: '8인 배틀 100승 달성', ja: '8人バトル100勝達成', en: 'Win 100 Battle matches', 'zh-TW': '8人對戰累計 100 勝', es: 'Gana 100 Batallas 8P' },
+                checkUnlock: (stats) => stats.wins >= 100
             },
             {
                 id: 'spark',
                 name: { ko: '블루 스파크', ja: 'ブルースパーク', en: 'Blue Spark', 'zh-TW': '藍色電光', es: 'Chispa Azul' },
                 desc: { ko: '푸른 번개 스파크 궤적<br>+ 일렉트릭 오라', ja: '青い雷撃スパーク軌跡<br>＋ 電撃オーラ', en: 'Blue lightning trail<br>& electric aura', 'zh-TW': '藍色雷電火花軌跡<br>＋ 電擊光環', es: 'Estela rayo azul<br>y aura eléctrica' },
-                condition: { ko: '8인 배틀 100승 달성', ja: '8人バトル100勝達成', en: 'Win 100 Battle matches', 'zh-TW': '8人對戰累計 100 勝', es: 'Gana 100 Batallas 8P' },
-                checkUnlock: (stats) => stats.wins >= 100
+                condition: { ko: '8인 배틀 500승 달성', ja: '8人バトル500勝達成', en: 'Win 500 Battle matches', 'zh-TW': '8人對戰累計 500 勝', es: 'Gana 500 Batallas 8P' },
+                checkUnlock: (stats) => stats.wins >= 500
             },
             {
                 id: 'rainbow',
