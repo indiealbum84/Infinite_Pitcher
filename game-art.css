@@ -3035,16 +3035,16 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     text-align: right;
 }
 .play-gate-tickets {
-    display: inline-flex;
+    display: inline-grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: end;
     align-items: center;
-    gap: 4px;
-    flex-wrap: nowrap;
-    justify-content: flex-end;
+    gap: 6px 8px;
     vertical-align: middle;
 }
 .play-gate-tickets img {
-    width: 34px;
-    height: 34px;
+    width: 56px;
+    height: 56px;
     object-fit: contain;
 }
 .play-gate-tickets .used {
