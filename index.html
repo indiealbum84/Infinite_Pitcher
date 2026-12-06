@@ -4018,6 +4018,20 @@
                     if (typeof logo.decode === 'function') logo.decode().then(reveal, reveal);
                     else reveal();
                 };
+                let playedStudioSfx = false;
+                const playStudioSfx = () => {
+                    if (playedStudioSfx || document.visibilityState === 'hidden') return;
+                    playedStudioSfx = true;
+                    let vol = 0.8;
+                    try {
+                        const saved = localStorage.getItem('infinite_pitcher_sfx_vol');
+                        if (saved !== null) vol = Number(saved);
+                    } catch {}
+                    if (!Number.isFinite(vol) || vol <= 0.001) return;
+                    const audio = new Audio('./sounds/project108.mp3');
+                    audio.volume = Math.max(0, Math.min(1, vol));
+                    audio.play().catch(() => {});
+                };
                 const stampReady = () => {
                     if (!studio.isConnected) return;
                     if (!stamp.naturalWidth) {
@@ -4025,6 +4039,7 @@
                         return;
                     }
                     clearTimeout(stampFallback);
+                    playStudioSfx();
                     // Match the one-shot GIF, including its last-frame hold.
                     setTimeout(showTitle, reduceMotion.matches ? 850 : 2280);
                 };
@@ -4661,6 +4676,7 @@
             countdown:        './sounds/countdown.mp3',
             start:            './sounds/start.mp3',
             gameover:         './sounds/gameover.mp3',
+            newrecord:        './sounds/newrecord.mp3',
             win:              './sounds/win.mp3',
             ball_throw:       './sounds/throw.mp3',
             throw_hit:        './sounds/throw_hit.mp3',
@@ -8654,7 +8670,7 @@
 
                 function impact(isRecord, withSfx = true) {
                     if (withSfx) {
-                        playSfx('click', .62);
+                        playSfx(isRecord ? 'newrecord' : 'click', isRecord ? 1.0 : .62);
                         triggerHaptic(isRecord ? 'heavy' : 'light');
                     }
                     const hits = [confirmValue(finalScoreEl)];
@@ -8693,6 +8709,7 @@
                 finalScoreEl.textContent = finalScore;
                 bestValue.textContent = Math.max(prevBest, finalScore);
                 record.classList.toggle('is-new-best', breaksRecord);
+                if (reducedMotion && breaksRecord) playSfx('newrecord', 1.0);
 
                 const scoreFrom = record.getBoundingClientRect();
                 screen.dataset.resultStage = 'ranks';
