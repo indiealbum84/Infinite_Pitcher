@@ -3034,22 +3034,15 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
 .play-gate-tickets {
     display: inline-flex;
     align-items: center;
-    gap: 11px;
-    vertical-align: middle;
-}
-.play-gate-tickets img {
-    width: 72px;
-    height: 72px;
-    object-fit: contain;
-}
-.play-gate-tickets.is-many {
     gap: 6px;
     flex-wrap: wrap;
     justify-content: flex-end;
+    vertical-align: middle;
 }
-.play-gate-tickets.is-many img {
+.play-gate-tickets img {
     width: 44px;
     height: 44px;
+    object-fit: contain;
 }
 .play-gate-tickets .used {
     filter: grayscale(1);

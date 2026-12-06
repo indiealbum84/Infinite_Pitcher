@@ -4216,7 +4216,7 @@
                 <div class="comic-rank-nav">
                     <div class="comic-rank-tabs comic-rank-modes">
                         <button type="button" id="intro-rank-battle-mode" onclick="switchIntroRankMode('battle')" aria-pressed="true">8인 배틀</button>
-                        <button type="button" id="intro-rank-solo-mode" onclick="switchIntroRankMode('solo')" aria-pressed="false">개인 특훈</button>
+                        <button type="button" id="intro-rank-solo-mode" onclick="switchIntroRankMode('solo')" aria-pressed="false">나홀로 특훈</button>
                     </div>
                     <div class="comic-rank-tabs">
                         <button type="button" id="intro-rank-global" onclick="switchIntroRankRegion('global')" aria-pressed="true"><span>GLOBAL</span><small>TOP 1000</small></button>
@@ -5790,11 +5790,11 @@
         };
 
         const COMIC_POPUP_COPY = {
-            ko: { close: '닫기', exit: '나가기', stay: '계속하기', buy: '구매하기', purchaseTitle: '광고 제거 구매', offer: '광고 제거·무제한 플레이', field: '이메일 또는 계정 ID', rank: '랭킹', mine: '내 순위', room: '방을 찾을 수 없어요', restore: provider => `${provider} 계정 복원`, battle: '8인 배틀', solo: '개인 특훈' },
-            en: { close: 'Close', exit: 'Leave', stay: 'Stay Here', buy: 'Buy Pass', purchaseTitle: 'Remove Ads', offer: 'Remove Ads + Unlimited Play', field: 'Email or Account ID', rank: 'Ranking', mine: 'My Rank', room: 'Room Unavailable', restore: provider => `Restore ${provider} Account`, battle: '8P Battle', solo: 'Solo Practice' },
+            ko: { close: '닫기', exit: '나가기', stay: '계속하기', buy: '구매하기', purchaseTitle: '광고 제거 구매', offer: '광고 제거·무제한 플레이', field: '이메일 또는 계정 ID', rank: '랭킹', mine: '내 순위', room: '방을 찾을 수 없어요', restore: provider => `${provider} 계정 복원`, battle: '8인 배틀', solo: '나홀로 특훈' },
+            en: { close: 'Close', exit: 'Leave', stay: 'Stay Here', buy: 'Buy Pass', purchaseTitle: 'Remove Ads', offer: 'Remove Ads + Unlimited Play', field: 'Email or Account ID', rank: 'Ranking', mine: 'My Rank', room: 'Room Unavailable', restore: provider => `Restore ${provider} Account`, battle: '8P Battle', solo: 'Solo Training' },
             ja: { close: '閉じる', exit: '退出する', stay: '続ける', buy: '購入する', purchaseTitle: '広告削除の購入', offer: '広告削除・無制限プレイ', field: 'メールアドレスまたはID', rank: 'ランキング', mine: '自分の順位', room: '部屋が見つかりません', restore: provider => `${provider} アカウントの復元`, battle: '8人バトル', solo: 'ひとり特訓' },
             'zh-TW': { close: '關閉', exit: '離開', stay: '繼續', buy: '購買', purchaseTitle: '購買移除廣告', offer: '移除廣告・無限暢玩', field: '電子信箱或帳號 ID', rank: '排行榜', mine: '我的排名', room: '找不到房間', restore: provider => `還原 ${provider} 帳號`, battle: '8人對戰', solo: '單人特訓' },
-            es: { close: 'Cerrar', exit: 'Salir', stay: 'Continuar', buy: 'Comprar', purchaseTitle: 'Compra sin anuncios', offer: 'Sin anuncios y juego ilimitado', field: 'Correo o ID de cuenta', rank: 'Clasificación', mine: 'Mi puesto', room: 'Sala no disponible', restore: provider => `Restaurar cuenta de ${provider}`, battle: 'Batalla 8P', solo: 'Práctica en solitario' }
+            es: { close: 'Cerrar', exit: 'Salir', stay: 'Continuar', buy: 'Comprar', purchaseTitle: 'Compra sin anuncios', offer: 'Sin anuncios y juego ilimitado', field: 'Correo o ID de cuenta', rank: 'Clasificación', mine: 'Mi puesto', room: 'Sala no disponible', restore: provider => `Restaurar cuenta de ${provider}`, battle: 'Batalla 8P', solo: 'Entrenar Solo' }
         };
 
         function comicPopupCopy() {
@@ -7466,38 +7466,38 @@
 
         const PLAY_GATE_COPY = {
             ko: {
-                info: '플레이·구매 정보', soloEnd: '개인 특훈 무료 소진', battleEnd: '배틀 무료 소진', solo: '개인 특훈', battle: '세계 8인 배틀',
+                info: '플레이·구매 정보', soloEnd: '나홀로 특훈 무료 소진', battleEnd: '배틀 무료 소진', solo: '나홀로 특훈', battle: '세계 8인 배틀',
                 free: '오늘 남은 무료 플레이', reset: (h, m) => `${h}시간 ${m}분 뒤 무료 충전`, balls: (count, max) => `무료 ${max}판 중 ${count}판 남음`,
                 adSolo: '광고 보고 특훈 계속하기', adBattle: '광고 보고 배틀 참가하기', adDetail: '광고 1회로 1판', adFree: '광고 제거',
-                offer: '개인 특훈·8인 배틀 무제한', active: '광고 제거 적용 중', activeDetail: '광고 없이 계속 플레이', unlimited: '무제한',
+                offer: '나홀로 특훈·8인 배틀 무제한', active: '광고 제거 적용 중', activeDetail: '광고 없이 계속 플레이', unlimited: '무제한',
                 trial: '무제한 무료', trialNote: '31점 돌파 전', alternate: '세계 8인 배틀로 이동', stamp: '31점 돌파', unlock: '메인 로비에서 출전할 수 있어요.'
             },
             en: {
-                info: 'Play & Purchases', soloEnd: 'Free Solo Plays Used', battleEnd: 'Free Battles Used', solo: 'Solo Practice', battle: 'World 8P Battle',
+                info: 'Play & Purchases', soloEnd: 'Free Solo Training Used', battleEnd: 'Free Battles Used', solo: 'Solo Training', battle: 'World 8P Battle',
                 free: 'Free Plays Today', reset: (h, m) => `Refills in ${h}h ${m}m`, balls: (count, max) => `${count} of ${max} free plays left`,
                 adSolo: 'Watch Ad to Play Solo', adBattle: 'Watch Ad to Join Battle', adDetail: '1 ad for 1 game', adFree: 'Remove Ads',
-                offer: 'Unlimited Solo & 8P Battle', active: 'Ad-Free Pass Active', activeDetail: 'Play without ads', unlimited: 'Unlimited',
+                offer: 'Unlimited Solo Training & 8P Battle', active: 'Ad-Free Pass Active', activeDetail: 'Play without ads', unlimited: 'Unlimited',
                 trial: 'Unlimited Free', trialNote: 'Until you reach 31 points', alternate: 'Go to World 8P Battle', stamp: '31 Points!', unlock: 'Join from the main lobby.'
             },
             ja: {
-                info: 'プレイ・購入情報', soloEnd: '特訓の無料回数終了', battleEnd: 'バトルの無料回数終了', solo: 'ひとり特訓', battle: '世界8人バトル',
+                info: 'プレイ・購入情報', soloEnd: 'ひとり特訓の無料回数終了', battleEnd: 'バトルの無料回数終了', solo: 'ひとり特訓', battle: '世界8人バトル',
                 free: '今日の残り無料プレイ', reset: (h, m) => `無料回復まで ${h}時間${m}分`, balls: (count, max) => `無料${max}回のうち残り${count}回`,
                 adSolo: '広告を見て特訓する', adBattle: '広告を見てバトルに参加', adDetail: '広告1回で1試合', adFree: '広告削除',
-                offer: '特訓・8人バトルが遊び放題', active: '広告削除パス適用中', activeDetail: '広告なしでプレイ', unlimited: '無制限',
+                offer: 'ひとり特訓・8人バトルが遊び放題', active: '広告削除パス適用中', activeDetail: '広告なしでプレイ', unlimited: '無制限',
                 trial: '無料で無制限', trialNote: '31点を達成するまで', alternate: '世界8人バトルへ', stamp: '31点突破', unlock: 'メインロビーから参加できます。'
             },
             'zh-TW': {
-                info: '遊玩與購買資訊', soloEnd: '特訓免費次數用完', battleEnd: '對戰免費次數用完', solo: '單人特訓', battle: '世界8人對戰',
+                info: '遊玩與購買資訊', soloEnd: '單人特訓免費次數用完', battleEnd: '對戰免費次數用完', solo: '單人特訓', battle: '世界8人對戰',
                 free: '今日剩餘免費次數', reset: (h, m) => `${h}小時${m}分鐘後恢復`, balls: (count, max) => `免費${max}場剩餘${count}場`,
                 adSolo: '看廣告繼續特訓', adBattle: '看廣告參加對戰', adDetail: '看1次廣告玩1場', adFree: '移除廣告',
-                offer: '單人與8人對戰無限暢玩', active: '已啟用去廣告通行證', activeDetail: '無廣告暢玩', unlimited: '無限',
+                offer: '單人特訓與8人對戰無限暢玩', active: '已啟用去廣告通行證', activeDetail: '無廣告暢玩', unlimited: '無限',
                 trial: '免費無限次', trialNote: '突破31分前', alternate: '前往世界8人對戰', stamp: '突破31分', unlock: '可從主大廳參加。'
             },
             es: {
-                info: 'Juego y compras', soloEnd: 'Sin partidas gratis de Solo', battleEnd: 'Sin batallas gratis', solo: 'Práctica en solitario', battle: 'Batalla mundial 8P',
+                info: 'Juego y compras', soloEnd: 'Sin partidas gratis de Entrenar Solo', battleEnd: 'Sin batallas gratis', solo: 'Entrenar Solo', battle: 'Batalla mundial 8P',
                 free: 'Partidas gratis de hoy', reset: (h, m) => `Se recargan en ${h} h ${m} min`, balls: (count, max) => `Quedan ${count} de ${max} partidas gratis`,
                 adSolo: 'Ver anuncio y jugar Solo', adBattle: 'Ver anuncio y entrar a batalla', adDetail: '1 anuncio por partida', adFree: 'Quitar anuncios',
-                offer: 'Solo y batallas 8P sin límites', active: 'Pase sin anuncios activo', activeDetail: 'Juega sin anuncios', unlimited: 'Ilimitado',
+                offer: 'Entrenar Solo y batalla 8P sin límites', active: 'Pase sin anuncios activo', activeDetail: 'Juega sin anuncios', unlimited: 'Ilimitado',
                 trial: 'Gratis sin límites', trialNote: 'Hasta llegar a 31 puntos', alternate: 'Ir a la batalla mundial 8P', stamp: '¡31 puntos!', unlock: 'Entra desde el lobby principal.'
             }
         };
@@ -8967,8 +8967,7 @@
             const balls = Array.from({ length: max }, (_, index) =>
                 `<img src="./images/showa-badges/classic.webp" alt="" class="${index < count ? 'available' : 'used'}">`
             ).join('');
-            const cls = max > 5 ? 'play-gate-tickets is-many' : 'play-gate-tickets';
-            return `<span class="${cls}" role="img" aria-label="${playGateCopy().balls(count, max)}">${balls}</span>`;
+            return `<span class="play-gate-tickets" role="img" aria-label="${playGateCopy().balls(count, max)}">${balls}</span>`;
         }
 
         function renderPlayGate(state) {
