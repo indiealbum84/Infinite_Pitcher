@@ -6836,12 +6836,13 @@
         })();
 
         function playGameBgm() {
+            if (gameState !== 'PLAYING' && gameState !== 'COUNTDOWN') return;
             if (pageAudioMuted || document.visibilityState === 'hidden' || bgmVolume <= 0.001) return;
             stopAllBgm();
             const myToken = ++gameBgmPlayToken;
             const startWebAudioLoop = (buf) => {
                 audioCtx.resume().then(() => {
-                    if (myToken !== gameBgmPlayToken || pageAudioMuted || document.visibilityState === 'hidden' || bgmVolume <= 0.001) return;
+                    if (myToken !== gameBgmPlayToken || (gameState !== 'PLAYING' && gameState !== 'COUNTDOWN') || pageAudioMuted || document.visibilityState === 'hidden' || bgmVolume <= 0.001) return;
                     if (gameBgmSource) { try { gameBgmSource.stop(); } catch(e) {} gameBgmSource = null; }
                     const src = audioCtx.createBufferSource();
                     src.buffer = buf;
@@ -6856,7 +6857,7 @@
                 startWebAudioLoop(gameBgmBuffer);
             } else {
                 gameBgmLoadPromise.then(buf => {
-                    if (myToken !== gameBgmPlayToken || pageAudioMuted || document.visibilityState === 'hidden' || bgmVolume <= 0.001) return;
+                    if (myToken !== gameBgmPlayToken || (gameState !== 'PLAYING' && gameState !== 'COUNTDOWN') || pageAudioMuted || document.visibilityState === 'hidden' || bgmVolume <= 0.001) return;
                     if (buf) {
                         startWebAudioLoop(buf);
                     } else {
@@ -8270,8 +8271,12 @@
                     void countdownText.offsetWidth;
                     countdownText.classList.add('countdown-animate');
 
-                    // start.mp3 재생 → 끝나는 순간 bgm_game 시작
-                    playSfx('start', 0.7, () => { playGameBgm(); });
+                    // start.mp3 재생 → 끝나는 순간 bgm_game 시작 (중간에 로비로 나간 경우 제외)
+                    playSfx('start', 0.7, () => {
+                        if (gameSessionId === mySessionId && (gameState === 'COUNTDOWN' || gameState === 'PLAYING')) {
+                            playGameBgm();
+                        }
+                    });
 
                     count--;
                     setTimeout(runTick, 1000);
