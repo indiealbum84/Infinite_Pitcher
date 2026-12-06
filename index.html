@@ -3885,13 +3885,13 @@
                     <h2 class="profile-setup-title" id="initial-profile-title">선수 이름 등록</h2>
                     <button type="button" id="initial-lang-change-btn" class="initial-lang-change-btn" onclick="showInitialLanguageStep()">한국어 ▾</button>
                 </header>
-                <input id="initial-name-input" class="initial-name-input" type="text" maxlength="10" enterkeyhint="go" autocomplete="nickname" autocapitalize="off" spellcheck="false" placeholder="게임 이름 입력" aria-labelledby="initial-profile-title" aria-describedby="initial-name-permanence initial-name-hint" oninput="if(!event.isComposing) handleInitialNameInput()" onkeydown="if(event.key==='Enter' && !event.isComposing) { event.preventDefault(); submitInitialPermanentName(); }" />
+                <input id="initial-name-input" class="initial-name-input" type="text" maxlength="12" enterkeyhint="go" autocomplete="nickname" autocapitalize="off" spellcheck="false" placeholder="게임 이름 입력" aria-labelledby="initial-profile-title" aria-describedby="initial-name-permanence initial-name-hint" oninput="if(!event.isComposing) handleInitialNameInput()" onkeydown="if(event.key==='Enter' && !event.isComposing) { event.preventDefault(); submitInitialPermanentName(); }" />
                 <div class="profile-info-row">
                     <p class="profile-info-label"><i class="fa-solid fa-lock" aria-hidden="true"></i><span id="initial-name-permanence">등록 후 변경 불가</span></p>
                     <details class="profile-help" name="initial-profile-help">
                         <summary id="initial-name-help" aria-label="이름 등록 도움말">?</summary>
                         <div class="profile-help-panel">
-                            <p id="initial-name-hint">한글 5자 / 영문 10자까지</p>
+                            <p id="initial-name-hint">한글 6자 / 영문 12자까지</p>
                             <p id="initial-profile-warning">등록한 이름으로 최고 점수 1개만 랭킹에 올라갑니다.</p>
                         </div>
                     </details>
@@ -5167,7 +5167,7 @@
                 battleStart: 'ゲーム開始',
                 battleNameLabel: 'ニックネーム',
                 battleNamePlaceholder: 'ニックネーム',
-                battleNameHint: '日本語5文字 / 英字10文字まで',
+                battleNameHint: '日本語6文字 / 英字12文字まで',
                 battleNameNext: '決定',
                 battleCodeLabel: '自分のルームコード (友達招待)',
                 battleJoinLabel: '友達のコード入力',
@@ -5210,7 +5210,7 @@
                 initialRestoreHelp: '復元のヘルプ',
                 initialProfileWarning: '登録した名前で自己ベスト1件だけがランキングに載ります。',
                 initialNamePlaceholder: 'ゲーム名を入力',
-                initialNameHint: '日本語5文字 / 英字10文字まで',
+                initialNameHint: '日本語6文字 / 英字12文字まで',
                 initialNameSubmitBtn: 'この名前で開始',
                 initialAccountSyncLabel: '同じ Google または Apple アカウントで、名前・記録・購入履歴を復元できます。',
                 initialGoogleBtn: 'Google ID 連携 / 復元',
@@ -5292,7 +5292,7 @@
                 battleStart: 'Start game',
                 battleNameLabel: 'Nickname',
                 battleNamePlaceholder: 'Nickname',
-                battleNameHint: 'Up to 10 English letters',
+                battleNameHint: 'Up to 12 English letters',
                 battleNameNext: 'OK',
                 battleCodeLabel: 'Your room code (Invite friends)',
                 battleJoinLabel: 'Enter friend code',
@@ -5335,7 +5335,7 @@
                 initialRestoreHelp: 'Account restoration help',
                 initialProfileWarning: 'The leaderboard saves one personal best under your registered name.',
                 initialNamePlaceholder: 'Enter game name',
-                initialNameHint: 'Up to 10 English letters',
+                initialNameHint: 'Up to 12 English letters',
                 initialNameSubmitBtn: 'Start with this name',
                 initialAccountSyncLabel: 'Sign in with the same Google or Apple account to restore your name, records, and purchases.',
                 initialGoogleBtn: 'Google ID Link / Restore',
@@ -5417,7 +5417,7 @@
                 battleStart: '게임 시작',
                 battleNameLabel: '내 닉네임',
                 battleNamePlaceholder: '닉네임 입력',
-                battleNameHint: '한글 5자 / 영어 10자까지',
+                battleNameHint: '한글 6자 / 영어 12자까지',
                 battleNameNext: '확인',
                 battleCodeLabel: '내 방 코드 (친구 초대)',
                 battleJoinLabel: '친구 코드 입력',
@@ -5460,7 +5460,7 @@
                 initialRestoreHelp: '계정 복원 도움말',
                 initialProfileWarning: '등록한 이름으로 최고 점수 1개만 랭킹에 올라갑니다.',
                 initialNamePlaceholder: '게임 이름 입력',
-                initialNameHint: '한글 5자 / 영문 10자까지',
+                initialNameHint: '한글 6자 / 영문 12자까지',
                 initialNameSubmitBtn: '이 이름으로 시작',
                 initialAccountSyncLabel: '같은 Google 또는 Apple 계정으로 이름·기록·구매 내역을 복원할 수 있습니다.',
                 initialGoogleBtn: 'Google ID 연동/복원',
@@ -5542,7 +5542,7 @@
                 battleStart: '開始遊戲',
                 battleNameLabel: '我的暱稱',
                 battleNamePlaceholder: '輸入暱稱',
-                battleNameHint: '中文5字 / 英文10字以內',
+                battleNameHint: '中文6字 / 英文12字以內',
                 battleNameNext: '確認',
                 battleCodeLabel: '我的房間代碼 (邀請好友)',
                 battleJoinLabel: '輸入好友代碼',
@@ -5585,7 +5585,7 @@
                 initialRestoreHelp: '帳號還原說明',
                 initialProfileWarning: '排行榜會以登錄名稱保留一筆個人最高分。',
                 initialNamePlaceholder: '輸入遊戲名稱',
-                initialNameHint: '中文5字 / 英文10字以內',
+                initialNameHint: '中文6字 / 英文12字以內',
                 initialNameSubmitBtn: '以此名稱開始',
                 initialAccountSyncLabel: '使用相同的 Google 或 Apple 帳號，即可還原名稱、紀錄與購買項目。',
                 initialGoogleBtn: 'Google ID 綁定/還原',
@@ -5667,7 +5667,7 @@
                 battleStart: 'Iniciar',
                 battleNameLabel: 'Tu Apodo',
                 battleNamePlaceholder: 'Ingresa apodo',
-                battleNameHint: 'Máx. 10 letras (5 en Asia)',
+                battleNameHint: 'Máx. 12 letras (6 en Asia)',
                 battleNameNext: 'Listo',
                 battleCodeLabel: 'Tu Código de Sala (Invitar)',
                 battleJoinLabel: 'Código de Amigo',
@@ -5710,7 +5710,7 @@
                 initialRestoreHelp: 'Ayuda para restaurar la cuenta',
                 initialProfileWarning: 'La clasificación guarda una sola mejor marca con tu nombre registrado.',
                 initialNamePlaceholder: 'Tu nombre de jugador',
-                initialNameHint: 'Hasta 10 letras',
+                initialNameHint: 'Hasta 12 letras',
                 initialNameSubmitBtn: 'Empezar con este nombre',
                 initialAccountSyncLabel: 'Usa la misma cuenta de Google o Apple para recuperar tu nombre, tus marcas y tus compras.',
                 initialGoogleBtn: 'Vincular/Restaurar Google',
@@ -12873,7 +12873,7 @@
         let battlePhaseBannerTimer = null;
         const BATTLE_NAME_STORAGE_KEY = 'infinitePitcherBattleName';
         const BATTLE_STATS_STORAGE_KEY = 'infinitePitcherBattleStats_v1';
-        const BATTLE_NAME_MAX_WEIGHT = 10;
+        const BATTLE_NAME_MAX_WEIGHT = 12;
 
         function getBattleAliveCount() {
             if (!battlePlayers) return 8;
