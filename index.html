@@ -5196,8 +5196,8 @@
                 fireballUnlockTitle: '🔥 FIREBALL UNLOCK!',
                 playGateRestoreBtn: '購入を復元',
                 rewardAdMsg: '広告視聴後に次のゲームが始まります...',
-                ticketPillPreUnlock: (battleRem, max) => `⚾ 個人:無制限(31番前) · 対戦:${battleRem}/${max}回  |  🚫 広告削除 $2.99`,
-                ticketPillPostUnlock: (soloRem, battleRem, max) => `⚾ 無料 個人:${soloRem}/${max} · 対戦:${battleRem}/${max}  |  🚫 広告削除 $2.99`,
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 個人:無制限(31番前) · 対戦:${battleRem}/${battleMax}回  |  🚫 広告削除 $2.99`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 無料 個人:${soloRem}/${soloMax} · 対戦:${battleRem}/${battleMax}  |  🚫 広告削除 $2.99`,
                 confirmBuyNoAds: '広告削除・無制限プレイパス ($2.99) を購入しますか？\n(テスト環境では即時適用されます)',
                 alertNoAdsActivated: '👑 広告削除パス($2.99)が適用されました！無制限にプレイできます。',
                 alertRestoreNone: '復元できる購入履歴が見つかりませんでした。',
@@ -5321,8 +5321,8 @@
                 fireballUnlockTitle: '🔥 FIREBALL UNLOCK!',
                 playGateRestoreBtn: 'Restore Purchases',
                 rewardAdMsg: 'Next game starts right after the ad...',
-                ticketPillPreUnlock: (battleRem, max) => `⚾ Solo:Unlimited(<#31) · Battle:${battleRem}/${max}  |  🚫 Remove Ads $2.99`,
-                ticketPillPostUnlock: (soloRem, battleRem, max) => `⚾ Free Solo:${soloRem}/${max} · Battle:${battleRem}/${max}  |  🚫 Remove Ads $2.99`,
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ Solo:Unlimited(<#31) · Battle:${battleRem}/${battleMax}  |  🚫 Remove Ads $2.99`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ Free Solo:${soloRem}/${soloMax} · Battle:${battleRem}/${battleMax}  |  🚫 Remove Ads $2.99`,
                 confirmBuyNoAds: 'Purchase Remove Ads + Unlimited Play Pass ($2.99)?\n(Activated immediately in test/preview mode)',
                 alertNoAdsActivated: '👑 Remove Ads Pass ($2.99) activated! Enjoy unlimited play.',
                 alertRestoreNone: 'No previous purchase found to restore.',
@@ -5446,8 +5446,8 @@
                 fireballUnlockTitle: '🔥 파이어볼 콘텐츠 언락!',
                 playGateRestoreBtn: '구매 복원',
                 rewardAdMsg: '광고 시청 후 다음 게임이 시작됩니다...',
-                ticketPillPreUnlock: (battleRem, max) => `⚾ 개인:무제한(31번 전) · 대전:${battleRem}/${max}판  |  🚫 광고 제거 $2.99`,
-                ticketPillPostUnlock: (soloRem, battleRem, max) => `⚾ 무료 개인:${soloRem}/${max}판 · 대전:${battleRem}/${max}판  |  🚫 광고 제거 $2.99`,
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 개인:무제한(31번 전) · 대전:${battleRem}/${battleMax}판  |  🚫 광고 제거 $2.99`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 무료 개인:${soloRem}/${soloMax}판 · 대전:${battleRem}/${battleMax}판  |  🚫 광고 제거 $2.99`,
                 confirmBuyNoAds: '광고 제거 + 무제한 플레이 패스($2.99)를 구매하시겠습니까?\n(현재 테스트 모드에서는 즉시 적용됩니다)',
                 alertNoAdsActivated: '👑 광고 제거 패스($2.99)가 적용되었습니다! 무제한으로 플레이하세요.',
                 alertRestoreNone: '복원할 구매 내역이 없습니다.',
@@ -5571,8 +5571,8 @@
                 fireballUnlockTitle: '🔥 火球模式解鎖！',
                 playGateRestoreBtn: '恢復購買',
                 rewardAdMsg: '廣告播放結束後將立即開始下一局...',
-                ticketPillPreUnlock: (battleRem, max) => `⚾ 單人:無限(31球前) · 對戰:${battleRem}/${max}場  |  🚫 去廣告 $2.99`,
-                ticketPillPostUnlock: (soloRem, battleRem, max) => `⚾ 免費 單人:${soloRem}/${max} · 對戰:${battleRem}/${max}  |  🚫 去廣告 $2.99`,
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 單人:無限(31球前) · 對戰:${battleRem}/${battleMax}場  |  🚫 去廣告 $2.99`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 免費 單人:${soloRem}/${soloMax} · 對戰:${battleRem}/${battleMax}  |  🚫 去廣告 $2.99`,
                 confirmBuyNoAds: '確定要購買 移除廣告 + 無限暢玩通行證 ($2.99) 嗎？\n(測試模式中將立即套用)',
                 alertNoAdsActivated: '👑 已啟用去廣告通行證 ($2.99)！祝您無限暢玩！',
                 alertRestoreNone: '找不到可恢復的購買紀錄。',
@@ -5696,8 +5696,8 @@
                 fireballUnlockTitle: '🔥 ¡Modo Bola de Fuego!',
                 playGateRestoreBtn: 'Restaurar compra',
                 rewardAdMsg: 'La siguiente partida iniciará tras el anuncio...',
-                ticketPillPreUnlock: (battleRem, max) => `⚾ Solo:Ilimitado(pre-#31) · Batalla:${battleRem}/${max}  |  🚫 Sin Ads $2.99`,
-                ticketPillPostUnlock: (soloRem, battleRem, max) => `⚾ Gratis Solo:${soloRem}/${max} · Batalla:${battleRem}/${max}  |  🚫 Sin Ads $2.99`,
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ Solo:Ilimitado(pre-#31) · Batalla:${battleRem}/${battleMax}  |  🚫 Sin Ads $2.99`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ Gratis Solo:${soloRem}/${soloMax} · Batalla:${battleRem}/${battleMax}  |  🚫 Sin Ads $2.99`,
                 confirmBuyNoAds: '¿Comprar Pase Sin Anuncios + Ilimitado ($2.99)?\n(En modo prueba se activa al instante)',
                 alertNoAdsActivated: '👑 ¡Pase Sin Anuncios ($2.99) activado! Disfruta sin límites.',
                 alertRestoreNone: 'No se encontraron compras previas.',
@@ -7279,7 +7279,12 @@
         const LAST_SERVER_UTC_DAY_KEY       = 'infinitePitcherLastServerUtcDay';
         const AD_PLAY_CREDIT_SOLO_KEY       = 'infinitePitcherAdPlayCreditSolo_v2';
         const AD_PLAY_CREDIT_BATTLE_KEY     = 'infinitePitcherAdPlayCreditBattle_v2';
-        const DAILY_FREE_PLAY_LIMIT         = 3; // 모드별(개인 3회 / 온라인 대전 3회) 하루 무료 플레이 한도
+        const DAILY_SOLO_FREE_PLAY_LIMIT    = 5;  // 개인 특훈 하루 무료 플레이 한도 (5판)
+        const DAILY_BATTLE_FREE_PLAY_LIMIT  = 10; // 세계 8인 배틀 하루 무료 플레이 한도 (10판)
+
+        function getDailyFreePlayLimit(mode = 'solo') {
+            return mode === 'battle' ? DAILY_BATTLE_FREE_PLAY_LIMIT : DAILY_SOLO_FREE_PLAY_LIMIT;
+        }
         const DAY_MS                        = 86400000;
         let firebaseServerTimeOffsetMs      = 0;
         let serverTimeSynced                = false;
@@ -7354,7 +7359,7 @@
         function unlockSoloFireball() {
             try {
                 localStorage.setItem(SOLO_FIREBALL_UNLOCKED_KEY, 'true');
-                // 31번 파이어볼 언락 시점부터 개인모드 하루 무료 3판이 온전히 시작되도록 초기화
+                // 31번 파이어볼 언락 시점부터 개인모드 하루 무료 5판이 온전히 시작되도록 초기화
                 localStorage.setItem(DAILY_SOLO_DATE_KEY, getUtcDateKey());
                 localStorage.setItem(DAILY_SOLO_USED_COUNT_KEY, '0');
             } catch (e) {}
@@ -7363,8 +7368,9 @@
         }
 
         function getRemainingDailyFreePlays(mode = 'solo') {
-            if (isNoAdsPurchased()) return DAILY_FREE_PLAY_LIMIT;
-            if (mode === 'solo' && !isSoloFireballUnlocked()) return DAILY_FREE_PLAY_LIMIT;
+            const limit = getDailyFreePlayLimit(mode);
+            if (isNoAdsPurchased()) return limit;
+            if (mode === 'solo' && !isSoloFireballUnlocked()) return limit;
 
             const dateKeyName = mode === 'battle' ? DAILY_BATTLE_DATE_KEY : DAILY_SOLO_DATE_KEY;
             const usedKeyName = mode === 'battle' ? DAILY_BATTLE_USED_COUNT_KEY : DAILY_SOLO_USED_COUNT_KEY;
@@ -7374,7 +7380,7 @@
                 const savedMaxDay = Number(localStorage.getItem(DAILY_FREE_MAX_DAY_KEY) || 0);
                 const savedUsedCount = Math.max(0, Number(localStorage.getItem(usedKeyName) || 0));
 
-                if (!savedDate && savedMaxDay === 0) return DAILY_FREE_PLAY_LIMIT;
+                if (!savedDate && savedMaxDay === 0) return limit;
 
                 const currentDayIdx = getUtcDayIndex();
                 const lastServerDay = Number(localStorage.getItem(LAST_SERVER_UTC_DAY_KEY) || 0);
@@ -7387,13 +7393,13 @@
 
                 // 오늘(동일 UTC 날짜) 이미 플레이한 기록이 있는 경우 남은 횟수 반환
                 if (savedDate === getUtcDateKey()) {
-                    return Math.max(0, DAILY_FREE_PLAY_LIMIT - savedUsedCount);
+                    return Math.max(0, limit - savedUsedCount);
                 }
 
-                // 새로운 UTC 날짜로 넘어간 경우 3판 리셋
-                return DAILY_FREE_PLAY_LIMIT;
+                // 새로운 UTC 날짜로 넘어간 경우 리셋
+                return limit;
             } catch (e) {
-                return DAILY_FREE_PLAY_LIMIT;
+                return limit;
             }
         }
 
@@ -7449,7 +7455,7 @@
                         : 0;
                     const prevMax = Number(localStorage.getItem(DAILY_FREE_MAX_DAY_KEY) || 0);
                     localStorage.setItem(dateKeyName, todayKey);
-                    localStorage.setItem(usedKeyName, String(Math.min(DAILY_FREE_PLAY_LIMIT, prevUsed + 1)));
+                    localStorage.setItem(usedKeyName, String(Math.min(getDailyFreePlayLimit(mode), prevUsed + 1)));
                     localStorage.setItem(DAILY_FREE_MAX_DAY_KEY, String(Math.max(prevMax, todayIdx)));
                 } catch (e) {}
             } else if (hasAdPlayCredit(mode)) {
@@ -7501,15 +7507,17 @@
             const soloUnlocked = isSoloFireballUnlocked();
             const soloRem = getRemainingDailyFreePlays('solo');
             const battleRem = getRemainingDailyFreePlays('battle');
+            const soloMax = getDailyFreePlayLimit('solo');
+            const battleMax = getDailyFreePlayLimit('battle');
             let pillText = '';
             if (vip) {
                 pillText = playGateCopy().active;
             } else if (!soloUnlocked) {
                 const fn = textFor('ticketPillPreUnlock');
-                pillText = typeof fn === 'function' ? fn(battleRem, DAILY_FREE_PLAY_LIMIT) : String(fn);
+                pillText = typeof fn === 'function' ? fn(battleRem, battleMax) : String(fn);
             } else {
                 const fn = textFor('ticketPillPostUnlock');
-                pillText = typeof fn === 'function' ? fn(soloRem, battleRem, DAILY_FREE_PLAY_LIMIT) : String(fn);
+                pillText = typeof fn === 'function' ? fn(soloRem, battleRem, soloMax, battleMax) : String(fn);
             }
 
             const introTicket = document.getElementById('intro-ticket-pill');
@@ -8953,12 +8961,14 @@
             return `<span class="play-gate-unlimited"><span class="play-gate-infinity" aria-hidden="true">∞</span><span>${label}</span></span>`;
         }
 
-        function playGateBalls(remaining) {
-            const count = Math.min(DAILY_FREE_PLAY_LIMIT, Math.max(0, Math.trunc(remaining)));
-            const balls = Array.from({ length: DAILY_FREE_PLAY_LIMIT }, (_, index) =>
+        function playGateBalls(remaining, mode = 'solo') {
+            const max = getDailyFreePlayLimit(mode);
+            const count = Math.min(max, Math.max(0, Math.trunc(remaining)));
+            const balls = Array.from({ length: max }, (_, index) =>
                 `<img src="./images/showa-badges/classic.webp" alt="" class="${index < count ? 'available' : 'used'}">`
             ).join('');
-            return `<span class="play-gate-tickets" role="img" aria-label="${playGateCopy().balls(count, DAILY_FREE_PLAY_LIMIT)}">${balls}</span>`;
+            const cls = max > 5 ? 'play-gate-tickets is-many' : 'play-gate-tickets';
+            return `<span class="${cls}" role="img" aria-label="${playGateCopy().balls(count, max)}">${balls}</span>`;
         }
 
         function renderPlayGate(state) {
@@ -8984,14 +8994,14 @@
             } else if (exhausted) {
                 const { hours, minutes } = getRemainingTimeToUtcReset();
                 status.innerHTML = `<div class="play-gate-exhausted">
-                    <strong>${copy.free}</strong>${playGateBalls(getRemainingDailyFreePlays(state))}
+                    <strong>${copy.free}</strong>${playGateBalls(getRemainingDailyFreePlays(state), state)}
                     <small>${copy.reset(hours, minutes)}</small>
                 </div>`;
             } else {
                 const solo = purchased ? playGateUnlimited() : isSoloFireballUnlocked()
-                    ? playGateBalls(getRemainingDailyFreePlays('solo'))
+                    ? playGateBalls(getRemainingDailyFreePlays('solo'), 'solo')
                     : `<span class="play-gate-trial">${playGateUnlimited(copy.trial)}<small>${copy.trialNote}</small></span>`;
-                const battle = purchased ? playGateUnlimited() : playGateBalls(battleRemaining);
+                const battle = purchased ? playGateUnlimited() : playGateBalls(battleRemaining, 'battle');
                 status.innerHTML = `${purchased ? `<div class="play-gate-active"><strong>${copy.active}</strong><small>${copy.activeDetail}</small></div>`
                     : `<h3 class="play-gate-status-label">${copy.free}</h3>`}
                     <dl class="play-gate-modes">
@@ -9011,7 +9021,7 @@
             const alternate = panel.querySelector('#play-gate-go-battle-btn');
             alternate.hidden = !(state === 'solo' && isWorld8BattleUnlocked() && battleRemaining > 0);
             alternate.firstElementChild.textContent = copy.alternate;
-            alternate.lastElementChild.innerHTML = `${playGateBalls(battleRemaining)}<span aria-hidden="true">›</span>`;
+            alternate.lastElementChild.innerHTML = `${playGateBalls(battleRemaining, 'battle')}<span aria-hidden="true">›</span>`;
             const confirm = panel.querySelector('#play-gate-close-btn');
             confirm.hidden = !purchased && !unlock;
             confirm.textContent = pack.unlockConfirmBtn || textFor('settingsClose');

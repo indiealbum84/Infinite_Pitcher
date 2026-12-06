@@ -3042,6 +3042,15 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     height: 72px;
     object-fit: contain;
 }
+.play-gate-tickets.is-many {
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+.play-gate-tickets.is-many img {
+    width: 44px;
+    height: 44px;
+}
 .play-gate-tickets .used {
     filter: grayscale(1);
     opacity: .38;
