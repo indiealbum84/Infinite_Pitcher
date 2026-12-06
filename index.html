@@ -4649,24 +4649,40 @@
         const activeSfxSources = new Set();
         const activeHtmlSfxEls = new Set();
         let pageAudioMuted = false;
+        const PITCHER_SPECIAL_SFX_FOLDERS = {
+            '1': 'Ian',
+            '3': 'Hank',
+            '4': 'Rin',
+            '7': 'Marco'
+        };
+        const SPECIAL_BALL_SFX_TYPES = ['fireball', 'mirrorball', 'stripeball', 'flashball'];
         const sfxFiles = {
-            click:         './sounds/click.mp3',
-            countdown:     './sounds/countdown.mp3',
-            start:         './sounds/start.mp3',
-            gameover:      './sounds/gameover.mp3',
-            win:           './sounds/win.mp3',
-            ball_throw:    './sounds/throw.mp3',
-            throw_hit:     './sounds/throw_hit.mp3',
-            fireball:      './sounds/fireball.mp3',
-            throw_fireball:'./sounds/throw_fireball.mp3',
+            click:            './sounds/click.mp3',
+            countdown:        './sounds/countdown.mp3',
+            start:            './sounds/start.mp3',
+            gameover:         './sounds/gameover.mp3',
+            win:              './sounds/win.mp3',
+            ball_throw:       './sounds/throw.mp3',
+            throw_hit:        './sounds/throw_hit.mp3',
+            throw_fireball:   './sounds/throw_fireball.mp3',
             bgm_title:        './sounds/bgm_title.mp3',
-            mirrorball:       './sounds/mirrorball.mp3',
             throw_mirrorball: './sounds/throw_mirrorball.mp3',
-            stripeball:       './sounds/stripeball.mp3',
-            flashball:        './sounds/flashball.mp3',
             rank_count:       './sounds/rank_count.mp3',
             bgm_result:       './sounds/bgm_game_result.mp3',
         };
+        Object.values(PITCHER_SPECIAL_SFX_FOLDERS).forEach(folder => {
+            SPECIAL_BALL_SFX_TYPES.forEach(type => {
+                sfxFiles[`${type}_${folder}`] = `./sounds/${folder}/${type}.mp3`;
+            });
+        });
+
+        function getSpecialBallSfxKey(type) {
+            const pid = typeof titlePitcher !== 'undefined'
+                ? String(titlePitcher)
+                : (typeof getSavedPitcher === 'function' ? getSavedPitcher() : '1');
+            const folder = PITCHER_SPECIAL_SFX_FOLDERS[pid] || 'Ian';
+            return `${type}_${folder}`;
+        }
         Object.entries(sfxFiles).forEach(([key, url]) => {
             const audio = new Audio(url);
             audio.preload = 'auto';
@@ -9468,7 +9484,7 @@
 
         function triggerMirrorball() {
             mirrorballDoneCount++;
-            playSfx('mirrorball', 1.0);
+            playSfx(getSpecialBallSfxKey('mirrorball'), 1.0);
             triggerHaptic('medium');
             const mbAnnounce = document.getElementById('mirrorball-announce');
             mbAnnounce.classList.remove('show');
@@ -9541,7 +9557,7 @@
 
         function triggerStripeball() {
             stripeballTriggered = true;
-            playSfx('stripeball', 1.0);
+            playSfx(getSpecialBallSfxKey('stripeball'), 1.0);
             triggerHaptic('medium');
             const sbAnnounce = document.getElementById('stripeball-announce');
             sbAnnounce.classList.remove('show');
@@ -9597,7 +9613,7 @@
 
         function triggerFlashball() {
             flashballTriggered = true;
-            playSfx('flashball', 1.0);
+            playSfx(getSpecialBallSfxKey('flashball'), 1.0);
             triggerHaptic('medium');
             const fbAnnounce = document.getElementById('flashball-announce');
             fbAnnounce.classList.remove('show');
@@ -9777,7 +9793,7 @@
                 if (isFireballTurn) {
                     fireballCharging = true;
                     fireballColumn   = Math.floor(player.x / getBlockSize());
-                    playSfx('fireball', 1.0);
+                    playSfx(getSpecialBallSfxKey('fireball'), 1.0);
                     triggerHaptic('medium');
                     const fbAnnounce = document.getElementById('fireball-announce');
                     fbAnnounce.classList.remove('show');
