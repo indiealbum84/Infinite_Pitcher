@@ -3947,7 +3947,7 @@
                             <span id="w8-lock-hint" class="w8-lock-hint">ひとり特訓31点で解放</span>
                         </span>
                     </button>
-                    <button type="button" id="start-btn-id" class="start-btn" onclick="startSoloPractice()">ひとり特訓</button>
+                    <button type="button" id="start-btn-id" class="start-btn" onclick="startSoloPractice()"><span class="start-btn-label">ひとり特訓</span><span id="start-btn-world-rank" class="start-btn-rank"></span></button>
                     <button type="button" id="battle-friend-btn" class="start-btn" onclick="openFriendBattleScreen()">フレンド特訓</button>
                 </div>
                 <button type="button" id="intro-ticket-pill" class="ticket-status-pill" onclick="openPlayGateModal(null)">プレイ・購入情報</button>
@@ -4246,6 +4246,9 @@
                     <button type="button" id="play-gate-go-battle-btn" class="play-gate-alternate" onclick="goDirectToWorld8BattleFromGate()" hidden>
                         <span></span><span class="play-gate-alternate-tickets"></span>
                     </button>
+                    <button type="button" id="play-gate-go-solo-btn" class="play-gate-alternate" onclick="goDirectToSoloFromGate()" hidden>
+                        <span></span><span class="play-gate-alternate-tickets"></span>
+                    </button>
                     <button type="button" id="play-gate-close-btn" class="comic-popup-action primary play-gate-confirm" onclick="closePlayGateModal()" hidden>확인</button>
                     <div id="play-gate-sub-actions" class="play-gate-links" hidden>
                         <button type="button" id="play-gate-restore-btn" onclick="restoreRemoveAdsPurchase()">구매 복원</button>
@@ -4436,6 +4439,10 @@
                 <div id="battle-result-notes" hidden></div>
             </section>
             <ol class="battle-scores" id="battle-score-list"></ol>
+            <button type="button" id="battle-solo-practice-cta" onclick="goDirectToSoloFromBattleResult()" hidden>
+                <strong id="battle-solo-practice-tip"></strong>
+                <span id="battle-solo-practice-btn-label"></span>
+            </button>
             <button class="leaderboard-btn" onclick="exitBattle()" id="battle-exit-btn" disabled></button>
         </div>
         <div id="battle-winner-reveal" class="hidden" aria-hidden="true">
@@ -6159,7 +6166,6 @@
 
         function fitLocalizedBoxes() {
             const targets = [
-                ['start-btn-id', 20],
                 ['battle-friend-btn', 20],
                 ['battle-quick-main-btn', 24],
                 ['intro-ticket-pill', 22],
@@ -6179,6 +6185,10 @@
                 const el = document.getElementById(id);
                 if (el) fitBoxText(el, minPx, true);
             });
+            const startLabelEl = document.querySelector('#start-btn-id .start-btn-label');
+            if (startLabelEl) fitBoxText(startLabelEl, 20, true);
+            const startRankEl = document.getElementById('start-btn-world-rank');
+            if (startRankEl) fitBoxText(startRankEl, 13, false);
             document.querySelectorAll('.settings-account-btn').forEach(btn => fitBoxText(btn, 10, false));
             ['settings-account-label', 'settings-account-status-badge'].forEach(id => {
                 const el = document.getElementById(id);
@@ -6216,7 +6226,15 @@
 
             const setTxt = (id, txt) => {
                 const el = document.getElementById(id);
-                if (el && txt !== undefined) el.innerText = txt;
+                if (!el || txt === undefined) return;
+                if (id === 'start-btn-id') {
+                    const labelEl = el.querySelector('.start-btn-label');
+                    if (labelEl) {
+                        labelEl.innerText = txt;
+                        return;
+                    }
+                }
+                el.innerText = txt;
             };
             const setHtml = (id, html) => {
                 const el = document.getElementById(id);
@@ -6227,6 +6245,7 @@
             updateIntroGuideUI();
             if (typeof updateSpecialGuideModalLang === 'function') updateSpecialGuideModalLang();
             setTxt('start-btn-id', menuModeLabel(t.startBtn));
+            updateSoloStartWorldRankUI();
             setTxt('start-btn', t.startBtn);
             setTxt('w8-button-label', menuModeLabel(t.battleQuickMainBtn));
             setTxt('w8-lock-hint', t.world8UnlockShort);
@@ -7470,35 +7489,35 @@
                 free: '오늘 남은 무료 플레이', reset: (h, m) => `${h}시간 ${m}분 뒤 무료 충전`, balls: (count, max) => `무료 ${max}판 중 ${count}판 남음`,
                 adSolo: '광고 보고 특훈 계속하기', adBattle: '광고 보고 배틀 참가하기', adDetail: '광고 1회로 1판', adFree: '광고 제거',
                 offer: '나홀로 특훈·8인 배틀 무제한', active: '광고 제거 적용 중', activeDetail: '광고 없이 계속 플레이', unlimited: '무제한',
-                trial: '무제한 무료', trialNote: '31점 돌파 전', alternate: '세계 8인 배틀로 이동', stamp: '31점 돌파', unlock: '메인 로비에서 출전할 수 있어요.'
+                trial: '무제한 무료', trialNote: '31점 돌파 전', alternate: '세계 8인 배틀로 이동', alternateSolo: '나홀로 특훈으로 이동', stamp: '31점 돌파', unlock: '메인 로비에서 출전할 수 있어요.'
             },
             en: {
                 info: 'Play & Purchases', soloEnd: 'Free Solo Training Used', battleEnd: 'Free Battles Used', solo: 'Solo Training', battle: 'World 8P Battle',
                 free: 'Free Plays Today', reset: (h, m) => `Refills in ${h}h ${m}m`, balls: (count, max) => `${count} of ${max} free plays left`,
                 adSolo: 'Watch Ad to Play Solo', adBattle: 'Watch Ad to Join Battle', adDetail: '1 ad for 1 game', adFree: 'Remove Ads',
                 offer: 'Unlimited Solo Training & 8P Battle', active: 'Ad-Free Pass Active', activeDetail: 'Play without ads', unlimited: 'Unlimited',
-                trial: 'Unlimited Free', trialNote: 'Until you reach 31 points', alternate: 'Go to World 8P Battle', stamp: '31 Points!', unlock: 'Join from the main lobby.'
+                trial: 'Unlimited Free', trialNote: 'Until you reach 31 points', alternate: 'Go to World 8P Battle', alternateSolo: 'Go to Solo Training', stamp: '31 Points!', unlock: 'Join from the main lobby.'
             },
             ja: {
                 info: 'プレイ・購入情報', soloEnd: 'ひとり特訓の無料回数終了', battleEnd: 'バトルの無料回数終了', solo: 'ひとり特訓', battle: '世界8人バトル',
                 free: '今日の残り無料プレイ', reset: (h, m) => `無料回復まで ${h}時間${m}分`, balls: (count, max) => `無料${max}回のうち残り${count}回`,
                 adSolo: '広告を見て特訓する', adBattle: '広告を見てバトルに参加', adDetail: '広告1回で1試合', adFree: '広告削除',
                 offer: 'ひとり特訓・8人バトルが遊び放題', active: '広告削除パス適用中', activeDetail: '広告なしでプレイ', unlimited: '無制限',
-                trial: '無料で無制限', trialNote: '31点を達成するまで', alternate: '世界8人バトルへ', stamp: '31点突破', unlock: 'メインロビーから参加できます。'
+                trial: '無料で無制限', trialNote: '31点を達成するまで', alternate: '世界8人バトルへ', alternateSolo: 'ひとり特訓へ', stamp: '31点突破', unlock: 'メインロビーから参加できます。'
             },
             'zh-TW': {
                 info: '遊玩與購買資訊', soloEnd: '單人特訓免費次數用完', battleEnd: '對戰免費次數用完', solo: '單人特訓', battle: '世界8人對戰',
                 free: '今日剩餘免費次數', reset: (h, m) => `${h}小時${m}分鐘後恢復`, balls: (count, max) => `免費${max}場剩餘${count}場`,
                 adSolo: '看廣告繼續特訓', adBattle: '看廣告參加對戰', adDetail: '看1次廣告玩1場', adFree: '移除廣告',
                 offer: '單人特訓與8人對戰無限暢玩', active: '已啟用去廣告通行證', activeDetail: '無廣告暢玩', unlimited: '無限',
-                trial: '免費無限次', trialNote: '突破31分前', alternate: '前往世界8人對戰', stamp: '突破31分', unlock: '可從主大廳參加。'
+                trial: '免費無限次', trialNote: '突破31分前', alternate: '前往世界8人對戰', alternateSolo: '前往單人特訓', stamp: '突破31分', unlock: '可從主大廳參加。'
             },
             es: {
                 info: 'Juego y compras', soloEnd: 'Sin partidas gratis de Entrenar Solo', battleEnd: 'Sin batallas gratis', solo: 'Entrenar Solo', battle: 'Batalla mundial 8P',
                 free: 'Partidas gratis de hoy', reset: (h, m) => `Se recargan en ${h} h ${m} min`, balls: (count, max) => `Quedan ${count} de ${max} partidas gratis`,
                 adSolo: 'Ver anuncio y jugar Solo', adBattle: 'Ver anuncio y entrar a batalla', adDetail: '1 anuncio por partida', adFree: 'Quitar anuncios',
                 offer: 'Entrenar Solo y batalla 8P sin límites', active: 'Pase sin anuncios activo', activeDetail: 'Juega sin anuncios', unlimited: 'Ilimitado',
-                trial: 'Gratis sin límites', trialNote: 'Hasta llegar a 31 puntos', alternate: 'Ir a la batalla mundial 8P', stamp: '¡31 puntos!', unlock: 'Entra desde el lobby principal.'
+                trial: 'Gratis sin límites', trialNote: 'Hasta llegar a 31 puntos', alternate: 'Ir a la batalla mundial 8P', alternateSolo: 'Ir a Entrenar Solo', stamp: '¡31 puntos!', unlock: 'Entra desde el lobby principal.'
             }
         };
 
@@ -8936,6 +8955,28 @@
             goDirectToWorld8BattleFromGameOver();
         }
 
+        function goDirectToSoloFromGate() {
+            closePlayGateModal();
+            playSfx('click', 0.7);
+            triggerHaptic('medium');
+            const battleScreen = document.getElementById('battle-screen');
+            if (battleScreen && !battleScreen.classList.contains('hidden')) {
+                if (typeof leaveBattleRoom === 'function') leaveBattleRoom(false);
+                if (typeof stopQuickMatchTimer === 'function') stopQuickMatchTimer(false);
+                battleScreen.classList.add('hidden');
+            }
+            battleMode = false;
+            battleStarted = false;
+            startSoloPractice();
+        }
+
+        function goDirectToSoloFromBattleResult() {
+            playSfx('click', 0.7);
+            triggerHaptic('medium');
+            exitBattle(false);
+            startSoloPractice();
+        }
+
         function goDirectToWorld8BattleFromGameOver() {
             if (!isWorld8BattleUnlocked()) return;
             playSfx('click', 0.7);
@@ -9021,6 +9062,12 @@
             alternate.hidden = !(state === 'solo' && isWorld8BattleUnlocked() && battleRemaining > 0);
             alternate.firstElementChild.textContent = copy.alternate;
             alternate.lastElementChild.innerHTML = `${playGateBalls(battleRemaining, 'battle')}<span aria-hidden="true">›</span>`;
+            const soloRemaining = getRemainingDailyFreePlays('solo');
+            const soloUnlimited = !isSoloFireballUnlocked();
+            const alternateSolo = panel.querySelector('#play-gate-go-solo-btn');
+            alternateSolo.hidden = !(state === 'battle' && (soloUnlimited || soloRemaining > 0));
+            alternateSolo.firstElementChild.textContent = copy.alternateSolo;
+            alternateSolo.lastElementChild.innerHTML = `${soloUnlimited ? playGateUnlimited(copy.trial) : playGateBalls(soloRemaining, 'solo')}<span aria-hidden="true">›</span>`;
             const confirm = panel.querySelector('#play-gate-close-btn');
             confirm.hidden = !purchased && !unlock;
             confirm.textContent = pack.unlockConfirmBtn || textFor('settingsClose');
@@ -11159,7 +11206,60 @@
             return `<img class="skin-art-badge" src="./images/showa-badges/${id}.webp" alt="${alt}" draggable="false">`;
         }
 
+        let soloStartWorldRankFetching = false;
+
+        function updateSoloStartWorldRankUI() {
+            const el = document.getElementById('start-btn-world-rank');
+            if (!el) return;
+            const lang = currentLang || 'ko';
+            const bestScore = typeof getPersonalBestScore === 'function' ? getPersonalBestScore() : 0;
+            const playerName = typeof getSavedPlayerName === 'function' ? getSavedPlayerName() : '';
+            const cached = typeof getCachedRanks === 'function' ? getCachedRanks('global') : [];
+            if (bestScore > 0 && cached.length === 0 && !soloStartWorldRankFetching && typeof fetchRanksByScope === 'function') {
+                soloStartWorldRankFetching = true;
+                fetchRanksByScope('global', () => {
+                    soloStartWorldRankFetching = false;
+                    updateSoloStartWorldRankUI();
+                });
+            }
+            const rank = (bestScore > 0 && typeof resolvePlayerRankLabel === 'function')
+                ? resolvePlayerRankLabel(cached, bestScore, playerName, 1000, true)
+                : '—';
+            let text = '';
+            if (rank === '—') {
+                const map = {
+                    ko: '세계 랭킹 도전!',
+                    en: 'World Rank Challenge',
+                    ja: '世界ランク挑戦！',
+                    'zh-TW': '挑戰世界排行！',
+                    es: '¡Desafío Mundial!'
+                };
+                text = map[lang] || map.en;
+            } else if (rank === '1000+') {
+                const map = {
+                    ko: '세계 1,000위 밖',
+                    en: 'World 1,000+',
+                    ja: '世界 1,000位外',
+                    'zh-TW': '世界 1,000名外',
+                    es: 'Mundial 1,000+'
+                };
+                text = map[lang] || map.en;
+            } else {
+                const num = rank.replace(/^#/, '');
+                const map = {
+                    ko: `세계 ${num}위`,
+                    en: `World #${num}`,
+                    ja: `世界 ${num}位`,
+                    'zh-TW': `世界第 ${num} 名`,
+                    es: `Mundial #${num}`
+                };
+                text = map[lang] || map.en;
+            }
+            el.textContent = text;
+        }
+
         function updateIntroProfilePillUI() {
+            if (typeof updateSoloStartWorldRankUI === 'function') updateSoloStartWorldRankUI();
             if (typeof updateWorld8BattleLockUI === 'function') updateWorld8BattleLockUI();
             const pill = document.getElementById('intro-profile-pill');
             const battleCard = document.getElementById('battle-my-profile-card');
@@ -15700,7 +15800,15 @@
         function applyBattleLang() {
             const setTxt = (id, txt) => {
                 const el = document.getElementById(id);
-                if (el && txt !== undefined) el.innerText = txt;
+                if (!el || txt === undefined) return;
+                if (id === 'start-btn-id') {
+                    const labelEl = el.querySelector('.start-btn-label');
+                    if (labelEl) {
+                        labelEl.innerText = txt;
+                        return;
+                    }
+                }
+                el.innerText = txt;
             };
             setTxt('battle-btn', TEXTS[currentLang] && TEXTS[currentLang].battleBtn);
             if (typeof updateWorld8BattleLockUI === 'function') updateWorld8BattleLockUI();
@@ -15999,31 +16107,41 @@
                 world: '세계 8인 배틀 결과', friend: '친구 특훈 결과', waitingRank: '확인 중', rank: '확정 순위', tied: '공동 순위', score: '내 점수', rating: '배틀 레이팅',
                 pending: '결과 확인 중', confirmed: '내 순위 확정', finished: '배틀 종료', friendFinished: '특훈 종료', live: '진행 중', done: '종료',
                 record: (matches, wins) => `${matches}전 · ${wins}승`, me: '나', streak: n => `${n}연승 달성`, unlocked: names => `새 스킨 해금 · ${names}`,
-                shield: (match, max) => `초심자 보호 ${match}/${max}판 · 감점 면제`
+                shield: (match, max) => `초심자 보호 ${match}/${max}판 · 감점 면제`,
+                practiceTip: '특수볼·속도가 빠르다면 나홀로 특훈에서 연습해보세요!',
+                practiceBtn: '🧢 나홀로 특훈'
             },
             en: {
                 world: 'World 8P Battle Results', friend: 'Friend Practice Results', waitingRank: 'Checking', rank: 'Final Rank', tied: 'Tied Rank', score: 'My Score', rating: 'Battle Rating',
                 pending: 'Checking results', confirmed: 'Your rank is final', finished: 'Battle over', friendFinished: 'Practice over', live: 'Playing', done: 'Finished',
                 record: (matches, wins) => `${matches}G · ${wins}W`, me: 'Me', streak: n => `${n} in a row`, unlocked: names => `New skins · ${names}`,
-                shield: (match, max) => `Rookie Shield ${match}/${max} · No rating loss`
+                shield: (match, max) => `Rookie Shield ${match}/${max} · No rating loss`,
+                practiceTip: 'Need practice with special balls or speed?',
+                practiceBtn: '🧢 Solo Training'
             },
             ja: {
                 world: '世界8人バトル結果', friend: 'フレンド特訓結果', waitingRank: '確認中', rank: '確定順位', tied: '同順位', score: '自分の得点', rating: 'レート',
                 pending: '結果確認中', confirmed: '自分の順位確定', finished: 'バトル終了', friendFinished: '特訓終了', live: '対戦中', done: '終了',
                 record: (matches, wins) => `${matches}戦 · ${wins}勝`, me: '自分', streak: n => `${n}連勝達成`, unlocked: names => `新スキン解放 · ${names}`,
-                shield: (match, max) => `初心者保護 ${match}/${max}戦 · レート減少なし`
+                shield: (match, max) => `初心者保護 ${match}/${max}戦 · レート減少なし`,
+                practiceTip: '特殊球やスピードに慣れるならひとり特訓で練習！',
+                practiceBtn: '🧢 ひとり特訓'
             },
             'zh-TW': {
                 world: '世界8人對戰結果', friend: '好友特訓結果', waitingRank: '確認中', rank: '確定排名', tied: '並列名次', score: '我的分數', rating: '積分',
                 pending: '正在確認結果', confirmed: '你的名次已確定', finished: '對戰結束', friendFinished: '特訓結束', live: '對戰中', done: '已結束',
                 record: (matches, wins) => `${matches}場 · ${wins}勝`, me: '我', streak: n => `${n}連勝達成`, unlocked: names => `新造型解鎖 · ${names}`,
-                shield: (match, max) => `新手保護 ${match}/${max}場 · 不扣積分`
+                shield: (match, max) => `新手保護 ${match}/${max}場 · 不扣積分`,
+                practiceTip: '想熟悉特殊球與球速，快到單人特訓練習！',
+                practiceBtn: '🧢 單人特訓'
             },
             es: {
                 world: 'Resultados de batalla 8P', friend: 'Resultados entre amigos', waitingRank: 'Verificando', rank: 'Puesto final', tied: 'Puesto compartido', score: 'Mi puntuación', rating: 'Puntos',
                 pending: 'Verificando resultados', confirmed: 'Tu puesto es definitivo', finished: 'Batalla terminada', friendFinished: 'Entrenamiento terminado', live: 'En juego', done: 'Terminó',
                 record: (matches, wins) => `${matches} PJ · ${wins} V`, me: 'Yo', streak: n => `${n} seguidas`, unlocked: names => `Nuevos aspectos · ${names}`,
-                shield: (match, max) => `Escudo novato ${match}/${max} · Sin pérdida de puntos`
+                shield: (match, max) => `Escudo novato ${match}/${max} · Sin pérdida de puntos`,
+                practiceTip: '¿Quieres practicar bolas especiales o velocidad?',
+                practiceBtn: '🧢 Entrenar Solo'
             }
         };
 
@@ -16378,6 +16496,15 @@
             if (statusPatch.textContent !== statusText) statusPatch.textContent = statusText;
             document.getElementById('battle-exit-btn').disabled = !myRank;
             renderBattleScoreCards(sorted, ranks, ended, copy, getBattleStats());
+            const soloCta = document.getElementById('battle-solo-practice-cta');
+            if (soloCta) {
+                const showSoloCta = !friend && ended && myRank >= 5;
+                soloCta.hidden = !showSoloCta;
+                if (showSoloCta) {
+                    document.getElementById('battle-solo-practice-tip').textContent = copy.practiceTip;
+                    document.getElementById('battle-solo-practice-btn-label').textContent = copy.practiceBtn;
+                }
+            }
 
             screen.classList.remove('hidden');
             fitBattleResultNames();
