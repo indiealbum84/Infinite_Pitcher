@@ -2319,18 +2319,23 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     gap: 0;
     text-align: left;
     background: #77644b;
+    overflow: visible;
 }
-[data-battle-view="world8"] #battle-player-list .bpp-portrait {
+[data-battle-view="world8"] #battle-player-list .bpp-portrait-frame {
     position: absolute;
     z-index: -1;
     inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+[data-battle-view="world8"] #battle-player-list .bpp-portrait {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center 33%;
     transform: scale(1.3);
     transform-origin: center 24%;
-    pointer-events: none;
 }
 #game-wrapper[data-battle-view="world8"] #battle-player-list .me {
     border-color: var(--showa-gold);
@@ -2398,10 +2403,32 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     display: grid;
     gap: 3px;
 }
+[data-battle-view="world8"] #battle-player-list .bpp-card-badge {
+    position: relative;
+    display: flex;
+}
 [data-battle-view="world8"] #battle-player-list .bpp-card-record .skin-art-badge {
     width: 46px;
     height: 46px;
     filter: drop-shadow(0 2px 4px #0d161e);
+}
+[data-battle-view="world8"] #battle-player-list .bpp-card-streak {
+    position: absolute;
+    z-index: 1;
+    right: -20px;
+    bottom: calc(100% + 5px);
+    padding: 3px 7px;
+    border: 2px solid var(--showa-ink);
+    background: var(--showa-gold);
+    box-shadow: 2px 3px 0 var(--showa-ink);
+    color: #812d25;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: none;
+    white-space: nowrap;
+    rotate: -9deg;
+    transform-origin: left bottom;
 }
 [data-battle-view="world8"] #battle-player-list .empty {
     padding: 6px;
@@ -2431,23 +2458,15 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     white-space: nowrap;
     text-shadow: inherit;
 }
-[data-battle-view="world8"] #battle-player-list :is(.bpp-stat-tag, .bpp-streak-tag) {
+[data-battle-view="world8"] #battle-player-list .bpp-stat-tag {
     padding: 0;
     border: 0;
     background: none;
     color: inherit;
     font-size: 26px;
     line-height: 1.1;
-    white-space: nowrap;
-}
-[data-battle-view="world8"] #battle-player-list .bpp-card-stats .bpp-stat-tag {
     white-space: normal;
     overflow-wrap: anywhere;
-}
-[data-battle-view="world8"] #battle-player-list .bpp-streak-tag {
-    color: #ffd477;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 [data-battle-view="world8"] .bpp-empty-inner {
     flex-direction: column;

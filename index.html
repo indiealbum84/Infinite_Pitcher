@@ -3824,7 +3824,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=world8-portrait-scale">
+    <link rel="stylesheet" href="./game-art.css?v=world8-streak-clear-badge">
 
 </head>
 
@@ -15578,7 +15578,9 @@
                 const flagMarkup = flag ? `<span class="bpp-card-flag" data-flag-art="${flag}" role="img" aria-label="${flag}">${countryToFlag(flag)}</span>` : '';
 
                 return `<div class="battle-player-pill${meClass}${leagueClass}">
-                    <img class="bpp-portrait" src="${getPitcherArtUrl(pitcherId, 'portrait')}" alt="${portraitName}" width="384" height="576" draggable="false">
+                    <div class="bpp-portrait-frame">
+                        <img class="bpp-portrait" src="${getPitcherArtUrl(pitcherId, 'portrait')}" alt="${portraitName}" width="384" height="576" draggable="false">
+                    </div>
                     <div class="bpp-card-top">
                         ${isMe ? `<span class="bpp-card-mine" aria-label="${copy.myPitcher}, ${position}">${copy.myPitcher}</span>` : `<span class="bpp-slot">${position}</span>`}
                         ${flagMarkup}
@@ -15589,9 +15591,11 @@
                             <div class="bpp-card-stats">
                                 <span class="bpp-score-val">${rating} PT</span>
                                 <span class="bpp-stat-tag">${matches}G · ${wins}W</span>
-                                ${streak >= 1 ? `<small class="bpp-streak-tag">${streakMap[lang] || streakMap.en}</small>` : ''}
                             </div>
-                            ${badge}
+                            <div class="bpp-card-badge">
+                                ${badge}
+                                ${streak >= 1 ? `<small class="bpp-card-streak">${streakMap[lang] || streakMap.en}</small>` : ''}
+                            </div>
                         </div>
                     </div>
                 </div>`;
