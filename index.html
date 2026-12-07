@@ -16502,7 +16502,7 @@
             renderBattleScoreCards(sorted, ranks, ended, copy, getBattleStats());
             const soloCta = document.getElementById('battle-solo-practice-cta');
             if (soloCta) {
-                const showSoloCta = !friend && ended && myRank >= 5;
+                const showSoloCta = !friend && myRank >= 5;
                 soloCta.hidden = !showSoloCta;
                 if (showSoloCta) {
                     document.getElementById('battle-solo-practice-tip').textContent = copy.practiceTip;
