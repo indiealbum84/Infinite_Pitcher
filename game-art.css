@@ -2757,16 +2757,24 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
 }
 .title-pitcher-choice[aria-pressed="true"] { background: #ffd66a26; }
 .title-pitcher-choice.locked {
-    backdrop-filter: grayscale(1) brightness(0.76);
-    -webkit-backdrop-filter: grayscale(1) brightness(0.76);
+    overflow: hidden;
+    pointer-events: none;
     cursor: default;
+}
+.title-pitcher-choice.locked .title-pitcher-locked-art {
+    filter: grayscale(1) brightness(0.76);
+    z-index: 0;
+}
+.title-pitcher-name,
+.title-pitcher-selected,
+.title-pitcher-lock-badge {
+    z-index: 2;
 }
 .title-pitcher-lock-badge {
     position: absolute;
     inset-block-end: 58px;
     inset-inline-start: calc((var(--bottom-left) + var(--bottom-right)) / 2);
     transform: translateX(-50%);
-    z-index: 1;
     max-width: 175px;
     padding: 4px 10px;
     border: 2.5px solid var(--showa-ink);
