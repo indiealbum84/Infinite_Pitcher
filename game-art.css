@@ -2773,7 +2773,11 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
 }
 .title-pitcher-bio-text {
     margin: 0;
+    min-height: calc(3 * 1.42em);
     font: 700 26px/1.42 var(--font-game);
+    overflow-wrap: break-word;
+}
+:lang(ko) .title-pitcher-bio-text {
     word-break: keep-all;
 }
 .title-pitcher-choice:focus-visible { background: #ffef975c; }
