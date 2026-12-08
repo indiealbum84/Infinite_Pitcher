@@ -2783,7 +2783,7 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     inset-block-end: 62px;
     inset-inline-start: calc((var(--bottom-left) + var(--bottom-right)) / 2);
     transform: translateX(-50%);
-    max-width: 205px;
+    max-width: 184px;
     padding: 4px 10px;
     border: 2.5px solid var(--showa-ink);
     border-radius: 999px;

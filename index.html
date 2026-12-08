@@ -5989,7 +5989,7 @@
         const PITCHER_UNLOCK_MODAL_COPY = {
             ko: { title: '🎉 캐릭터 해제!', equip: '바로 장착', confirm: '확인' },
             en: { title: '🎉 CHARACTER UNLOCKED!', equip: 'Equip Now', confirm: 'OK' },
-            ja: { title: '🎉 キャラクター解放！', equip: 'すぐ装備', confirm: '確認' },
+            ja: { title: '🎉 キャラクター解放！', equip: '今すぐ装備', confirm: '確認' },
             'zh-TW': { title: '🎉 角色解鎖！', equip: '立即裝備', confirm: '確定' },
             es: { title: '🎉 ¡PERSONAJE DESBLOQUEADO!', equip: 'Equipar', confirm: 'OK' }
         };
@@ -6189,6 +6189,9 @@
             `).join('');
             renderTitlePitcherBio();
             showComicPopup(modal.id, '[aria-pressed="true"]');
+            requestAnimationFrame(() => {
+                grid.querySelectorAll('.title-pitcher-lock-badge').forEach(el => fitBoxText(el, 14, false));
+            });
         }
 
         function closeTitlePitcherPicker() {
