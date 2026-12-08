@@ -6165,14 +6165,17 @@
                 const name = TITLE_PITCHER_NAMES[id] || id;
                 const unlocked = isPitcherUnlocked(id);
                 const selected = unlocked && titlePitcher === id;
-                const lockedArt = !unlocked ? '<img class="title-pitcher-locked-art" src="./images/showa-pitcher-picker.webp" width="1600" height="534" alt="" draggable="false">' : '';
+                const sliceStyle = `--top-left:${percent(top[slot])};--top-right:${percent(top[slot + 1])};--bottom-left:${percent(bottom[slot])};--bottom-right:${percent(bottom[slot + 1])}`;
+                const lockedSlice = !unlocked ? `
+                <div class="title-pitcher-locked-slice" aria-hidden="true" style="${sliceStyle}">
+                    <img class="title-pitcher-locked-art" src="./images/showa-pitcher-picker.webp" width="1600" height="534" alt="" draggable="false">
+                </div>` : '';
                 const lockBadge = !unlocked ? `<span class="title-pitcher-lock-badge">${getPitcherLockCopy(id, 'short')}</span>` : '';
-                return `
+                return `${lockedSlice}
                 <button type="button" class="title-pitcher-choice${unlocked ? '' : ' locked'}" data-pitcher-id="${id}" aria-label="${name}"
                     ${unlocked ? '' : 'disabled aria-disabled="true"'}
-                    style="--top-left:${percent(top[slot])};--top-right:${percent(top[slot + 1])};--bottom-left:${percent(bottom[slot])};--bottom-right:${percent(bottom[slot + 1])}"
+                    style="${sliceStyle}"
                     aria-pressed="${selected}" ${unlocked ? `onclick="selectTitlePitcher('${id}')"` : ''}>
-                    ${lockedArt}
                     ${selected ? '<span class="title-pitcher-selected" aria-hidden="true">✓</span>' : lockBadge}
                     <span class="title-pitcher-name">${name}</span>
                 </button>

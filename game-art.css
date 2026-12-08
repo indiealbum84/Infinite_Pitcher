@@ -2741,8 +2741,20 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
 }
 .title-pitcher-strip + .title-pitcher-strip img { left: auto; right: 0; }
 .title-pitcher-strip,
+.title-pitcher-locked-slice,
 .title-pitcher-choice {
     clip-path: polygon(var(--top-left) 0, var(--top-right) 0, var(--bottom-right) 100%, var(--bottom-left) 100%);
+}
+.title-pitcher-locked-slice {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+.title-pitcher-locked-slice .title-pitcher-locked-art {
+    filter: grayscale(1) brightness(0.76);
 }
 .title-pitcher-choice {
     position: absolute;
@@ -2754,16 +2766,12 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     color: var(--showa-ink);
     cursor: pointer;
     touch-action: pan-y;
+    z-index: 2;
 }
 .title-pitcher-choice[aria-pressed="true"] { background: #ffd66a26; }
 .title-pitcher-choice.locked {
-    overflow: hidden;
     pointer-events: none;
     cursor: default;
-}
-.title-pitcher-choice.locked .title-pitcher-locked-art {
-    filter: grayscale(1) brightness(0.76);
-    z-index: 0;
 }
 .title-pitcher-name,
 .title-pitcher-selected,
