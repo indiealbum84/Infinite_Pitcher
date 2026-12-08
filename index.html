@@ -3937,6 +3937,7 @@
                 <span id="intro-bubble-guide" hidden></span>
             </div>
             <div class="intro-menu">
+                <button type="button" id="intro-pitcher-guide-callout" class="intro-pitcher-guide-callout" onclick="openTitlePitcherPicker()" hidden></button>
                 <button type="button" id="intro-profile-pill" class="intro-profile-pill" aria-haspopup="dialog" aria-controls="title-pitcher-modal" onclick="openTitlePitcherPicker()">👤 -  |  🏆 BEST: 0</button>
                 <div class="intro-main-actions" id="intro-main-actions">
                     <button type="button" id="battle-quick-main-btn" class="start-btn w8-battle-card locked" aria-labelledby="w8-button-label" aria-describedby="w8-lock-hint" disabled onclick="startWorld8Battle()">
@@ -5963,7 +5964,35 @@
             box.innerHTML = `<strong class="title-pitcher-bio-name">${name}</strong><p class="title-pitcher-bio-text">${bio}</p>`;
         }
 
+        const PITCHER_PICKER_GUIDE_SEEN_KEY = 'infinitePitcherPickerGuideSeen_v1';
+        const PITCHER_PICKER_GUIDE_MIN_MATCHES = 10;
+        const PITCHER_PICKER_GUIDE_COPY = {
+            ko: '👆 여기를 누르면 다른 캐릭터를 볼 수 있어요!',
+            en: '👆 Tap here to view & switch pitchers!',
+            ja: '👆 ここを押すと他のキャラクターを見られます！',
+            'zh-TW': '👆 點擊這裡可以查看其他角色！',
+            es: '👆 ¡Toca aquí para ver otros personajes!'
+        };
+
+        function updatePitcherPickerGuideUI() {
+            const callout = document.getElementById('intro-pitcher-guide-callout');
+            const pill = document.getElementById('intro-profile-pill');
+            if (!callout || !pill) return;
+            const savedName = typeof getSavedPlayerName === 'function' ? getSavedPlayerName() : '';
+            const matches = Number((typeof getBattleStats === 'function' ? getBattleStats().matches : 0) || 0);
+            let seen = false;
+            try { seen = localStorage.getItem(PITCHER_PICKER_GUIDE_SEEN_KEY) === '1'; } catch {}
+            const show = Boolean(savedName) && !seen && matches >= PITCHER_PICKER_GUIDE_MIN_MATCHES;
+            callout.hidden = !show;
+            pill.classList.toggle('intro-guide-pulse', show);
+            if (show) {
+                callout.textContent = PITCHER_PICKER_GUIDE_COPY[currentLang] || PITCHER_PICKER_GUIDE_COPY.en;
+            }
+        }
+
         function openTitlePitcherPicker() {
+            try { localStorage.setItem(PITCHER_PICKER_GUIDE_SEEN_KEY, '1'); } catch {}
+            updatePitcherPickerGuideUI();
             const copy = TITLE_PITCHER_COPY[currentLang] || TITLE_PITCHER_COPY.en;
             const modal = document.getElementById('title-pitcher-modal');
             modal.querySelector('h3').textContent = copy.heading;
@@ -6246,6 +6275,7 @@
             if (typeof updateSpecialGuideModalLang === 'function') updateSpecialGuideModalLang();
             setTxt('start-btn-id', menuModeLabel(t.startBtn));
             updateSoloStartWorldRankUI();
+            if (typeof updatePitcherPickerGuideUI === 'function') updatePitcherPickerGuideUI();
             setTxt('start-btn', t.startBtn);
             setTxt('w8-button-label', menuModeLabel(t.battleQuickMainBtn));
             setTxt('w8-lock-hint', t.world8UnlockShort);
@@ -11260,6 +11290,7 @@
 
         function updateIntroProfilePillUI() {
             if (typeof updateSoloStartWorldRankUI === 'function') updateSoloStartWorldRankUI();
+            if (typeof updatePitcherPickerGuideUI === 'function') updatePitcherPickerGuideUI();
             if (typeof updateWorld8BattleLockUI === 'function') updateWorld8BattleLockUI();
             const pill = document.getElementById('intro-profile-pill');
             const battleCard = document.getElementById('battle-my-profile-card');
