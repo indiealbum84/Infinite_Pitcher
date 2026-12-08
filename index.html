@@ -4067,6 +4067,26 @@
             </section>
         </div>
 
+        <div id="pitcher-unlock-modal" class="screen comic-popup-layer hidden" onclick="if (event.target === this) closePitcherUnlockModal()">
+            <section class="comic-popup pitcher-unlock-popup" role="dialog" aria-modal="true" aria-labelledby="pitcher-unlock-heading">
+                <header class="comic-popup-head">
+                    <h3 id="pitcher-unlock-heading">🎉 캐릭터 해제!</h3>
+                    <button type="button" class="comic-popup-close" onclick="closePitcherUnlockModal()" aria-label="닫기">×</button>
+                </header>
+                <div class="comic-popup-body pitcher-unlock-body">
+                    <div class="pitcher-unlock-portrait-frame">
+                        <img id="pitcher-unlock-portrait" src="./images/pitcher-portraits/1.webp" alt="">
+                    </div>
+                    <strong id="pitcher-unlock-name" class="pitcher-unlock-name"></strong>
+                    <p id="pitcher-unlock-desc" class="pitcher-unlock-desc"></p>
+                </div>
+                <footer class="comic-popup-actions">
+                    <button type="button" class="comic-popup-action" id="pitcher-unlock-equip-btn" onclick="equipUnlockedPitcher()">바로 장착</button>
+                    <button type="button" class="comic-popup-action primary" id="pitcher-unlock-confirm-btn" onclick="closePitcherUnlockModal()">확인</button>
+                </footer>
+            </section>
+        </div>
+
         <!-- 메인화면 설정 모달 -->
         <div id="settings-modal" class="comic-popup-layer hidden" onclick="if(event.target===this) closeSettingsModal()">
             <div class="settings-modal-inner comic-popup" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" tabindex="-1">
@@ -5947,14 +5967,147 @@
             return pack[l] || pack.en || pack.ko;
         }
 
-        function renderTitlePitcherBio() {
+        const UNLOCKED_PITCHERS_KEY = 'infinitePitcherUnlockedPitchers_v1';
+        let pendingPitcherUnlockQueue = [];
+        let currentUnlockedPitcherModalId = null;
+
+        const PITCHER_UNLOCK_INFO = {
+            '7': {
+                short: { ko: '🔒 8인 배틀 500판', en: '🔒 500 Battles', ja: '🔒 バトル500戦', 'zh-TW': '🔒 對戰500場', es: '🔒 500 Batallas' },
+                full: { ko: '세계 8인 배틀 500판 달성 시 해제', en: 'Play 500 World 8P Battles to unlock', ja: '世界8人バトル500戦達成で解放', 'zh-TW': '世界8人對戰累計500場解鎖', es: 'Juega 500 Batallas 8P para desbloquear' }
+            },
+            '8': {
+                short: { ko: '🔒 나홀로 100점', en: '🔒 Solo 100 pts', ja: '🔒 特訓100点', 'zh-TW': '🔒 單人100分', es: '🔒 Solo 100 pts' },
+                full: { ko: '나홀로 특훈 100점 달성 시 해제', en: 'Reach 100 pts in Solo Training to unlock', ja: 'ひとり特訓100点達成で解放', 'zh-TW': '單人特訓達到100分解鎖', es: 'Alcanza 100 pts en Entrenar Solo para desbloquear' }
+            },
+            comingSoon: {
+                short: { ko: '🔒 추후 공개', en: '🔒 Coming Soon', ja: '🔒 近日公開', 'zh-TW': '🔒 敬請期待', es: '🔒 Próximamente' },
+                full: { ko: '추후 공개 예정인 캐릭터입니다.', en: 'This pitcher will be revealed in a future update.', ja: '今後のアップデートで公開予定です。', 'zh-TW': '此角色將於日後更新公開。', es: 'Este personaje se revelará próximamente.' }
+            }
+        };
+
+        const PITCHER_UNLOCK_MODAL_COPY = {
+            ko: { title: '🎉 캐릭터 해제!', equip: '바로 장착', confirm: '확인' },
+            en: { title: '🎉 CHARACTER UNLOCKED!', equip: 'Equip Now', confirm: 'OK' },
+            ja: { title: '🎉 キャラクター解放！', equip: 'すぐ装備', confirm: '確認' },
+            'zh-TW': { title: '🎉 角色解鎖！', equip: '立即裝備', confirm: '確定' },
+            es: { title: '🎉 ¡PERSONAJE DESBLOQUEADO!', equip: 'Equipar', confirm: 'OK' }
+        };
+
+        function getSavedUnlockedPitchers() {
+            try {
+                const raw = localStorage.getItem(UNLOCKED_PITCHERS_KEY);
+                const arr = raw ? JSON.parse(raw) : ['1'];
+                const set = new Set(Array.isArray(arr) ? arr : ['1']);
+                set.add('1');
+                return set;
+            } catch {
+                return new Set(['1']);
+            }
+        }
+
+        function saveUnlockedPitcher(id) {
+            const set = getSavedUnlockedPitchers();
+            if (set.has(id)) return false;
+            set.add(id);
+            try { localStorage.setItem(UNLOCKED_PITCHERS_KEY, JSON.stringify([...set])); } catch {}
+            return true;
+        }
+
+        function isPitcherUnlocked(id) {
+            if (id === '1') return true;
+            if (id !== '7' && id !== '8') return false;
+            const saved = getSavedUnlockedPitchers();
+            if (saved.has(id)) return true;
+            if (id === '7') {
+                const matches = Number((typeof getBattleStats === 'function' ? getBattleStats().matches : 0) || 0);
+                if (matches >= 500) {
+                    saveUnlockedPitcher('7');
+                    return true;
+                }
+            }
+            if (id === '8') {
+                const best = typeof getPersonalBestScore === 'function' ? getPersonalBestScore() : 0;
+                if (best >= 100) {
+                    saveUnlockedPitcher('8');
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function getPitcherLockCopy(id, kind = 'short', lang = currentLang || 'ko') {
+            const entry = PITCHER_UNLOCK_INFO[id] || PITCHER_UNLOCK_INFO.comingSoon;
+            const pack = entry[kind] || entry.short;
+            return pack[lang] || pack.en || pack.ko;
+        }
+
+        function checkAndUnlockPitchers() {
+            const newly = [];
+            const matches = Number((typeof getBattleStats === 'function' ? getBattleStats().matches : 0) || 0);
+            const best = typeof getPersonalBestScore === 'function' ? getPersonalBestScore() : 0;
+            if (matches >= 500 && saveUnlockedPitcher('7')) newly.push('7');
+            if (best >= 100 && saveUnlockedPitcher('8')) newly.push('8');
+            newly.forEach(id => {
+                if (!pendingPitcherUnlockQueue.includes(id)) pendingPitcherUnlockQueue.push(id);
+            });
+            return newly;
+        }
+
+        function showPitcherUnlockModal(id) {
+            const modal = document.getElementById('pitcher-unlock-modal');
+            if (!modal) return;
+            currentUnlockedPitcherModalId = id;
+            const lang = currentLang || 'ko';
+            const copy = PITCHER_UNLOCK_MODAL_COPY[lang] || PITCHER_UNLOCK_MODAL_COPY.en;
+            const name = TITLE_PITCHER_NAMES[id] || id;
+            document.getElementById('pitcher-unlock-heading').textContent = copy.title;
+            modal.querySelector('.comic-popup-close').setAttribute('aria-label', comicPopupCopy().close);
+            document.getElementById('pitcher-unlock-portrait').src = `./images/pitcher-portraits/${id}.webp`;
+            document.getElementById('pitcher-unlock-portrait').alt = name;
+            document.getElementById('pitcher-unlock-name').textContent = name;
+            document.getElementById('pitcher-unlock-desc').textContent = getPitcherLockCopy(id, 'full', lang);
+            document.getElementById('pitcher-unlock-equip-btn').textContent = copy.equip;
+            document.getElementById('pitcher-unlock-confirm-btn').textContent = copy.confirm;
+            playSfx('win', 0.8);
+            triggerHaptic('heavy');
+            showComicPopup('pitcher-unlock-modal', '#pitcher-unlock-confirm-btn');
+        }
+
+        function closePitcherUnlockModal() {
+            hideComicPopup('pitcher-unlock-modal');
+            currentUnlockedPitcherModalId = null;
+            if (pendingPitcherUnlockQueue.length > 0) {
+                const nextId = pendingPitcherUnlockQueue.shift();
+                setTimeout(() => showPitcherUnlockModal(nextId), 120);
+            }
+        }
+
+        function equipUnlockedPitcher() {
+            const id = currentUnlockedPitcherModalId;
+            closePitcherUnlockModal();
+            if (id && isPitcherUnlocked(id)) selectTitlePitcher(id);
+        }
+
+        function flushPendingPitcherUnlockModal() {
+            if (pendingPitcherUnlockQueue.length === 0) return;
+            const modal = document.getElementById('pitcher-unlock-modal');
+            if (modal && !modal.classList.contains('hidden')) return;
+            const nextId = pendingPitcherUnlockQueue.shift();
+            if (nextId) showPitcherUnlockModal(nextId);
+        }
+
+        function renderTitlePitcherBio(previewId = titlePitcher) {
             const box = document.getElementById('title-pitcher-bio');
             if (!box) return;
             const lang = currentLang || 'ko';
-            const name = TITLE_PITCHER_NAMES[titlePitcher] || titlePitcher;
-            const bioPack = TITLE_PITCHER_BIOS[titlePitcher] || {};
+            const id = previewId || titlePitcher;
+            const name = TITLE_PITCHER_NAMES[id] || id;
+            const bioPack = TITLE_PITCHER_BIOS[id] || {};
             const bio = bioPack[lang] || bioPack.en || '';
-            box.innerHTML = `<strong class="title-pitcher-bio-name">${name}</strong><p class="title-pitcher-bio-text">${bio}</p>`;
+            const locked = !isPitcherUnlocked(id);
+            const lockLine = locked ? `<p class="title-pitcher-bio-lock">${getPitcherLockCopy(id, 'full', lang)}</p>` : '';
+            box.innerHTML = `<strong class="title-pitcher-bio-name">${name}</strong>${lockLine}<p class="title-pitcher-bio-text">${bio}</p>`;
         }
 
         const PITCHER_PICKER_GUIDE_SEEN_KEY = 'infinitePitcherPickerGuideSeen_v1';
@@ -5986,6 +6139,15 @@
         function openTitlePitcherPicker() {
             try { localStorage.setItem(PITCHER_PICKER_GUIDE_SEEN_KEY, '1'); } catch {}
             updatePitcherPickerGuideUI();
+            if (!isPitcherUnlocked(titlePitcher)) {
+                titlePitcher = '1';
+                try { localStorage.setItem(TITLE_PITCHER_KEY, '1'); } catch {}
+                showTitlePitcher();
+                loadSelectedPitcherAtlas();
+                loadPitcherIllustrations();
+                const introQuoteEl = document.getElementById('intro-bubble-quote');
+                if (introQuoteEl) introQuoteEl.innerHTML = getTitlePitcherIntroQuote('1', currentLang);
+            }
             const copy = TITLE_PITCHER_COPY[currentLang] || TITLE_PITCHER_COPY.en;
             const modal = document.getElementById('title-pitcher-modal');
             modal.querySelector('h3').textContent = copy.heading;
@@ -6001,11 +6163,15 @@
             const percent = x => `${x / 855 * 100}%`;
             const card = (id, slot, top, bottom) => {
                 const name = TITLE_PITCHER_NAMES[id] || id;
+                const unlocked = isPitcherUnlocked(id);
+                const selected = unlocked && titlePitcher === id;
+                const lockBadge = !unlocked ? `<span class="title-pitcher-lock-badge">${getPitcherLockCopy(id, 'short')}</span>` : '';
                 return `
-                <button type="button" class="title-pitcher-choice" data-pitcher-id="${id}" aria-label="${name}"
+                <button type="button" class="title-pitcher-choice${unlocked ? '' : ' locked'}" data-pitcher-id="${id}" aria-label="${name}"
+                    aria-disabled="${String(!unlocked)}"
                     style="--top-left:${percent(top[slot])};--top-right:${percent(top[slot + 1])};--bottom-left:${percent(bottom[slot])};--bottom-right:${percent(bottom[slot + 1])}"
-                    aria-pressed="${titlePitcher === id}" onclick="selectTitlePitcher('${id}')">
-                    ${titlePitcher === id ? '<span class="title-pitcher-selected" aria-hidden="true">✓</span>' : ''}
+                    aria-pressed="${selected}" onclick="selectTitlePitcher('${id}')">
+                    ${selected ? '<span class="title-pitcher-selected" aria-hidden="true">✓</span>' : lockBadge}
                     <span class="title-pitcher-name">${name}</span>
                 </button>
             `;
@@ -6026,6 +6192,12 @@
 
         function selectTitlePitcher(id) {
             if (!TITLE_PITCHER_IDS.includes(id)) return;
+            if (!isPitcherUnlocked(id)) {
+                renderTitlePitcherBio(id);
+                playSfx('click', 0.45);
+                triggerHaptic('light');
+                return;
+            }
             titlePitcher = id;
             try { localStorage.setItem(TITLE_PITCHER_KEY, id); } catch {}
             showTitlePitcher();
@@ -8889,6 +9061,8 @@
                 if (active() && justUnlockedFireballThisRun) {
                     justUnlockedFireballThisRun = false;
                     openFireballUnlockModal();
+                } else if (active() && typeof flushPendingPitcherUnlockModal === 'function') {
+                    flushPendingPitcherUnlockModal();
                 }
             } finally {
                 input.abort();
@@ -12251,6 +12425,7 @@
             if (isNewPersonalBest && normalizedScore > 0) {
                 setPersonalBestScore(normalizedScore);
             }
+            if (typeof checkAndUnlockPitchers === 'function') checkAndUnlockPitchers();
             if (normalizedScore === 333 && typeof unlockSkin === 'function') {
                 unlockSkin('lucky333');
             }
@@ -13130,6 +13305,7 @@
             stats.matches += 1;
             saveBattleStats(stats);
             if (typeof checkSkinUnlocks === 'function') checkSkinUnlocks();
+            if (typeof checkAndUnlockPitchers === 'function') checkAndUnlockPitchers();
         }
 
         function recordBattleWin() {
@@ -13140,6 +13316,7 @@
             if (stats.wins > stats.matches) stats.matches = stats.wins;
             saveBattleStats(stats);
             if (typeof checkSkinUnlocks === 'function') checkSkinUnlocks();
+            if (typeof checkAndUnlockPitchers === 'function') checkAndUnlockPitchers();
         }
 
         function updateBattleStatsUI() {
@@ -16760,6 +16937,17 @@
             document.getElementById('intro-screen').classList.remove('hidden');
             if (!fadingResult) playTitleBgm();
             updateIntroProfilePillUI();
+            if (typeof flushPendingPitcherUnlockModal === 'function') flushPendingPitcherUnlockModal();
+        }
+
+        if (!isPitcherUnlocked(titlePitcher)) {
+            titlePitcher = '1';
+            try { localStorage.setItem(TITLE_PITCHER_KEY, '1'); } catch {}
+            showTitlePitcher();
+            loadSelectedPitcherAtlas();
+            loadPitcherIllustrations();
+            const introQuoteEl = document.getElementById('intro-bubble-quote');
+            if (introQuoteEl) introQuoteEl.innerHTML = getTitlePitcherIntroQuote('1', currentLang);
         }
 
         draw();
