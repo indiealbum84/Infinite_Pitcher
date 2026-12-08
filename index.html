@@ -7132,8 +7132,12 @@
             return Boolean(battleMode && battleViewMode !== 'friend');
         }
 
+        function isMasterWorldBattle() {
+            return isWorldBattleRules() && typeof isMasterLeagueBattle === 'function' && isMasterLeagueBattle();
+        }
+
         function getWorldFireballStartNumber() {
-            return (typeof isMasterLeagueBattle === 'function' && isMasterLeagueBattle()) ? 11 : 21;
+            return isMasterWorldBattle() ? 11 : 31;
         }
 
         function getRoomSpecialBallCount(ballNum = 0) {
@@ -7156,13 +7160,20 @@
         }
 
         function getPitchInterval(n) {
-            // 세계 8인 배틀: 방 전체 기준으로 특수볼이 출현할 때마다 100ms씩 가속 (일반 1,200->600ms, 마스터 1,000->400ms)
-            if (isWorldBattleRules()) {
-                const isMaster = typeof isMasterLeagueBattle === 'function' && isMasterLeagueBattle();
-                const baseInterval = isMaster ? 1000 : 1200;
-                const minInterval = isMaster ? 400 : 600;
+            if (isMasterWorldBattle()) {
+                // 마스터 리그: 방 전체 기준으로 특수볼이 출현할 때마다 100ms씩 가속 (1,000->400ms)
                 const specialCount = getRoomSpecialBallCount(n);
-                return Math.max(minInterval, baseInterval - (specialCount * 100));
+                return Math.max(400, 1000 - (specialCount * 100));
+            }
+            if (isWorldBattleRules()) {
+                // 일반 리그: 1~30번 1,000ms, 31번부터 900ms -> 100개마다 100ms 감소 (최소 400ms)
+                if (n < 31)  return 1000;
+                if (n < 131) return 900;
+                if (n < 231) return 800;
+                if (n < 331) return 700;
+                if (n < 431) return 600;
+                if (n < 531) return 500;
+                return 400;
             }
             // 나홀로 특훈 & 친구와 특훈: 1~30번 1,200ms, 31번부터 1,000ms -> 100개마다 100ms 감소
             if (n < 31)  return 1200;
@@ -9747,8 +9758,8 @@
         }
 
         function scheduleMirrorballIfNeeded() {
-            // 세계 8인 배틀: Phase 3 (5명 이하 생존 OR 51번 도달)
-            if (isWorldBattleRules()) {
+            // 마스터 리그: Phase 3 (5명 이하 생존 OR 51번 도달)
+            if (isMasterWorldBattle()) {
                 if (isCurrentBattlePlayerDone()) return;
                 const shouldTrigger = battlePhase >= 3;
                 if (!shouldTrigger || battleMirrorballTriggered || mirrorballDoneCount > 0 || mirrorballCharging || mirrorballShotPending) return;
@@ -9796,7 +9807,7 @@
 
         function isStripeNormalRow(num) {
             const rowIndex = Math.floor((num - 1) / 10);
-            if (isWorldBattleRules()) {
+            if (isMasterWorldBattle()) {
                 if (rowIndex < battleStripeBaseRowIndex) return false;
                 return (rowIndex - battleStripeBaseRowIndex) % 2 === 0;
             }
@@ -9816,8 +9827,8 @@
         }
 
         function scheduleStripeballIfNeeded() {
-            // 세계 8인 배틀: Phase 4 (3명 이하 생존 OR 91번 도달)
-            if (isWorldBattleRules()) {
+            // 마스터 리그: Phase 4 (3명 이하 생존 OR 91번 도달)
+            if (isMasterWorldBattle()) {
                 if (isCurrentBattlePlayerDone()) return;
                 const shouldTrigger = battlePhase >= 4;
                 if (!shouldTrigger || battleStripeballTriggered || stripeballCharging || stripeballShotPending) return;
@@ -9900,9 +9911,9 @@
         }
 
         function scheduleFlashballIfNeeded() {
-            // 세계 8인 배틀: 마스터 리그 전용 Phase 5 (2명 이하 결승 OR 131번 도달). 일반 리그는 플래시볼 미출현
-            if (isWorldBattleRules()) {
-                if (!isMasterLeagueBattle() || isCurrentBattlePlayerDone()) return;
+            // 마스터 리그: Phase 5 (2명 이하 결승 OR 131번 도달)
+            if (isMasterWorldBattle()) {
+                if (isCurrentBattlePlayerDone()) return;
                 const shouldTrigger = battlePhase >= 5;
                 if (!shouldTrigger || battleFlashballTriggered || flashballCharging || flashballShotPending) return;
                 battleFlashballTriggered = true;
@@ -13237,7 +13248,7 @@
         }
 
         function checkBattlePhaseTransition() {
-            if (!isWorldBattleRules() || gameState !== 'PLAYING' || isCurrentBattlePlayerDone()) return;
+            if (!isMasterWorldBattle() || gameState !== 'PLAYING' || isCurrentBattlePlayerDone()) return;
             const specialBusy = fireballCharging || fireballActive
                 || mirrorballCharging || mirrorballShotPending || (mirrorWaveStart > 0)
                 || stripeballCharging || stripeballShotPending || (stripeWaveStart > 0)
