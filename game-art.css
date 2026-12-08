@@ -2780,17 +2780,17 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
 }
 .title-pitcher-lock-badge {
     position: absolute;
-    inset-block-end: 58px;
+    inset-block-end: 62px;
     inset-inline-start: calc((var(--bottom-left) + var(--bottom-right)) / 2);
     transform: translateX(-50%);
-    max-width: 190px;
+    max-width: 205px;
     padding: 4px 10px;
     border: 2.5px solid var(--showa-ink);
     border-radius: 999px;
     background: #192738e6;
     color: var(--showa-paper);
     box-shadow: 2px 3px 0 #00000044;
-    font: 800 18px/1.15 var(--font-game);
+    font: 800 20px/1.15 var(--font-game);
     white-space: nowrap;
 }
 .title-pitcher-bio-lock {
@@ -2862,7 +2862,7 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     background: var(--showa-paper);
     color: var(--showa-ink);
     box-shadow: 2px 3px 0 var(--showa-ink);
-    font: 900 25px/1.05 var(--font-game);
+    font: 900 27px/1.05 var(--font-game);
     letter-spacing: 0.02em;
     white-space: nowrap;
     pointer-events: none;
