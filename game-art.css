@@ -2783,14 +2783,14 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     inset-block-end: 58px;
     inset-inline-start: calc((var(--bottom-left) + var(--bottom-right)) / 2);
     transform: translateX(-50%);
-    max-width: 175px;
+    max-width: 190px;
     padding: 4px 10px;
     border: 2.5px solid var(--showa-ink);
     border-radius: 999px;
     background: #192738e6;
     color: var(--showa-paper);
     box-shadow: 2px 3px 0 #00000044;
-    font: 800 16px/1.15 var(--font-game);
+    font: 800 18px/1.15 var(--font-game);
     white-space: nowrap;
 }
 .title-pitcher-bio-lock {
