@@ -4093,38 +4093,6 @@ html[lang="zh-TW"] #battle-result-screen .battle-score-card.first {
 #battle-result-screen .battle-scores:has(> .battle-score-card:nth-child(8)) > .battle-score-card {
     flex-grow: 1;
 }
-#battle-solo-practice-cta:not([hidden]) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    width: 100%;
-    margin: 10px 0 0;
-    padding: 12px 18px;
-    border: 5px solid var(--result-ink);
-    border-radius: 8px;
-    background: #fff3c4;
-    box-shadow: 5px 6px var(--result-ink);
-    color: var(--result-ink);
-    font: 700 28px/1.25 var(--font-game);
-    text-align: left;
-    cursor: pointer;
-}
-#battle-solo-practice-cta strong {
-    flex: 1;
-    min-width: 0;
-}
-#battle-solo-practice-cta span {
-    flex-shrink: 0;
-    padding: 8px 16px;
-    border: 4px solid var(--result-ink);
-    border-radius: 6px;
-    background: var(--showa-gold);
-    color: var(--result-ink);
-    font-size: 27px;
-    font-weight: 800;
-    white-space: nowrap;
-}
 #battle-result-screen #battle-exit-btn {
     width: 100%;
     max-width: none;

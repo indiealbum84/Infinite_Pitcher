@@ -4440,10 +4440,6 @@
                 <div id="battle-result-notes" hidden></div>
             </section>
             <ol class="battle-scores" id="battle-score-list"></ol>
-            <button type="button" id="battle-solo-practice-cta" onclick="goDirectToSoloFromBattleResult()" hidden>
-                <strong id="battle-solo-practice-tip"></strong>
-                <span id="battle-solo-practice-btn-label"></span>
-            </button>
             <button class="leaderboard-btn" onclick="exitBattle()" id="battle-exit-btn" disabled></button>
         </div>
         <div id="battle-winner-reveal" class="hidden" aria-hidden="true">
@@ -8997,13 +8993,6 @@
             }
             battleMode = false;
             battleStarted = false;
-            startSoloPractice();
-        }
-
-        function goDirectToSoloFromBattleResult() {
-            playSfx('click', 0.7);
-            triggerHaptic('medium');
-            exitBattle(false);
             startSoloPractice();
         }
 
@@ -16142,41 +16131,31 @@
                 world: '세계 8인 배틀 결과', friend: '친구 특훈 결과', waitingRank: '확인 중', rank: '확정 순위', tied: '공동 순위', score: '내 점수', rating: '배틀 레이팅',
                 pending: '결과 확인 중', confirmed: '내 순위 확정', finished: '배틀 종료', friendFinished: '특훈 종료', live: '진행 중', done: '종료',
                 record: (matches, wins) => `${matches}전 · ${wins}승`, me: '나', streak: n => `${n}연승 달성`, unlocked: names => `새 스킨 해금 · ${names}`,
-                shield: (match, max) => `초심자 보호 ${match}/${max}판 · 감점 면제`,
-                practiceTip: '특수볼·속도가 빠르다면 나홀로 특훈에서 연습해보세요!',
-                practiceBtn: '🧢 나홀로 특훈'
+                shield: (match, max) => `초심자 보호 ${match}/${max}판 · 감점 면제`
             },
             en: {
                 world: 'World 8P Battle Results', friend: 'Friend Practice Results', waitingRank: 'Checking', rank: 'Final Rank', tied: 'Tied Rank', score: 'My Score', rating: 'Battle Rating',
                 pending: 'Checking results', confirmed: 'Your rank is final', finished: 'Battle over', friendFinished: 'Practice over', live: 'Playing', done: 'Finished',
                 record: (matches, wins) => `${matches}G · ${wins}W`, me: 'Me', streak: n => `${n} in a row`, unlocked: names => `New skins · ${names}`,
-                shield: (match, max) => `Rookie Shield ${match}/${max} · No rating loss`,
-                practiceTip: 'Need practice with special balls or speed?',
-                practiceBtn: '🧢 Solo Training'
+                shield: (match, max) => `Rookie Shield ${match}/${max} · No rating loss`
             },
             ja: {
                 world: '世界8人バトル結果', friend: 'フレンド特訓結果', waitingRank: '確認中', rank: '確定順位', tied: '同順位', score: '自分の得点', rating: 'レート',
                 pending: '結果確認中', confirmed: '自分の順位確定', finished: 'バトル終了', friendFinished: '特訓終了', live: '対戦中', done: '終了',
                 record: (matches, wins) => `${matches}戦 · ${wins}勝`, me: '自分', streak: n => `${n}連勝達成`, unlocked: names => `新スキン解放 · ${names}`,
-                shield: (match, max) => `初心者保護 ${match}/${max}戦 · レート減少なし`,
-                practiceTip: '特殊球やスピードに慣れるならひとり特訓で練習！',
-                practiceBtn: '🧢 ひとり特訓'
+                shield: (match, max) => `初心者保護 ${match}/${max}戦 · レート減少なし`
             },
             'zh-TW': {
                 world: '世界8人對戰結果', friend: '好友特訓結果', waitingRank: '確認中', rank: '確定排名', tied: '並列名次', score: '我的分數', rating: '積分',
                 pending: '正在確認結果', confirmed: '你的名次已確定', finished: '對戰結束', friendFinished: '特訓結束', live: '對戰中', done: '已結束',
                 record: (matches, wins) => `${matches}場 · ${wins}勝`, me: '我', streak: n => `${n}連勝達成`, unlocked: names => `新造型解鎖 · ${names}`,
-                shield: (match, max) => `新手保護 ${match}/${max}場 · 不扣積分`,
-                practiceTip: '想熟悉特殊球與球速，快到單人特訓練習！',
-                practiceBtn: '🧢 單人特訓'
+                shield: (match, max) => `新手保護 ${match}/${max}場 · 不扣積分`
             },
             es: {
                 world: 'Resultados de batalla 8P', friend: 'Resultados entre amigos', waitingRank: 'Verificando', rank: 'Puesto final', tied: 'Puesto compartido', score: 'Mi puntuación', rating: 'Puntos',
                 pending: 'Verificando resultados', confirmed: 'Tu puesto es definitivo', finished: 'Batalla terminada', friendFinished: 'Entrenamiento terminado', live: 'En juego', done: 'Terminó',
                 record: (matches, wins) => `${matches} PJ · ${wins} V`, me: 'Yo', streak: n => `${n} seguidas`, unlocked: names => `Nuevos aspectos · ${names}`,
-                shield: (match, max) => `Escudo novato ${match}/${max} · Sin pérdida de puntos`,
-                practiceTip: '¿Quieres practicar bolas especiales o velocidad?',
-                practiceBtn: '🧢 Entrenar Solo'
+                shield: (match, max) => `Escudo novato ${match}/${max} · Sin pérdida de puntos`
             }
         };
 
@@ -16531,15 +16510,6 @@
             if (statusPatch.textContent !== statusText) statusPatch.textContent = statusText;
             document.getElementById('battle-exit-btn').disabled = !myRank;
             renderBattleScoreCards(sorted, ranks, ended, copy, getBattleStats());
-            const soloCta = document.getElementById('battle-solo-practice-cta');
-            if (soloCta) {
-                const showSoloCta = !friend && myRank >= 5;
-                soloCta.hidden = !showSoloCta;
-                if (showSoloCta) {
-                    document.getElementById('battle-solo-practice-tip').textContent = copy.practiceTip;
-                    document.getElementById('battle-solo-practice-btn-label').textContent = copy.practiceBtn;
-                }
-            }
 
             screen.classList.remove('hidden');
             fitBattleResultNames();
