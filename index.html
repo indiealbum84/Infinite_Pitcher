@@ -7166,13 +7166,14 @@
                 return Math.max(400, 1000 - (specialCount * 100));
             }
             if (isWorldBattleRules()) {
-                // 일반 리그: 1~30번 1,000ms -> 이후 50구마다 100ms 감소 (최소 400ms)
-                if (n < 31)  return 1000;
-                if (n < 81)  return 900;
-                if (n < 131) return 800;
-                if (n < 181) return 700;
-                if (n < 231) return 600;
-                if (n < 281) return 500;
+                // 일반 리그: 1~30번 1,100ms -> 이후 50구마다 100ms 감소 (최소 400ms)
+                if (n < 31)  return 1100;
+                if (n < 81)  return 1000;
+                if (n < 131) return 900;
+                if (n < 181) return 800;
+                if (n < 231) return 700;
+                if (n < 281) return 600;
+                if (n < 331) return 500;
                 return 400;
             }
             // 나홀로 특훈 & 친구와 특훈: 1~30번 1,200ms, 31번부터 1,000ms -> 100개마다 100ms 감소
