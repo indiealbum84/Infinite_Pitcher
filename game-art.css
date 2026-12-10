@@ -226,15 +226,14 @@ html[lang="zh-TW"] {
     position: absolute;
     inset: 415px auto auto 24px;
     width: max-content;
-    max-width: 586px;
+    max-width: 680px;
     box-sizing: border-box;
     margin: 0;
     padding: 15px 22px;
     text-align: left;
-    font-size: 31px;
+    font-size: 29px;
     line-height: 1.3;
     overflow-wrap: break-word;
-    text-wrap: pretty;
     border-radius: 22px;
     border-width: 6px;
     transform: none;
