@@ -12664,7 +12664,7 @@
          */
         const battleRef = db.ref('battles');
         const MAX_BATTLE_PLAYERS = 8;
-        const QUICK_MATCH_WAIT_SECONDS = 20;
+        const QUICK_MATCH_WAIT_SECONDS = 3; // 임시 3초 (정식 출시 시 20초로 원상복귀)
         const ROOM_AUTO_CLOSE_SECONDS = 5;
 
         // 2개 리그 분리 매칭 큐 (Firebase 보안 규칙 $roomId.length === 4 충족: 4글자)
