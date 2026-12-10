@@ -27,6 +27,77 @@ function pitcherArtVersion(id) {
     return ['2', '4', '8'].includes(id) ? 'athlete-builds-4' : 'athlete-builds';
 }
 
+// Torso, hip, and optional waist width changes relative to the original motion sheet.
+const pitcherMotionBuilds = {
+    '4': [-.24, -.37, -.13]
+};
+
+// Centers of the torso and pelvis, in pixels from each tile's top-left.
+const pitcherMotionCenters = [
+    [[292, 130], [297, 225]], // Ready
+    [[288, 151], [309, 240]], // Release
+    [[260, 108], [300, 195]], // Follow-through
+    [[266, 131], [279, 224]], // Recovery
+    [[298, 130], [299, 225]], // Step left
+    [[284, 129], [295, 224]], // Step right
+    [[248, 109], [210, 202]], // Buckling
+    [[294, 136], [285, 236]]  // Kneeling
+];
+
+function shapePitcherMotionAtlas(image, id, columns, tileWidth, tileHeight) {
+    const build = pitcherMotionBuilds[id];
+    if (!build || image.naturalWidth !== columns * tileWidth ||
+        image.naturalHeight !== Math.ceil(pitcherMotionCenters.length / columns) * tileHeight) return image;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) return image;
+    context.drawImage(image, 0, 0);
+
+    pitcherMotionCenters.forEach((centers, index) => {
+        const tileX = index % columns * tileWidth;
+        const tileY = Math.floor(index / columns) * tileHeight;
+        const tile = context.getImageData(tileX, tileY, tileWidth, tileHeight);
+        const [torso, hips] = centers;
+        const waist = [Math.round((torso[0] + hips[0]) / 2), Math.round((torso[1] + hips[1]) / 2)];
+        const shapingRegions = build.length === 3 ? [...centers, waist] : centers;
+        shapingRegions.forEach(([centerX, poseCenterY], region) => {
+            const original = tile.data.slice();
+            const extendRinThighs = id === '4' && region === 1 && index < 6;
+            const centerY = poseCenterY + (extendRinThighs ? 12 : 0);
+            const radiusX = region === 2 ? 105 : 148;
+            const radiusY = extendRinThighs ? Math.min(86, 308 - centerY) : [58, 64, 43][region];
+            const widthDelta = build[region];
+            for (let y = centerY - radiusY + 1; y < centerY + radiusY; y++) {
+                const verticalWeight = (1 - ((y - centerY) / radiusY) ** 2) ** 2;
+                for (let x = centerX - radiusX + 1; x < centerX + radiusX; x++) {
+                    const offsetX = x - centerX;
+                    const horizontalWeight = (1 - (offsetX / radiusX) ** 2) ** 2;
+                    const sourceX = centerX + offsetX / (1 + widthDelta * verticalWeight * horizontalWeight);
+                    const left = 4 * (y * tileWidth + Math.floor(sourceX));
+                    const right = left + 4;
+                    const fraction = sourceX - Math.floor(sourceX);
+                    const dest = 4 * (y * tileWidth + x);
+                    const leftAlpha = (1 - fraction) * original[left + 3];
+                    const rightAlpha = fraction * original[right + 3];
+                    const alpha = leftAlpha + rightAlpha;
+                    if (alpha > 0) {
+                        for (let channel = 0; channel < 3; channel++) {
+                            tile.data[dest + channel] = (original[left + channel] * leftAlpha +
+                                original[right + channel] * rightAlpha) / alpha;
+                        }
+                    }
+                    tile.data[dest + 3] = alpha;
+                }
+            }
+        });
+        context.putImageData(tile, tileX, tileY);
+    });
+    return canvas;
+}
+
 function getPitcherArtUrl(id, key) {
     if (key === 'portrait') {
         const portraitId = TITLE_PITCHER_IDS.includes(id) ? id : '1';

@@ -3955,7 +3955,7 @@
             </div>
         </div>
         <div id="title-scenery" aria-hidden="true"><div class="title-baseball"></div></div>
-        <script src="./pitcher-art.js?v=dedicated-portraits-v1"></script>
+        <script src="./pitcher-art.js?v=motion-builds-v3"></script>
         <script>
             let titlePitcher = getSavedPitcher();
 
@@ -4620,12 +4620,21 @@
         const PITCHER_ATLAS_TILE_WIDTH = 576;
         const PITCHER_ATLAS_TILE_HEIGHT = 440;
         let pitcherAtlas = null;
+        let shapedPitcherAtlas = null;
 
         function loadSelectedPitcherAtlas() {
             pitcherAtlas = null;
+            shapedPitcherAtlas = null;
             if (titlePitcher === '1') return;
-            pitcherAtlas = new Image();
-            pitcherAtlas.src = `./images/pitcher-motion/${titlePitcher}.webp?v=${pitcherArtVersion(titlePitcher)}`;
+            const id = titlePitcher;
+            const atlas = new Image();
+            pitcherAtlas = atlas;
+            atlas.addEventListener('load', () => {
+                if (pitcherAtlas === atlas) shapedPitcherAtlas = shapePitcherMotionAtlas(
+                    atlas, id, PITCHER_ATLAS_COLUMNS, PITCHER_ATLAS_TILE_WIDTH, PITCHER_ATLAS_TILE_HEIGHT
+                );
+            }, { once: true });
+            atlas.src = `./images/pitcher-motion/${id}.webp?v=${pitcherArtVersion(id)}`;
         }
         loadSelectedPitcherAtlas();
 
@@ -10950,7 +10959,7 @@
                     const atlasY = Math.floor(index / PITCHER_ATLAS_COLUMNS) * PITCHER_ATLAS_TILE_HEIGHT;
                     // Each pose is registered to the original foot pivot within a wider tile.
                     const atlasWidth = pitcherH * PITCHER_ATLAS_TILE_WIDTH / sprite.naturalHeight;
-                    ctx.drawImage(pitcherAtlas, atlasX, atlasY, PITCHER_ATLAS_TILE_WIDTH, sprite.naturalHeight,
+                    ctx.drawImage(shapedPitcherAtlas || pitcherAtlas, atlasX, atlasY, PITCHER_ATLAS_TILE_WIDTH, sprite.naturalHeight,
                         left + (pitcherW - atlasWidth) / 2, top, atlasWidth, pitcherH);
                 } else if (!pitcherAtlas || pitcherAtlas.complete) {
                     ctx.drawImage(sprite, left, top, pitcherW, pitcherH);
