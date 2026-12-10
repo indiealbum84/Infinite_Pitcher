@@ -13546,6 +13546,32 @@
             return roster;
         })();
 
+        // 활성 봇 풀 (일반 100명 / 마스터 50명) — 20개국 야구 인기 비율 유지, 나머지 로스터/DB 기록은 삭제하지 않고 유지
+        const { ACTIVE_STANDARD_BOT_INDICES, ACTIVE_MASTER_BOT_INDICES, ACTIVE_BOT_ACTIVITY_POS } = (() => {
+            const stdQuotas = { US: 19, KR: 18, JP: 18, TW: 10, MX: 5, ES: 4, CA: 3, AR: 3, BR: 3, AU: 2, GB: 2, DE: 2, FR: 2, IT: 2, NL: 2, PH: 1, VN: 1, CZ: 1, SE: 1, FI: 1 };
+            const mstQuotas = { US: 9, KR: 9, JP: 9, TW: 5, MX: 2, ES: 2, CA: 1, AR: 1, BR: 1, AU: 1, GB: 1, DE: 1, FR: 1, IT: 1, NL: 1, PH: 1, VN: 1, CZ: 1, SE: 1, FI: 1 };
+            const pickByQuota = (league, quotas) => {
+                const counts = {};
+                const picked = [];
+                for (const b of BOT_ROSTER_1000) {
+                    if (b.initLeague !== league) continue;
+                    const limit = quotas[b.country] || 0;
+                    const cur = counts[b.country] || 0;
+                    if (cur < limit) {
+                        counts[b.country] = cur + 1;
+                        picked.push(b.idIndex);
+                    }
+                }
+                return picked;
+            };
+            const std = pickByQuota('standard', stdQuotas);
+            const mst = pickByQuota('master', mstQuotas);
+            const posMap = new Map();
+            std.forEach((idIndex, pos) => posMap.set(idIndex, { league: 'standard', pos }));
+            mst.forEach((idIndex, pos) => posMap.set(idIndex, { league: 'master', pos }));
+            return { ACTIVE_STANDARD_BOT_INDICES: std, ACTIVE_MASTER_BOT_INDICES: mst, ACTIVE_BOT_ACTIVITY_POS: posMap };
+        })();
+
         let sharedBotStatsCache = (() => {
             try {
                 const raw = localStorage.getItem(SHARED_BOT_LOCAL_STORAGE_KEY);
@@ -14490,10 +14516,8 @@
             const solidIndices = [];
             const aceIndices = [];
 
-            // 활성 봇 풀 제한 (전체 1,000명 로스터/DB 기록은 유지하되 매칭에는 일반 1~100번, 마스터 50명만 사용)
-            const activePoolIndices = [];
-            for (let i = 0; i < 100; i++) activePoolIndices.push(i);
-            for (let i = 850; i < 900; i++) activePoolIndices.push(i);
+            // 활성 봇 풀 제한 (전체 1,000명 로스터/DB 기록은 유지하되 국가 비율 맞춘 일반 100명 · 마스터 50명만 사용)
+            const activePoolIndices = [...ACTIVE_STANDARD_BOT_INDICES, ...ACTIVE_MASTER_BOT_INDICES];
 
             // 해당 리그에 속하며 최근 8판(56명) 이내에 만나지 않은 활성 봇 우선 분류
             for (const i of activePoolIndices) {
@@ -14518,15 +14542,17 @@
 
             // 활성 봇 풀(일반 100명 / 마스터 50명) 내 5단계 출현 빈도 균등 분배 (5% / 15% / 30% / 30% / 20%)
             const getBotActivityWeight = (botIndex) => {
-                if (botIndex >= 850 && botIndex < 900) {
-                    const p = ((botIndex - 850) * 7) % 50;
+                const info = ACTIVE_BOT_ACTIVITY_POS.get(botIndex);
+                if (info && info.league === 'master') {
+                    const p = (info.pos * 7) % 50;
                     if (p < 3) return 10.0;   // 헤비 (3명)
                     if (p < 10) return 4.5;   // 열혈 (7명)
                     if (p < 25) return 2.0;   // 일반 (15명)
                     if (p < 40) return 0.8;   // 라이트 (15명)
                     return 0.25;              // 극소량 (10명)
                 }
-                const p = (botIndex * 7) % 100;
+                const pos = info ? info.pos : botIndex;
+                const p = (pos * 7) % 100;
                 if (p < 5) return 10.0;       // 1부류: 헤비 유저 (5명, 5%)
                 if (p < 20) return 4.5;       // 2부류: 열혈 유저 (15명, 15%)
                 if (p < 50) return 2.0;       // 3부류: 일반 유저 (30명, 30%)
@@ -14757,8 +14783,8 @@
 
             let safetyNum = 1;
             const fallbackPool = activeLeague === 'master'
-                ? activePoolIndices.filter(i => i >= 850)
-                : activePoolIndices.filter(i => i < 100);
+                ? ACTIVE_MASTER_BOT_INDICES
+                : ACTIVE_STANDARD_BOT_INDICES;
             while (picked.length < count) {
                 const rndIdx = fallbackPool[Math.floor(Math.random() * fallbackPool.length)];
                 const botTemplate = generateLeagueBot(rndIdx, activeLeague);
