@@ -14645,50 +14645,50 @@
 
                 let targetScore;
                 if (isMaster) {
-                    const masterBoost = myRating >= 2000 ? 36 : (myRating >= 1500 ? 20 : 0);
+                    const masterBoost = myRating >= 2000 ? 40 : (myRating >= 1750 ? 28 : 16);
                     const gatekeeperBoost = isGatekeeperAce
-                        ? (myRating >= 2000 ? 18 : (myRating >= 1500 ? 12 : 6))
+                        ? (myRating >= 2000 ? 22 : (myRating >= 1750 ? 16 : 12))
                         : 0;
                     if (tier === 0) {
-                        const base = (lobbyDifficulty === 'easy' ? 40 : (lobbyDifficulty === 'hard' ? 56 : 48)) + Math.round(masterBoost * 0.4);
-                        targetScore = Math.max(28, Math.round(base + (Math.random() * 14 - 7) + (isHotHand ? 12 : (isUpset ? -12 : 0))));
+                        const base = (lobbyDifficulty === 'easy' ? 52 : (lobbyDifficulty === 'hard' ? 72 : 62)) + Math.round(masterBoost * 0.5);
+                        targetScore = Math.max(42, Math.round(base + (Math.random() * 14 - 7) + (isHotHand ? 12 : (isUpset ? -10 : 0))));
                     } else if (tier === 1) {
-                        const base = (lobbyDifficulty === 'easy' ? 54 : (lobbyDifficulty === 'hard' ? 84 : 68)) + Math.round(masterBoost * 0.75);
-                        targetScore = Math.max(42, Math.round(base + (Math.random() * 20 - 10) + (isHotHand ? 16 : (isUpset ? -16 : 0))));
+                        const base = (lobbyDifficulty === 'easy' ? 72 : (lobbyDifficulty === 'hard' ? 108 : 90)) + Math.round(masterBoost * 0.85);
+                        targetScore = Math.max(58, Math.round(base + (Math.random() * 20 - 10) + (isHotHand ? 16 : (isUpset ? -14 : 0))));
                     } else {
-                        const base = (lobbyDifficulty === 'easy' ? 62 : (lobbyDifficulty === 'hard' ? 112 : 86)) + masterBoost + gatekeeperBoost;
-                        targetScore = Math.max(50, Math.round(base + (Math.random() * 24 - 12) + (isHotHand ? 20 : (isUpset ? -22 : 0))));
+                        const base = (lobbyDifficulty === 'easy' ? 92 : (lobbyDifficulty === 'hard' ? 142 : 118)) + masterBoost + gatekeeperBoost;
+                        targetScore = Math.max(76, Math.round(base + (Math.random() * 24 - 12) + (isHotHand ? 22 : (isUpset ? -18 : 0))));
                     }
                 } else if (isNewcomerProtected) {
-                    // 첫 3판 초심자 온보딩 보호: 21번 파이어볼 전후~30점대 중반까지 경쟁
+                    // 첫 3판 초심자 온보딩 보호 (31+ 해금 기준 반영: 30대~60대 초반 경쟁)
                     if (tier === 0) {
-                        targetScore = Math.max(11, Math.round(16 + (Math.random() * 10 - 5)));
+                        targetScore = Math.max(26, Math.round(34 + (Math.random() * 10 - 5)));
                     } else if (tier === 1) {
-                        targetScore = Math.max(18, Math.round(26 + (Math.random() * 12 - 6)));
+                        targetScore = Math.max(36, Math.round(46 + (Math.random() * 12 - 6)));
                     } else {
-                        targetScore = Math.max(25, Math.round(36 + (Math.random() * 12 - 6)));
+                        targetScore = Math.max(46, Math.round(58 + (Math.random() * 12 - 6)));
                     }
                 } else if (isBeginnerShieldTier) {
-                    // 4~5판 초심자 보호 구간 & 1,040 PT 이하: 21번 파이어볼~51번 미러볼 전후 경쟁
+                    // 4~5판 초심자 보호 구간 & 1,040 PT 이하: 30대 후반~80점대 전후 경쟁
                     if (tier === 0) {
-                        targetScore = Math.max(14, Math.round(20 + (Math.random() * 10 - 5) + (isHotHand ? 5 : (isUpset ? -5 : 0))));
+                        targetScore = Math.max(30, Math.round(38 + (Math.random() * 12 - 6) + (isHotHand ? 7 : (isUpset ? -6 : 0))));
                     } else if (tier === 1) {
-                        targetScore = Math.max(24, Math.round(34 + (Math.random() * 12 - 6) + (isHotHand ? 8 : (isUpset ? -8 : 0))));
+                        targetScore = Math.max(42, Math.round(54 + (Math.random() * 16 - 8) + (isHotHand ? 10 : (isUpset ? -9 : 0))));
                     } else {
-                        targetScore = Math.max(33, Math.round(46 + (Math.random() * 14 - 7) + (isHotHand ? 11 : (isUpset ? -11 : 0))));
+                        targetScore = Math.max(56, Math.round(72 + (Math.random() * 20 - 10) + (isHotHand ? 14 : (isUpset ? -12 : 0))));
                     }
                 } else {
-                    // 일반 리그 중상위 (1,041 ~ 1,500 PT): 51번 미러볼~101번 스트라이프볼 구간까지 치열한 경쟁
-                    const highTierBoost = myRating >= 1300 ? 12 : (myRating >= 1120 ? 8 : 0);
+                    // 일반 리그 중상위 (1,041 ~ 1,500 PT): 40점대 기본 생존선 이상 ~ 120점대까지 치열한 경쟁
+                    const highTierBoost = myRating >= 1350 ? 18 : (myRating >= 1200 ? 12 : (myRating >= 1100 ? 6 : 0));
                     if (tier === 0) {
-                        const base = (lobbyDifficulty === 'easy' ? 20 : (lobbyDifficulty === 'hard' ? 30 : 25)) + highTierBoost;
-                        targetScore = Math.max(16, Math.round(base + (Math.random() * 10 - 5) + (isHotHand ? 6 : (isUpset ? -5 : 0))));
+                        const base = (lobbyDifficulty === 'easy' ? 38 : (lobbyDifficulty === 'hard' ? 50 : 44)) + highTierBoost;
+                        targetScore = Math.max(32, Math.round(base + (Math.random() * 12 - 6) + (isHotHand ? 8 : (isUpset ? -6 : 0))));
                     } else if (tier === 1) {
-                        const base = (lobbyDifficulty === 'easy' ? 34 : (lobbyDifficulty === 'hard' ? 54 : 44)) + highTierBoost;
-                        targetScore = Math.max(26, Math.round(base + (Math.random() * 14 - 7) + (isHotHand ? 11 : (isUpset ? -10 : 0))));
+                        const base = (lobbyDifficulty === 'easy' ? 54 : (lobbyDifficulty === 'hard' ? 78 : 66)) + highTierBoost;
+                        targetScore = Math.max(44, Math.round(base + (Math.random() * 18 - 9) + (isHotHand ? 14 : (isUpset ? -10 : 0))));
                     } else {
-                        const base = (lobbyDifficulty === 'easy' ? 48 : (lobbyDifficulty === 'hard' ? 76 : 62)) + highTierBoost;
-                        targetScore = Math.max(38, Math.round(base + (Math.random() * 16 - 8) + (isHotHand ? 14 : (isUpset ? -15 : 0))));
+                        const base = (lobbyDifficulty === 'easy' ? 74 : (lobbyDifficulty === 'hard' ? 110 : 92)) + highTierBoost;
+                        targetScore = Math.max(60, Math.round(base + (Math.random() * 24 - 12) + (isHotHand ? 18 : (isUpset ? -14 : 0))));
                     }
                 }
 
