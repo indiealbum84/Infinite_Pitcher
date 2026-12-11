@@ -6,5 +6,6 @@ window.APP_CONFIG = {
     showBotsInBattleRanking: true,
     activeStandardBots: 100,
     activeMasterBots: 50,
-    allowWebTestPurchase: false
+    allowWebTestPurchase: false,
+    disableServerWrites: false
 };

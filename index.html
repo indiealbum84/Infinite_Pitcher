@@ -7208,6 +7208,7 @@
         const APP_CFG = window.APP_CONFIG || {};
         const IS_RELEASE_BUILD = APP_CFG.env === 'release';
         const UNLOCK_ALL_PITCHERS = typeof APP_CFG.unlockAllPitchers === 'boolean' ? APP_CFG.unlockAllPitchers : true;
+        const DISABLE_SERVER_WRITES = APP_CFG.disableServerWrites === true;
 
         // 8인 배틀 랭킹(TOP 1000)에 봇 점수 노출 여부
         // (app-config.dev.js: false / app-config.release.js: true → 안정기: false로 변경)
@@ -11698,6 +11699,7 @@
         }
 
         function syncProfileToCloud() {
+            if (DISABLE_SERVER_WRITES) return Promise.resolve(false);
             const savedName = getSavedPlayerName();
             if (!savedName) return Promise.resolve(false);
             const accountKey = getAccountKey();
@@ -12461,6 +12463,7 @@
         }
 
         function saveBattleRatingToServer(playerName, ratingVal) {
+            if (DISABLE_SERVER_WRITES) return Promise.resolve(false);
             const cleanName = clampBattleName(playerName || getSavedPlayerName() || '').trim();
             if (!cleanName) return Promise.resolve(false);
             const cleanRating = Math.max(MIN_BATTLE_RATING, Math.round(Number(ratingVal) || DEFAULT_BATTLE_RATING));
@@ -12557,6 +12560,8 @@
                 const merged = deduplicateRanksByPlayerName([...getCachedRanks(scope), newEntry], getLeaderboardLimit(scope));
                 setCachedRanks(merged, scope);
             });
+
+            if (DISABLE_SERVER_WRITES) return Promise.resolve(false);
 
             // 서버의 ranks/{accountKey} 및 ranks_country/{country}/{accountKey}에
             // 기존 점수보다 높을 때만 덮어쓰기 (유저당 단 1개의 최고 점수만 존재)
@@ -13863,7 +13868,7 @@
                 botUpdates[cur.botKey] = entry;
 
                 // 실전을 치른 봇의 8인 세계/국가별 랭킹 보드 반영 (SHOW_BOTS_IN_BATTLE_RANKING 토글에 따름)
-                if (SHOW_BOTS_IN_BATTLE_RANKING && battleRole === 'host' && typeof db !== 'undefined' && db) {
+                if (!DISABLE_SERVER_WRITES && SHOW_BOTS_IN_BATTLE_RANKING && battleRole === 'host' && typeof db !== 'undefined' && db) {
                     const rankEntryKey = 'bot_' + idx;
                     const rankPayload = {
                         name: cur.bareName.slice(0, 12),
@@ -13884,7 +13889,7 @@
             });
 
             persistSharedBotStatsLocal();
-            if (battleRole === 'host' && typeof battleRef !== 'undefined' && battleRef && Object.keys(botUpdates).length > 0) {
+            if (!DISABLE_SERVER_WRITES && battleRole === 'host' && typeof battleRef !== 'undefined' && battleRef && Object.keys(botUpdates).length > 0) {
                 try {
                     battleRef.child(SHARED_BOT_FIREBASE_ROOM_KEY).update(botUpdates).catch(() => {});
                 } catch (e) {}
@@ -14352,6 +14357,11 @@
             const candidateHostId = genBattlePlayerId();
             const attempt = quickMatchAttempt;
 
+            if (DISABLE_SERVER_WRITES) {
+                hostPublicQuickMatchRoom(candidateCode, candidateHostId, nickname);
+                return;
+            }
+
             queueRef.transaction(current => {
                 // 현재 대기 중인 유효한 공개 방이 있는가? (생성 후 30초 이내, 대기 상태, 인원 8명 미만)
                 if (current && current.roomId && current.status === 'waiting') {
@@ -14617,33 +14627,35 @@
                 maxPlayers: MAX_BATTLE_PLAYERS,
                 players: battlePlayers,
                 status: 'waiting',
-                isPublic: true,
-                isPublicWaiting: true,
-                joinLocked: false,
+                isPublic: !DISABLE_SERVER_WRITES,
+                isPublicWaiting: !DISABLE_SERVER_WRITES,
+                joinLocked: DISABLE_SERVER_WRITES,
                 league: myLeague,
                 createdAt: now,
                 quickMatchDeadline: deadline
             }).then(() => {
                 if (attempt !== quickMatchAttempt) return battleRef.child(code).remove();
                 registerBattleDisconnectHandler(code, playerId, 'host');
-                // 호스트 대기방을 해당 리그 큐(activeQueueKey)에 등록
-                battleRef.child(activeQueueKey).transaction(curr => {
-                    if (!curr || !curr.roomId || curr.status !== 'waiting' || (now - (curr.createdAt || 0) >= 30000)) {
-                        return {
-                            roomId: code,
-                            hostId: playerId,
-                            league: myLeague,
-                            createdAt: now,
-                            count: 1,
-                            status: 'waiting'
-                        };
-                    }
-                    if (curr.roomId === code) return curr;
-                    return curr;
-                });
-                try {
-                    battleRef.child(activeQueueKey).onDisconnect().remove();
-                } catch (e) {}
+                if (!DISABLE_SERVER_WRITES) {
+                    // 호스트 대기방을 해당 리그 큐(activeQueueKey)에 등록
+                    battleRef.child(activeQueueKey).transaction(curr => {
+                        if (!curr || !curr.roomId || curr.status !== 'waiting' || (now - (curr.createdAt || 0) >= 30000)) {
+                            return {
+                                roomId: code,
+                                hostId: playerId,
+                                league: myLeague,
+                                createdAt: now,
+                                count: 1,
+                                status: 'waiting'
+                            };
+                        }
+                        if (curr.roomId === code) return curr;
+                        return curr;
+                    });
+                    try {
+                        battleRef.child(activeQueueKey).onDisconnect().remove();
+                    } catch (e) {}
+                }
                 listenBattleRoom(code);
             }).catch(() => {
                 if (attempt === quickMatchAttempt) cancelBattleAfterMatchError();
