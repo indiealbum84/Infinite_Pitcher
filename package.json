@@ -5,7 +5,11 @@
   "private": true,
   "scripts": {
     "prepare:www": "node scripts/prepare-www.js",
+    "prepare:dev": "node scripts/prepare-www.js --env=dev",
+    "prepare:release": "node scripts/prepare-www.js --env=release",
     "cap:sync": "node scripts/prepare-www.js && npx cap sync android",
+    "cap:sync:dev": "node scripts/prepare-www.js --env=dev && npx cap sync android",
+    "cap:sync:release": "node scripts/prepare-www.js --env=release && npx cap sync android",
     "cap:open:android": "npx cap open android",
     "generate:flags": "node scripts/generate-country-flags.js"
   },

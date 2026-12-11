@@ -3955,6 +3955,7 @@
             </div>
         </div>
         <div id="title-scenery" aria-hidden="true"><div class="title-baseball"></div></div>
+        <script src="./app-config.js?v=1"></script>
         <script src="./pitcher-art.js?v=motion-builds-v3"></script>
         <script>
             let titlePitcher = getSavedPitcher();
@@ -7203,9 +7204,15 @@
         const scoreEl = document.getElementById('score');
         const finalScoreEl = document.getElementById('final-score-val');
 
+        const APP_CFG = window.APP_CONFIG || {};
+        const IS_RELEASE_BUILD = APP_CFG.env === 'release';
+        const UNLOCK_ALL_PITCHERS = typeof APP_CFG.unlockAllPitchers === 'boolean' ? APP_CFG.unlockAllPitchers : true;
+
         // 8인 배틀 랭킹(TOP 1000)에 봇 점수 노출 여부
-        // (현재 테스트 단계: false로 숨김 → 출시 직후 초반: true로 켜서 랭킹 활성화 → 실제 유저 충분히 확보 후: 다시 false로 변경)
-        const SHOW_BOTS_IN_BATTLE_RANKING = false;
+        // (app-config.dev.js: false / app-config.release.js: true → 안정기: false로 변경)
+        const SHOW_BOTS_IN_BATTLE_RANKING = typeof APP_CFG.showBotsInBattleRanking === 'boolean'
+            ? APP_CFG.showBotsInBattleRanking
+            : false;
 
         function startSoloPractice() {
             if (gameState !== 'INTRO') return;
@@ -9646,6 +9653,8 @@
                 window.purchaseInfinitePitcherRemoveAds(completeRemoveAdsPurchase, () => {});
                 return;
             }
+
+            if (APP_CFG.allowWebTestPurchase === false) return;
 
             // 웹/프리뷰에서 사용하는 구매 확인
             updateRemoveAdsPriceUI();
@@ -12813,7 +12822,9 @@
          */
         const battleRef = db.ref('battles');
         const MAX_BATTLE_PLAYERS = 8;
-        const QUICK_MATCH_WAIT_SECONDS = 3; // 임시 3초 (정식 출시 시 20초로 원상복귀)
+        const QUICK_MATCH_WAIT_SECONDS = Number(APP_CFG.quickMatchWaitSeconds) > 0
+            ? Number(APP_CFG.quickMatchWaitSeconds)
+            : 3;
         const ROOM_AUTO_CLOSE_SECONDS = 5;
 
         // 2개 리그 분리 매칭 큐 (Firebase 보안 규칙 $roomId.length === 4 충족: 4글자)
