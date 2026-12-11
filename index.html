@@ -13113,6 +13113,9 @@
         ];
 
         function getUnlockedSkins() {
+            if (window.APP_CONFIG && window.APP_CONFIG.unlockAllSkins === true) {
+                return SKINS_CATALOG.map(skin => skin.id);
+            }
             try {
                 const raw = localStorage.getItem(UNLOCKED_SKINS_KEY);
                 const list = raw ? JSON.parse(raw) : ['classic'];
