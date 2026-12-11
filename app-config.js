@@ -1,10 +1,10 @@
 window.APP_CONFIG = {
-    env: 'dev',
-    quickMatchWaitSeconds: 3,
-    unlockAllPitchers: true,
+    env: 'release',
+    quickMatchWaitSeconds: 20,
+    unlockAllPitchers: false,
     unlockAllSkins: false,
-    showBotsInBattleRanking: false,
+    showBotsInBattleRanking: true,
     activeStandardBots: 100,
     activeMasterBots: 50,
-    allowWebTestPurchase: true
+    allowWebTestPurchase: false
 };
