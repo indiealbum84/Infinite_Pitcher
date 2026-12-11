@@ -3824,7 +3824,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=centered-popup-close">
+    <link rel="stylesheet" href="./game-art.css?v=pitcher-card-mound">
 
 </head>
 
@@ -5997,7 +5997,7 @@
 
         const PITCHER_UNLOCK_INFO = {
             '7': {
-                short: { ko: '🔒 8인 배틀 500판', en: '🔒 500 Battles', ja: '🔒 バトル500戦', 'zh-TW': '🔒 對戰500場', es: '🔒 500 Batallas' },
+                short: { ko: '8인 배틀\n500판', en: 'World 8P\n500 Battles', ja: '8人バトル\n500戦', 'zh-TW': '8人對戰\n500場', es: 'Batalla 8P\n500 partidas' },
                 full: { ko: '세계 8인 배틀 500판 달성 시 해제', en: 'Play 500 World 8P Battles to unlock', ja: '世界8人バトル500戦達成で解放', 'zh-TW': '世界8人對戰累計500場解鎖', es: 'Juega 500 Batallas 8P para desbloquear' }
             },
             '8': {
@@ -6005,7 +6005,7 @@
                 full: { ko: '나홀로 특훈 100점 달성 시 해제', en: 'Reach 100 pts in Solo Training to unlock', ja: 'ひとり特訓100点達成で解放', 'zh-TW': '單人特訓達到100分解鎖', es: 'Alcanza 100 pts en Entrenar Solo para desbloquear' }
             },
             comingSoon: {
-                short: { ko: '🔒 추후 공개', en: '🔒 Coming Soon', ja: '🔒 近日公開', 'zh-TW': '🔒 敬請期待', es: '🔒 Próximamente' },
+                short: { ko: '추후 공개', en: 'Coming Soon', ja: '近日公開', 'zh-TW': '敬請期待', es: 'Próximamente' },
                 full: { ko: '추후 공개 예정인 캐릭터입니다.', en: 'This pitcher will be revealed in a future update.', ja: '今後のアップデートで公開予定です。', 'zh-TW': '此角色將於日後更新公開。', es: 'Este personaje se revelará próximamente.' }
             }
         };
@@ -6029,7 +6029,7 @@
         const PITCHER_CARD_STORIES = {
             '1': { ko: ['첫 불이 켜지는 구장', '연습벌레 투수'], en: ['First Light at the Ballpark', 'Tireless pitcher'], ja: ['朝一番の球場', '練習の虫'], 'zh-TW': ['球場的第一道晨光', '練習狂投手'], es: ['Primeras luces del estadio', 'Lanzador incansable'] },
             '2': { ko: ['트랙 위에 남은 열기', '육상 투척 출신 · 투수'], en: ['After the Last Lap', 'Former track and field thrower · Pitcher'], ja: ['トラックに残る熱', '元陸上投てき選手・投手'], 'zh-TW': ['跑道上的餘熱', '前田徑投擲選手・投手'], es: ['Después de la última vuelta', 'Exlanzadora de atletismo · Pitcher'] },
-            '3': { ko: ['더그아웃의 사인', '대학 야구 감독 · 투수'], en: ['Signals from the Dugout', 'College coach · Pitcher'], ja: ['ベンチからのサイン', '大学野球監督・投手'], 'zh-TW': ['休息區的暗號', '大學棒球教練・投手'], es: ['Señales desde el banquillo', 'Entrenador universitario · Lanzador'] },
+            '3': { ko: ['더그아웃의 시선', '대학 야구 감독 · 투수'], en: ['Watching from the Dugout', 'College coach · Pitcher'], ja: ['ベンチから見守る', '大学野球監督・投手'], 'zh-TW': ['從休息區觀戰', '大學棒球教練・投手'], es: ['Desde el banquillo', 'Entrenador universitario · Lanzador'] },
             '4': { ko: ['비 내리는 클럽하우스', '소프트볼 스타 · 투수'], en: ['Rain at the Clubhouse', 'Softball star · Pitcher'], ja: ['雨のクラブハウス', 'ソフトボールのスター・投手'], 'zh-TW': ['雨中的球隊會館', '壘球明星・投手'], es: ['Lluvia en la sede del club', 'Estrella de sóftbol · Lanzadora'] },
             '5': { ko: ['한 세트 더', '재기를 준비하는 투수'], en: ['One More Set', 'Pitcher on the comeback trail'], ja: ['もう一セット', '再起を目指す投手'], 'zh-TW': ['再做一組', '準備東山再起的投手'], es: ['Una serie más', 'Lanzador rumbo al regreso'] },
             '6': { ko: ['형과 만든 과녁', '유망주 투수'], en: ['A Target Built with Big Brother', 'Young pitching prospect'], ja: ['兄と作った的', '期待の若手投手'], 'zh-TW': ['和哥哥做的練習靶', '新秀投手'], es: ['Una diana hecha con su hermano', 'Joven promesa del montículo'] },
@@ -6038,7 +6038,13 @@
         };
 
         function pitcherCardArt(id) {
-            const version = id === '3' ? '?v=dugout-coach' : id === '2' || id === '4' ? '?v=card-details-v2' : '';
+            const versions = {
+                '1': 'on-the-mound',
+                '2': 'card-details-v2',
+                '3': 'dugout-watch',
+                '4': 'card-details-v2'
+            };
+            const version = versions[id] ? `?v=${versions[id]}` : '';
             return `./images/pitcher-cards/${id === '8' ? 'ariana' : id}.webp${version}`;
         }
 
@@ -6125,7 +6131,9 @@
             equip.textContent = copy.equip;
             equip.hidden = viewing;
             document.getElementById('pitcher-unlock-confirm-btn').textContent = copy.confirm;
-            document.getElementById('pitcher-card-front').style.setProperty('--pitcher-card-art', `url('${pitcherCardArt(id)}')`);
+            const cardFront = document.getElementById('pitcher-card-front');
+            cardFront.dataset.pitcherId = id;
+            cardFront.style.setProperty('--pitcher-card-art', `url('${pitcherCardArt(id)}')`);
             document.getElementById('pitcher-card-portrait').src = getPitcherArtUrl(id, 'portrait');
             modal.querySelectorAll('.pitcher-card-character-name').forEach(element => { element.textContent = name.toUpperCase(); });
             document.getElementById('pitcher-card-subtitle').textContent = subtitle;
@@ -6243,11 +6251,13 @@
                 <div class="title-pitcher-locked-slice" aria-hidden="true" style="${sliceStyle}">
                     <img class="title-pitcher-locked-art" src="./images/showa-pitcher-picker.webp" width="1600" height="534" alt="" draggable="false">
                 </div>` : '';
-                const lockBadge = !unlocked ? `<span class="title-pitcher-lock-badge">${getPitcherLockCopy(id, 'short')}</span>` : '';
+                const badgeStyle = !PITCHER_UNLOCK_INFO[id] ? ' coming-soon' : id === '7' ? ' battle-unlock' : '';
+                const lockBadge = !unlocked ? `<span class="title-pitcher-lock-badge${badgeStyle}">${getPitcherLockCopy(id, 'short')}</span>` : '';
+                const label = unlocked ? name : `${name} · ${getPitcherLockCopy(id, 'full')}`;
                 const cardCopy = PITCHER_CARD_COPY[currentLang] || PITCHER_CARD_COPY.en;
                 const cardButton = unlocked ? `<button type="button" class="title-pitcher-card-button" data-card-id="${id}" style="${sliceStyle}" aria-label="${escapeBattleText(cardCopy.title(name))}" onclick="showPitcherUnlockModal('${id}', true)">${cardCopy.view}</button>` : '';
                 return `${lockedSlice}
-                <button type="button" class="title-pitcher-choice${unlocked ? '' : ' locked'}" data-pitcher-id="${id}" aria-label="${name}"
+                <button type="button" class="title-pitcher-choice${unlocked ? '' : ' locked'}" data-pitcher-id="${id}" aria-label="${escapeBattleText(label)}"
                     ${unlocked ? '' : 'disabled aria-disabled="true"'}
                     style="${sliceStyle}"
                     aria-pressed="${selected}" ${unlocked ? `onclick="selectTitlePitcher('${id}')"` : ''}>
@@ -6264,7 +6274,9 @@
             `).join('');
             showComicPopup(modal.id, '[aria-pressed="true"]');
             requestAnimationFrame(() => {
-                grid.querySelectorAll('.title-pitcher-lock-badge').forEach(el => fitBoxText(el, 14, false));
+                grid.querySelectorAll('.title-pitcher-lock-badge').forEach(el => {
+                    fitBoxText(el, el.matches('.coming-soon, .battle-unlock') ? 20 : 14, false);
+                });
             });
         }
 

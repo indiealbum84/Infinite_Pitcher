@@ -2802,6 +2802,46 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     font: 800 20px/1.15 var(--font-game);
     white-space: nowrap;
 }
+.title-pitcher-lock-badge:is(.coming-soon, .battle-unlock) {
+    /* Follow the center of the slanted panel at the patch's height. */
+    inset-block: 15% auto;
+    inset-inline-start: calc((var(--top-left) + var(--top-right)) * .425 + (var(--bottom-left) + var(--bottom-right)) * .075);
+    transform: translate(-50%, -50%) rotate(-16deg);
+    isolation: isolate;
+    width: 174px;
+    padding: 12px 13px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: #240f12;
+    font-size: 33px;
+    font-weight: 900;
+    line-height: 1;
+    filter: drop-shadow(2px 4px 0 #171a20);
+}
+.title-pitcher-lock-badge.battle-unlock {
+    padding: 9px 10px;
+    color: var(--showa-ink);
+    font-size: 29px;
+    white-space: pre-line;
+}
+.title-pitcher-lock-badge.battle-unlock::before {
+    content: '';
+    position: absolute;
+    inset: 2px 0;
+    z-index: -1;
+    clip-path: polygon(3% 8%, 100% 0, 96% 93%, 0 100%);
+    background: var(--showa-print) 0 0 / 7px 7px, var(--showa-gold);
+}
+.title-pitcher-lock-badge.coming-soon::before {
+    content: '';
+    position: absolute;
+    inset: 2px 0;
+    z-index: -1;
+    clip-path: polygon(0 47%, 10% 29%, 7% 17%, 28% 16%, 43% 5%, 64% 12%, 80% 4%, 97% 16%, 94% 32%, 100% 51%, 95% 74%, 79% 84%, 64% 89%, 47% 96%, 29% 89%, 9% 90%, 12% 76%, 2% 66%);
+    background: var(--showa-print) 0 0 / 7px 7px, #ff5342;
+}
 #pitcher-unlock-modal [hidden] {
     display: none !important;
 }
@@ -2912,6 +2952,14 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
 .pitcher-card-front {
     justify-content: flex-end;
     background: #263e31 var(--pitcher-card-art, none) center / cover;
+}
+.pitcher-card-front[data-pitcher-id="3"] {
+    background-position: 32% 35%;
+    background-size: 137% auto;
+}
+.pitcher-card-front[data-pitcher-id="7"] {
+    background-position: center 76%;
+    background-size: 112% auto;
 }
 .pitcher-card-front::after {
     content: '';
