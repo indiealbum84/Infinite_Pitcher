@@ -9393,10 +9393,10 @@
             hideComicPopup('play-gate-screen');
         }
 
-        // Capacitor AdMob 리워드 광고 연동 (현재 Google 공식 테스트 ID — 출시 전 본인 광고 단위 ID로 교체)
-        const ADMOB_TESTING_MODE = true;
-        const ADMOB_REWARDED_ID_ANDROID = 'ca-app-pub-3940256099942544/5224354917';
-        const ADMOB_REWARDED_ID_IOS = 'ca-app-pub-3940256099942544/1712485313';
+        // Capacitor AdMob 리워드 광고 연동 (APP_CONFIG.adMobTestingMode 및 광고 단위 ID 참조)
+        const ADMOB_TESTING_MODE = typeof APP_CFG.adMobTestingMode === 'boolean' ? APP_CFG.adMobTestingMode : true;
+        const ADMOB_REWARDED_ID_ANDROID = APP_CFG.adMobRewardedIdAndroid || 'ca-app-pub-3940256099942544/5224354917';
+        const ADMOB_REWARDED_ID_IOS = APP_CFG.adMobRewardedIdIos || 'ca-app-pub-3940256099942544/1712485313';
         let adMobInitialized = false;
         let adMobRewardedReady = false;
 
