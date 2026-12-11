@@ -3824,7 +3824,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=aligned-pitcher-offers">
+    <link rel="stylesheet" href="./game-art.css?v=static-pitcher-unlock-status">
 
 </head>
 
@@ -4053,7 +4053,7 @@
             })();
         </script>
 
-        <div id="title-pitcher-modal" class="screen comic-popup-layer hidden" onclick="handleTitlePitcherPickerClick(event)">
+        <div id="title-pitcher-modal" class="screen comic-popup-layer hidden" onclick="if (event.target === this) closeTitlePitcherPicker()">
             <section class="comic-popup" role="dialog" aria-modal="true" aria-labelledby="title-pitcher-heading">
                 <header class="comic-popup-head">
                     <h3 id="title-pitcher-heading">캐릭터 선택</h3>
@@ -6012,13 +6012,7 @@
         const PITCHER_PURCHASE_PREVIEW_ENABLED = false;
         const PITCHER_PURCHASE_IDS = new Set(['3', '6']);
         const PITCHER_PURCHASE_PRICE = '$1.99';
-        const PITCHER_PURCHASE_COPY = {
-            ko: { buy: '구매', pending: '선수 카드 구매는 준비 중이에요.' },
-            en: { buy: 'Buy', pending: 'Player card purchases are coming soon.' },
-            ja: { buy: '購入', pending: '選手カードの購入は準備中です。' },
-            'zh-TW': { buy: '購買', pending: '球員卡購買功能準備中。' },
-            es: { buy: 'Comprar', pending: 'La compra de cartas estará disponible próximamente.' }
-        };
+        const PITCHER_PURCHASE_CAPTION = { ko: '구매', en: 'Buy', ja: '購入', 'zh-TW': '購買', es: 'Comprar' };
 
         const PITCHER_UNLOCK_MODAL_COPY = {
             ko: { equip: '바로 장착', confirm: '확인' },
@@ -6246,7 +6240,7 @@
             const confirmBtn = document.getElementById('title-pitcher-confirm-btn');
             if (confirmBtn) confirmBtn.textContent = copy.confirm;
             const grid = document.getElementById('title-pitcher-grid');
-            const purchaseCopy = PITCHER_PURCHASE_COPY[currentLang] || PITCHER_PURCHASE_COPY.en;
+            const purchaseCaption = PITCHER_PURCHASE_CAPTION[currentLang] || PITCHER_PURCHASE_CAPTION.en;
             // Seam positions of the picker artwork in each 855 px window.
             const strips = [
                 { ids: ['1', '7', '3', '4'], top: [0, 254, 454, 655, 855], bottom: [0, 148, 347, 548, 749] },
@@ -6258,19 +6252,18 @@
                 const unlocked = isPitcherUnlocked(id);
                 const selected = unlocked && titlePitcher === id;
                 const offeredForPurchase = PITCHER_PURCHASE_PREVIEW_ENABLED && !unlocked && PITCHER_PURCHASE_IDS.has(id);
-                const hasStatusButton = !unlocked && (offeredForPurchase || Boolean(PITCHER_UNLOCK_INFO[id]));
+                const showStatus = !unlocked && (offeredForPurchase || Boolean(PITCHER_UNLOCK_INFO[id]));
                 const sliceStyle = `--top-left:${percent(top[slot])};--top-right:${percent(top[slot + 1])};--bottom-left:${percent(bottom[slot])};--bottom-right:${percent(bottom[slot + 1])}`;
                 const lockedSlice = !unlocked ? `
                 <div class="title-pitcher-locked-slice" aria-hidden="true" style="${sliceStyle}">
                     <img class="title-pitcher-locked-art" src="./images/showa-pitcher-picker.webp" width="1600" height="534" alt="" draggable="false">
                 </div>` : '';
-                const condition = offeredForPurchase ? purchaseCopy.pending : !unlocked ? getPitcherLockCopy(id, 'full') : '';
-                const lockBadge = !unlocked && !hasStatusButton ? `<span class="title-pitcher-lock-badge coming-soon">${getPitcherLockCopy(id, 'short')}</span>` : '';
+                const condition = offeredForPurchase ? `${PITCHER_PURCHASE_PRICE} ${purchaseCaption}` : !unlocked ? getPitcherLockCopy(id, 'full') : '';
+                const lockBadge = !unlocked && !showStatus ? `<span class="title-pitcher-lock-badge coming-soon">${getPitcherLockCopy(id, 'short')}</span>` : '';
                 const label = condition ? `${name} · ${condition}` : name;
-                const statusCaption = offeredForPurchase ? purchaseCopy.buy : getPitcherLockCopy(id, 'short');
-                const statusLabel = offeredForPurchase ? `${name} · ${PITCHER_PURCHASE_PRICE} · ${condition}` : label;
+                const statusCaption = offeredForPurchase ? purchaseCaption : getPitcherLockCopy(id, 'short');
                 const price = offeredForPurchase ? `<span class="title-pitcher-purchase-price" aria-hidden="true">${PITCHER_PURCHASE_PRICE}</span>` : '';
-                const statusButton = hasStatusButton ? `<button type="button" class="title-pitcher-lock-button${offeredForPurchase ? ' title-pitcher-purchase-button' : ''}" style="${sliceStyle}" aria-label="${escapeBattleText(statusLabel)}" data-unlock-condition="${escapeBattleText(condition)}" aria-expanded="false" aria-controls="title-pitcher-unlock-tooltip">${price}<span class="title-pitcher-status-caption" aria-hidden="true">${escapeBattleText(statusCaption)}</span></button>` : '';
+                const status = showStatus ? `<span class="title-pitcher-lock-status${offeredForPurchase ? ' title-pitcher-purchase-status' : ''}" style="${sliceStyle}" aria-hidden="true">${price}<span class="title-pitcher-status-caption">${escapeBattleText(statusCaption)}</span></span>` : '';
                 const cardCopy = PITCHER_CARD_COPY[currentLang] || PITCHER_CARD_COPY.en;
                 const cardButton = unlocked ? `<button type="button" class="title-pitcher-card-button" data-card-id="${id}" style="${sliceStyle}" aria-label="${escapeBattleText(cardCopy.title(name))}" title="${escapeBattleText(cardCopy.view)}" onclick="showPitcherUnlockModal('${id}', true)"></button>` : '';
                 return `${lockedSlice}
@@ -6280,7 +6273,7 @@
                     aria-pressed="${selected}" ${unlocked ? `onclick="selectTitlePitcher('${id}')"` : ''}>
                     ${selected ? '<span class="title-pitcher-selected" aria-hidden="true">✓</span>' : lockBadge}
                     <span class="title-pitcher-name">${name}</span>
-                </button>${statusButton}${cardButton}
+                </button>${status}${cardButton}
             `;
             };
             grid.innerHTML = strips.map(({ ids, top, bottom }) => `
@@ -6288,7 +6281,7 @@
                     <img src="./images/showa-pitcher-picker.webp" width="1600" height="534" alt="" draggable="false">
                     ${ids.map((id, slot) => card(id, slot, top, bottom)).join('')}
                 </div>
-            `).join('') + '<div class="title-pitcher-unlock-tooltip" id="title-pitcher-unlock-tooltip" role="tooltip" hidden></div>';
+            `).join('');
             showComicPopup(modal.id, '[aria-pressed="true"]');
             requestAnimationFrame(() => {
                 grid.querySelectorAll('.title-pitcher-lock-badge, .title-pitcher-status-caption').forEach(el => {
@@ -6298,35 +6291,7 @@
         }
 
         function closeTitlePitcherPicker() {
-            closeTitlePitcherTooltip();
             hideComicPopup('title-pitcher-modal');
-        }
-
-        function closeTitlePitcherTooltip() {
-            const button = document.querySelector('.title-pitcher-lock-button[aria-expanded="true"]');
-            if (!button) return false;
-            button.setAttribute('aria-expanded', 'false');
-            document.getElementById('title-pitcher-unlock-tooltip').hidden = true;
-            return true;
-        }
-
-        function handleTitlePitcherPickerClick(event) {
-            const button = event.target.closest('.title-pitcher-lock-button');
-            if (event.target.closest('#title-pitcher-unlock-tooltip')) return;
-            const wasOpen = button?.getAttribute('aria-expanded') === 'true';
-            closeTitlePitcherTooltip();
-            if (event.target === event.currentTarget) closeTitlePitcherPicker();
-            if (!button || wasOpen) return;
-
-            const tooltip = document.getElementById('title-pitcher-unlock-tooltip');
-            const strip = button.closest('.title-pitcher-strip');
-            const anchor = strip.offsetLeft + button.offsetLeft;
-            tooltip.textContent = button.dataset.unlockCondition;
-            tooltip.style.setProperty('--unlock-tooltip-anchor', `${anchor}px`);
-            tooltip.style.top = `${strip.offsetTop + button.offsetTop + button.offsetHeight + 16}px`;
-            tooltip.hidden = false;
-            tooltip.style.setProperty('--unlock-tooltip-arrow', `${anchor - tooltip.offsetLeft}px`);
-            button.setAttribute('aria-expanded', 'true');
         }
 
         function selectTitlePitcher(id) {
@@ -6378,7 +6343,6 @@
             if (event.key === 'Escape') {
                 event.preventDefault();
                 event.stopPropagation();
-                if (event.currentTarget.id === 'title-pitcher-modal' && closeTitlePitcherTooltip()) return;
                 onClose();
             } else if (event.key === 'Tab') {
                 const focusable = Array.from(event.currentTarget.querySelectorAll('button:not(:disabled), input:not(:disabled), a[href], [tabindex="0"]'))
