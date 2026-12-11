@@ -2569,12 +2569,12 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     color: var(--showa-red);
 }
 .battle-league-heading button {
+    position: relative;
     width: 36px;
     height: 36px;
     background: var(--showa-gold);
     color: var(--showa-ink);
     border: 2px solid;
-    font: 700 23px/1 system-ui, sans-serif;
     cursor: pointer;
 }
 #battle-league-description { margin: 11px 0; }
@@ -2671,7 +2671,7 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
 .comic-popup .comic-popup-close,
 #intro-ranking-modal #intro-ranking-close-x.comic-popup-close,
 #game-over-screen #result-leaderboard-close.comic-popup-close {
-    position: static;
+    position: relative;
     display: grid;
     place-items: center;
     flex: none;
@@ -2683,8 +2683,22 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     color: var(--showa-ink);
     background: var(--showa-gold);
     box-shadow: calc(2 * var(--popup-unit)) calc(2 * var(--popup-unit)) 0 var(--showa-ink);
-    font: 800 calc(24 * var(--popup-unit))/1 system-ui, sans-serif;
     cursor: pointer;
+}
+.comic-popup-close::before,
+.comic-popup-close::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(18 * var(--popup-unit, 1px));
+    height: calc(3.5 * var(--popup-unit, 1px));
+    border-radius: calc(.75 * var(--popup-unit, 1px));
+    background: currentColor;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+.comic-popup-close::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
 }
 .comic-popup-body {
     flex: 1 1 auto;

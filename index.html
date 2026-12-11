@@ -3824,7 +3824,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=pitcher-card-layout">
+    <link rel="stylesheet" href="./game-art.css?v=centered-popup-close">
 
 </head>
 
@@ -4057,7 +4057,7 @@
             <section class="comic-popup" role="dialog" aria-modal="true" aria-labelledby="title-pitcher-heading">
                 <header class="comic-popup-head">
                     <h3 id="title-pitcher-heading">캐릭터 선택</h3>
-                    <button type="button" class="comic-popup-close" onclick="closeTitlePitcherPicker()" aria-label="닫기">×</button>
+                    <button type="button" class="comic-popup-close" onclick="closeTitlePitcherPicker()" aria-label="닫기"></button>
                 </header>
                 <div class="comic-popup-body" id="title-pitcher-grid"></div>
                 <footer class="comic-popup-actions">
@@ -4090,7 +4090,7 @@
                                 </span>
                             </span>
                         </button>
-                        <button type="button" class="comic-popup-close" onclick="closePitcherUnlockModal()" aria-label="닫기">×</button>
+                        <button type="button" class="comic-popup-close" onclick="closePitcherUnlockModal()" aria-label="닫기"></button>
                     </div>
                     <p class="pitcher-card-hint" id="pitcher-card-hint" aria-live="polite"></p>
                 </div>
@@ -4106,7 +4106,7 @@
             <div class="settings-modal-inner comic-popup" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" tabindex="-1">
                 <header class="comic-popup-head">
                     <h3 id="settings-modal-title" class="settings-modal-title">⚙️ 설정</h3>
-                    <button type="button" class="comic-popup-close" onclick="closeSettingsModal()" aria-label="Close">×</button>
+                    <button type="button" class="comic-popup-close" onclick="closeSettingsModal()" aria-label="Close"></button>
                 </header>
                 <div class="comic-popup-body" tabindex="0">
                     <!-- 1. 언어 설정 (현재 언어 + 토글 드롭다운) -->
@@ -4185,7 +4185,7 @@
             <div class="skin-modal-inner comic-popup" role="dialog" aria-modal="true" aria-labelledby="skin-modal-title" tabindex="-1">
                 <header class="comic-popup-head">
                     <h3 id="skin-modal-title" class="settings-modal-title">🏆 컬렉션</h3>
-                    <button type="button" class="comic-popup-close" onclick="closeSkinModal()" aria-label="Close">×</button>
+                    <button type="button" class="comic-popup-close" onclick="closeSkinModal()" aria-label="Close"></button>
                 </header>
                 <div class="comic-popup-body" tabindex="0">
                     <div id="skin-featured" class="skin-featured"></div>
@@ -4200,7 +4200,7 @@
             <div class="settings-modal-inner comic-popup" role="dialog" aria-modal="true" aria-labelledby="special-guide-title" tabindex="-1">
                 <header class="comic-popup-head">
                     <h3 id="special-guide-title" class="settings-modal-title">⚾ 특수볼 가이드</h3>
-                    <button type="button" class="comic-popup-close" onclick="closeSpecialGuideModal()" aria-label="Close">×</button>
+                    <button type="button" class="comic-popup-close" onclick="closeSpecialGuideModal()" aria-label="Close"></button>
                 </header>
                 <div class="comic-popup-body" tabindex="0">
                     <div class="special-guide-list">
@@ -4246,7 +4246,7 @@
             <section class="modal-inner comic-popup comic-popup-rank" role="dialog" aria-modal="true" aria-labelledby="intro-ranking-title" tabindex="-1">
                 <header class="comic-popup-head">
                     <h3 id="intro-ranking-title">랭킹</h3>
-                    <button type="button" class="comic-popup-close" id="intro-ranking-close-x" onclick="toggleIntroRanking()" aria-label="Close">×</button>
+                    <button type="button" class="comic-popup-close" id="intro-ranking-close-x" onclick="toggleIntroRanking()" aria-label="Close"></button>
                 </header>
                 <div class="comic-rank-nav">
                     <div class="comic-rank-tabs comic-rank-modes">
@@ -4268,7 +4268,7 @@
             <section class="comic-popup" role="dialog" aria-modal="true" aria-labelledby="play-gate-title" tabindex="-1">
                 <header class="comic-popup-head">
                     <h2 id="play-gate-title">플레이·구매 정보</h2>
-                    <button type="button" class="comic-popup-close" onclick="closePlayGateModal()" aria-label="Close">×</button>
+                    <button type="button" class="comic-popup-close" onclick="closePlayGateModal()" aria-label="Close"></button>
                 </header>
                 <div class="comic-popup-body play-gate-body" tabindex="0">
                     <div id="play-gate-status"></div>
@@ -4363,7 +4363,7 @@
                 <section id="leaderboard-modal" class="comic-popup comic-popup-rank" role="dialog" aria-modal="true" aria-labelledby="result-leaderboard-title" tabindex="-1">
                     <header class="comic-popup-head">
                         <h3 id="result-leaderboard-title">랭킹</h3>
-                        <button type="button" class="comic-popup-close" id="result-leaderboard-close" onclick="closeSoloLeaderboard()" aria-label="Close">×</button>
+                        <button type="button" class="comic-popup-close" id="result-leaderboard-close" onclick="closeSoloLeaderboard()" aria-label="Close"></button>
                     </header>
                     <div class="comic-rank-nav">
                         <div class="comic-rank-tabs">
@@ -4538,7 +4538,7 @@
         <dialog id="battle-league-dialog" aria-labelledby="battle-league-title">
             <form method="dialog" class="battle-league-heading">
                 <h2 id="battle-league-title"></h2>
-                <button type="submit" aria-label="닫기">×</button>
+                <button type="submit" class="comic-popup-close" aria-label="닫기"></button>
             </form>
             <p id="battle-league-description"></p>
             <div id="battle-league-rating"></div>
@@ -4549,7 +4549,7 @@
             <form id="friend-join-form">
                 <header class="comic-popup-head">
                     <h2 id="friend-join-title"></h2>
-                    <button type="button" class="comic-popup-close" aria-label="Close">×</button>
+                    <button type="button" class="comic-popup-close" aria-label="Close"></button>
                 </header>
                 <div class="comic-popup-body">
                     <label for="battle-code-input" id="battle-join-label"></label>
@@ -4566,7 +4566,7 @@
             <form method="dialog">
                 <header class="comic-popup-head">
                     <h2 id="friend-help-title"></h2>
-                    <button type="submit" class="comic-popup-close" aria-label="Close">×</button>
+                    <button type="submit" class="comic-popup-close" aria-label="Close"></button>
                 </header>
                 <div class="comic-popup-body">
                     <p id="friend-help-summary" class="friend-help-summary"></p>
@@ -4583,7 +4583,7 @@
             <form method="dialog">
                 <header class="comic-popup-head">
                     <h2 id="game-dialog-title"></h2>
-                    <button type="button" class="comic-popup-close" id="game-dialog-close" aria-label="Close">×</button>
+                    <button type="button" class="comic-popup-close" id="game-dialog-close" aria-label="Close"></button>
                 </header>
                 <div class="comic-popup-body">
                     <div class="comic-purchase-banner" id="game-dialog-offer" hidden>
@@ -6029,7 +6029,7 @@
         const PITCHER_CARD_STORIES = {
             '1': { ko: ['첫 불이 켜지는 구장', '연습벌레 투수'], en: ['First Light at the Ballpark', 'Tireless pitcher'], ja: ['朝一番の球場', '練習の虫'], 'zh-TW': ['球場的第一道晨光', '練習狂投手'], es: ['Primeras luces del estadio', 'Lanzador incansable'] },
             '2': { ko: ['트랙 위에 남은 열기', '육상 투척 출신 · 투수'], en: ['After the Last Lap', 'Former track and field thrower · Pitcher'], ja: ['トラックに残る熱', '元陸上投てき選手・投手'], 'zh-TW': ['跑道上的餘熱', '前田徑投擲選手・投手'], es: ['Después de la última vuelta', 'Exlanzadora de atletismo · Pitcher'] },
-            '3': { ko: ['오래된 미트의 실밥', '대학 야구 감독 · 투수'], en: ['Stitches in an Old Mitt', 'College coach · Pitcher'], ja: ['古いミットの縫い目', '大学野球監督・投手'], 'zh-TW': ['舊手套的縫線', '大學棒球教練・投手'], es: ['Las costuras de un guante', 'Entrenador universitario · Lanzador'] },
+            '3': { ko: ['더그아웃의 사인', '대학 야구 감독 · 투수'], en: ['Signals from the Dugout', 'College coach · Pitcher'], ja: ['ベンチからのサイン', '大学野球監督・投手'], 'zh-TW': ['休息區的暗號', '大學棒球教練・投手'], es: ['Señales desde el banquillo', 'Entrenador universitario · Lanzador'] },
             '4': { ko: ['비 내리는 클럽하우스', '소프트볼 스타 · 투수'], en: ['Rain at the Clubhouse', 'Softball star · Pitcher'], ja: ['雨のクラブハウス', 'ソフトボールのスター・投手'], 'zh-TW': ['雨中的球隊會館', '壘球明星・投手'], es: ['Lluvia en la sede del club', 'Estrella de sóftbol · Lanzadora'] },
             '5': { ko: ['한 세트 더', '재기를 준비하는 투수'], en: ['One More Set', 'Pitcher on the comeback trail'], ja: ['もう一セット', '再起を目指す投手'], 'zh-TW': ['再做一組', '準備東山再起的投手'], es: ['Una serie más', 'Lanzador rumbo al regreso'] },
             '6': { ko: ['형과 만든 과녁', '유망주 투수'], en: ['A Target Built with Big Brother', 'Young pitching prospect'], ja: ['兄と作った的', '期待の若手投手'], 'zh-TW': ['和哥哥做的練習靶', '新秀投手'], es: ['Una diana hecha con su hermano', 'Joven promesa del montículo'] },
@@ -6038,7 +6038,7 @@
         };
 
         function pitcherCardArt(id) {
-            const version = id === '2' || id === '4' ? '?v=card-details-v2' : '';
+            const version = id === '3' ? '?v=dugout-coach' : id === '2' || id === '4' ? '?v=card-details-v2' : '';
             return `./images/pitcher-cards/${id === '8' ? 'ariana' : id}.webp${version}`;
         }
 
