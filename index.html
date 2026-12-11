@@ -3824,7 +3824,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=pitcher-card-series">
+    <link rel="stylesheet" href="./game-art.css?v=pitcher-card-layout">
 
 </head>
 
@@ -4069,27 +4069,29 @@
         <div id="pitcher-unlock-modal" class="screen comic-popup-layer hidden" onclick="if (event.target === this) closePitcherUnlockModal()">
             <section class="comic-popup pitcher-unlock-popup" role="dialog" aria-modal="true" aria-labelledby="pitcher-unlock-heading">
                 <header class="comic-popup-head">
-                    <h3 id="pitcher-unlock-heading">🎉 캐릭터 해제!</h3>
-                    <button type="button" class="comic-popup-close" onclick="closePitcherUnlockModal()" aria-label="닫기">×</button>
+                    <h3 id="pitcher-unlock-heading">선수 카드 획득!</h3>
                 </header>
                 <div class="comic-popup-body pitcher-unlock-body">
-                    <button type="button" class="pitcher-card" id="pitcher-card-flip" onclick="flipPitcherCard()" aria-pressed="false" aria-describedby="pitcher-card-hint">
-                        <span class="pitcher-card-faces">
-                            <span class="pitcher-card-face pitcher-card-front" id="pitcher-card-front">
-                                <span class="pitcher-card-text">
+                    <div class="pitcher-card-frame">
+                        <button type="button" class="pitcher-card" id="pitcher-card-flip" onclick="flipPitcherCard()" aria-pressed="false" aria-describedby="pitcher-card-hint">
+                            <span class="pitcher-card-faces">
+                                <span class="pitcher-card-face pitcher-card-front" id="pitcher-card-front">
+                                    <span class="pitcher-card-text">
+                                        <strong class="pitcher-card-character-name"></strong>
+                                        <span id="pitcher-card-subtitle"></span>
+                                        <span class="pitcher-card-record"><b id="pitcher-card-achievement"></b><time id="pitcher-card-date"></time></span>
+                                    </span>
+                                </span>
+                                <span class="pitcher-card-face pitcher-card-back" id="pitcher-card-back" aria-hidden="true">
+                                    <img id="pitcher-card-portrait" loading="lazy" alt="">
                                     <strong class="pitcher-card-character-name"></strong>
-                                    <span id="pitcher-card-subtitle"></span>
-                                    <span class="pitcher-card-record"><b id="pitcher-card-achievement"></b><time id="pitcher-card-date"></time></span>
+                                    <span id="pitcher-card-role"></span>
+                                    <span class="pitcher-card-bio" id="pitcher-card-bio"></span>
                                 </span>
                             </span>
-                            <span class="pitcher-card-face pitcher-card-back" id="pitcher-card-back" aria-hidden="true">
-                                <img id="pitcher-card-portrait" loading="lazy" alt="">
-                                <strong class="pitcher-card-character-name"></strong>
-                                <span id="pitcher-card-role"></span>
-                                <span class="pitcher-card-bio" id="pitcher-card-bio"></span>
-                            </span>
-                        </span>
-                    </button>
+                        </button>
+                        <button type="button" class="comic-popup-close" onclick="closePitcherUnlockModal()" aria-label="닫기">×</button>
+                    </div>
                     <p class="pitcher-card-hint" id="pitcher-card-hint" aria-live="polite"></p>
                 </div>
                 <footer class="comic-popup-actions">

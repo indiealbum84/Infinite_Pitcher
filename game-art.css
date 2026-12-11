@@ -2788,17 +2788,6 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     font: 800 20px/1.15 var(--font-game);
     white-space: nowrap;
 }
-.pitcher-unlock-popup {
-    width: min(760px, 100%) !important;
-}
-.pitcher-unlock-body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 14px;
-    padding: 24px 28px !important;
-}
 #pitcher-unlock-modal [hidden] {
     display: none !important;
 }
@@ -2822,26 +2811,62 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     z-index: 1200;
     background: #101c24d9 !important;
 }
-[data-card-mode]:not([data-card-mode=""]) .pitcher-unlock-popup {
-    max-height: 94%;
+#pitcher-unlock-modal > .pitcher-unlock-popup {
+    width: min(856px, calc(100% - 80px));
+    max-height: none;
+    overflow: visible;
+    gap: 24px;
     border: 0;
     background: transparent;
     box-shadow: none;
     color: #ffedc4;
 }
-[data-card-mode]:not([data-card-mode=""]) .comic-popup-head {
-    padding: 6px 28px;
+#pitcher-unlock-modal .comic-popup-head {
+    justify-content: center;
+    padding: 0 88px;
     background: transparent;
     border: 0;
 }
-[data-card-mode]:not([data-card-mode=""]) .comic-popup-head h3 {
+#pitcher-unlock-modal .comic-popup-head h3 {
     color: #ffedc4;
+    font-size: 74px;
+    text-align: center;
+    text-shadow: 4px 5px 0 #101c24;
+}
+#pitcher-unlock-modal .pitcher-unlock-body {
+    display: grid;
+    gap: 22px;
+    padding: 0;
+    overflow: visible;
+    text-align: center;
+}
+#pitcher-unlock-modal .comic-popup-actions {
+    gap: 24px;
+    padding: 0;
+    border: 0;
+}
+.pitcher-card-frame {
+    position: relative;
+}
+#pitcher-unlock-modal .comic-popup-close {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: -30px;
+    inset-inline-end: -26px;
+    border-width: 7px;
+    border-radius: 7px;
+    background: var(--showa-print) 0 0 / 10px 10px, var(--showa-gold);
+    box-shadow: 6px 8px 0 var(--showa-ink), inset 0 0 0 3px #ffe9ac;
+    transform: rotate(11deg);
+}
+#pitcher-unlock-modal .comic-popup-close:active {
+    transform: rotate(5deg) scale(.96);
 }
 .pitcher-card {
     position: relative;
     display: block;
     flex: none;
-    width: min(562px, 100%);
+    width: 100%;
     aspect-ratio: 2 / 3;
     padding: 0;
     border: 0;
@@ -2884,16 +2909,16 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
 }
 .pitcher-card-text {
     display: grid;
-    padding: 48px 29px 24px;
+    padding: 78px 41px 33px;
     background: linear-gradient(transparent, #0a19176e 45%, #0a1917ba);
     color: #fff1d3;
     text-align: left;
     text-shadow: 1px 2px 4px #07130f;
-    font: 800 27px/1.2 var(--font-game);
+    font: 800 37px/1.2 var(--font-game);
 }
 .pitcher-card-text > strong,
 .pitcher-card-back > strong {
-    font: 900 66px/1 var(--font-game);
+    font: 900 88px/1 var(--font-game);
     letter-spacing: .06em;
 }
 .pitcher-card-text > strong { color: #ffda88; }
@@ -2906,18 +2931,18 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     margin-top: 12px;
     padding-top: 8px;
     border-top: 2px solid #ccab68;
-    font-size: 24px;
+    font-size: 32px;
 }
 .pitcher-card-record time { color: #f4d79a; }
 .pitcher-card-back {
     justify-content: center;
     align-items: center;
-    gap: 9px;
-    padding: 27px;
+    gap: 16px;
+    padding: 48px;
     transform: rotateY(180deg);
     background: var(--showa-print) 0 0 / 8px 8px, #f1d9a6;
     color: #14362c;
-    font: 800 26px/1.2 var(--font-game);
+    font: 800 36px/1.2 var(--font-game);
 }
 .pitcher-card-back img {
     width: 39%;
@@ -2928,21 +2953,21 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     border-radius: 50%;
 }
 .pitcher-card-bio {
-    margin-top: 11px;
-    padding-top: 15px;
+    margin-top: 16px;
+    padding-top: 24px;
     border-top: 4px double #a58043;
     text-align: start;
-    font-size: 28px;
+    font-size: 38px;
     line-height: 1.45;
     overflow-wrap: anywhere;
     word-break: keep-all;
 }
 .pitcher-card-hint {
-    margin: 2px 0 0;
+    margin: 0;
     color: #f7d68f;
-    font: 800 27px/1.2 var(--font-game);
+    font: 800 32px/1.2 var(--font-game);
 }
-[data-card-mode="earned"] .pitcher-card { animation: pitcher-card-arrive .55s cubic-bezier(.19,.76,.22,1.12) both; }
+[data-card-mode="earned"] .pitcher-card-frame { animation: pitcher-card-arrive .55s cubic-bezier(.19,.76,.22,1.12) both; }
 [data-card-mode="earned"] .pitcher-card-front::after { animation: pitcher-card-shine 1s .23s both; }
 @keyframes pitcher-card-arrive {
     from { opacity: 0; transform: translateY(55px) scale(.82); }
@@ -2950,7 +2975,7 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
 }
 @keyframes pitcher-card-shine { to { transform: translateX(110%); } }
 @media (prefers-reduced-motion: reduce) {
-    [data-card-mode="earned"] .pitcher-card,
+    [data-card-mode="earned"] .pitcher-card-frame,
     [data-card-mode="earned"] .pitcher-card-front::after { animation: none; }
     .pitcher-card-faces { transition: none; }
 }
