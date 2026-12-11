@@ -5240,10 +5240,10 @@
                 fireballUnlockTitle: '🔥 FIREBALL UNLOCK!',
                 playGateRestoreBtn: '購入を復元',
                 rewardAdMsg: '広告視聴後に次のゲームが始まります...',
-                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 個人:無制限(31番前) · 対戦:${battleRem}/${battleMax}回  |  🚫 広告削除 $2.99`,
-                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 無料 個人:${soloRem}/${soloMax} · 対戦:${battleRem}/${battleMax}  |  🚫 広告削除 $2.99`,
-                confirmBuyNoAds: '広告削除・無制限プレイパス ($2.99) を購入しますか？\n(テスト環境では即時適用されます)',
-                alertNoAdsActivated: '👑 広告削除パス($2.99)が適用されました！無制限にプレイできます。',
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 個人:無制限(31番前) · 対戦:${battleRem}/${battleMax}回  |  🚫 広告削除 ${getRemoveAdsPriceText()}`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 無料 個人:${soloRem}/${soloMax} · 対戦:${battleRem}/${battleMax}  |  🚫 広告削除 ${getRemoveAdsPriceText()}`,
+                confirmBuyNoAds: '広告削除・無制限プレイパス ({price}) を購入しますか？\n(テスト環境では即時適用されます)',
+                alertNoAdsActivated: '👑 広告削除パス({price})が適用されました！無制限にプレイできます。',
                 alertRestoreNone: '復元できる購入履歴が見つかりませんでした。',
                 loadingRanks: '読み込み中...',
                 emptyRanks: 'まだ記録がありません',
@@ -5365,10 +5365,10 @@
                 fireballUnlockTitle: '🔥 FIREBALL UNLOCK!',
                 playGateRestoreBtn: 'Restore Purchases',
                 rewardAdMsg: 'Next game starts right after the ad...',
-                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ Solo:Unlimited(<#31) · Battle:${battleRem}/${battleMax}  |  🚫 Remove Ads $2.99`,
-                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ Free Solo:${soloRem}/${soloMax} · Battle:${battleRem}/${battleMax}  |  🚫 Remove Ads $2.99`,
-                confirmBuyNoAds: 'Purchase Remove Ads + Unlimited Play Pass ($2.99)?\n(Activated immediately in test/preview mode)',
-                alertNoAdsActivated: '👑 Remove Ads Pass ($2.99) activated! Enjoy unlimited play.',
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ Solo:Unlimited(<#31) · Battle:${battleRem}/${battleMax}  |  🚫 Remove Ads ${getRemoveAdsPriceText()}`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ Free Solo:${soloRem}/${soloMax} · Battle:${battleRem}/${battleMax}  |  🚫 Remove Ads ${getRemoveAdsPriceText()}`,
+                confirmBuyNoAds: 'Purchase Remove Ads + Unlimited Play Pass ({price})?\n(Activated immediately in test/preview mode)',
+                alertNoAdsActivated: '👑 Remove Ads Pass ({price}) activated! Enjoy unlimited play.',
                 alertRestoreNone: 'No previous purchase found to restore.',
                 loadingRanks: 'Loading...',
                 emptyRanks: 'No records yet',
@@ -5490,10 +5490,10 @@
                 fireballUnlockTitle: '🔥 파이어볼 콘텐츠 언락!',
                 playGateRestoreBtn: '구매 복원',
                 rewardAdMsg: '광고 시청 후 다음 게임이 시작됩니다...',
-                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 개인:무제한(31번 전) · 대전:${battleRem}/${battleMax}판  |  🚫 광고 제거 $2.99`,
-                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 무료 개인:${soloRem}/${soloMax}판 · 대전:${battleRem}/${battleMax}판  |  🚫 광고 제거 $2.99`,
-                confirmBuyNoAds: '광고 제거 + 무제한 플레이 패스($2.99)를 구매하시겠습니까?\n(현재 테스트 모드에서는 즉시 적용됩니다)',
-                alertNoAdsActivated: '👑 광고 제거 패스($2.99)가 적용되었습니다! 무제한으로 플레이하세요.',
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 개인:무제한(31번 전) · 대전:${battleRem}/${battleMax}판  |  🚫 광고 제거 ${getRemoveAdsPriceText()}`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 무료 개인:${soloRem}/${soloMax}판 · 대전:${battleRem}/${battleMax}판  |  🚫 광고 제거 ${getRemoveAdsPriceText()}`,
+                confirmBuyNoAds: '광고 제거 + 무제한 플레이 패스({price})를 구매하시겠습니까?\n(현재 테스트 모드에서는 즉시 적용됩니다)',
+                alertNoAdsActivated: '👑 광고 제거 패스({price})가 적용되었습니다! 무제한으로 플레이하세요.',
                 alertRestoreNone: '복원할 구매 내역이 없습니다.',
                 loadingRanks: '불러오는 중...',
                 emptyRanks: '아직 기록이 없습니다',
@@ -5615,10 +5615,10 @@
                 fireballUnlockTitle: '🔥 火球模式解鎖！',
                 playGateRestoreBtn: '恢復購買',
                 rewardAdMsg: '廣告播放結束後將立即開始下一局...',
-                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 單人:無限(31球前) · 對戰:${battleRem}/${battleMax}場  |  🚫 去廣告 $2.99`,
-                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 免費 單人:${soloRem}/${soloMax} · 對戰:${battleRem}/${battleMax}  |  🚫 去廣告 $2.99`,
-                confirmBuyNoAds: '確定要購買 移除廣告 + 無限暢玩通行證 ($2.99) 嗎？\n(測試模式中將立即套用)',
-                alertNoAdsActivated: '👑 已啟用去廣告通行證 ($2.99)！祝您無限暢玩！',
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 單人:無限(31球前) · 對戰:${battleRem}/${battleMax}場  |  🚫 去廣告 ${getRemoveAdsPriceText()}`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 免費 單人:${soloRem}/${soloMax} · 對戰:${battleRem}/${battleMax}  |  🚫 去廣告 ${getRemoveAdsPriceText()}`,
+                confirmBuyNoAds: '確定要購買 移除廣告 + 無限暢玩通行證 ({price}) 嗎？\n(測試模式中將立即套用)',
+                alertNoAdsActivated: '👑 已啟用去廣告通行證 ({price})！祝您無限暢玩！',
                 alertRestoreNone: '找不到可恢復的購買紀錄。',
                 loadingRanks: '載入中...',
                 emptyRanks: '尚無紀錄',
@@ -5740,10 +5740,10 @@
                 fireballUnlockTitle: '🔥 ¡Modo Bola de Fuego!',
                 playGateRestoreBtn: 'Restaurar compra',
                 rewardAdMsg: 'La siguiente partida iniciará tras el anuncio...',
-                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ Solo:Ilimitado(pre-#31) · Batalla:${battleRem}/${battleMax}  |  🚫 Sin Ads $2.99`,
-                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ Gratis Solo:${soloRem}/${soloMax} · Batalla:${battleRem}/${battleMax}  |  🚫 Sin Ads $2.99`,
-                confirmBuyNoAds: '¿Comprar Pase Sin Anuncios + Ilimitado ($2.99)?\n(En modo prueba se activa al instante)',
-                alertNoAdsActivated: '👑 ¡Pase Sin Anuncios ($2.99) activado! Disfruta sin límites.',
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ Solo:Ilimitado(pre-#31) · Batalla:${battleRem}/${battleMax}  |  🚫 Sin Ads ${getRemoveAdsPriceText()}`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ Gratis Solo:${soloRem}/${soloMax} · Batalla:${battleRem}/${battleMax}  |  🚫 Sin Ads ${getRemoveAdsPriceText()}`,
+                confirmBuyNoAds: '¿Comprar Pase Sin Anuncios + Ilimitado ({price})?\n(En modo prueba se activa al instante)',
+                alertNoAdsActivated: '👑 ¡Pase Sin Anuncios ({price}) activado! Disfruta sin límites.',
                 alertRestoreNone: 'No se encontraron compras previas.',
                 loadingRanks: 'Cargando...',
                 emptyRanks: 'Sin récords aún',
@@ -5814,7 +5814,11 @@
         }
 
         function textFor(key) {
-            return TEXTS[currentLang][key];
+            const val = TEXTS[currentLang][key];
+            if (typeof val === 'string' && val.includes('{price}')) {
+                return val.replace(/\{price\}/g, getRemoveAdsPriceText());
+            }
+            return val;
         }
 
         const gameDialog = document.getElementById('game-dialog');
@@ -9343,6 +9347,7 @@
             buy.hidden = !canOffer;
             buy.querySelector('strong').textContent = copy.adFree;
             buy.querySelector('small').textContent = copy.offer;
+            updateRemoveAdsPriceUI();
             const alternate = panel.querySelector('#play-gate-go-battle-btn');
             alternate.hidden = !(state === 'solo' && isWorld8BattleUnlocked() && battleRemaining > 0);
             alternate.firstElementChild.textContent = copy.alternate;
@@ -9577,6 +9582,51 @@
             }, 1000);
         }
 
+        const DEFAULT_REMOVE_ADS_PRICE = '$2.99';
+        let storeRemoveAdsPrice = DEFAULT_REMOVE_ADS_PRICE;
+
+        function getRemoveAdsPriceText() {
+            return storeRemoveAdsPrice || DEFAULT_REMOVE_ADS_PRICE;
+        }
+
+        function setRemoveAdsStorePrice(localizedPrice) {
+            const next = String(localizedPrice || '').trim();
+            if (!next) return;
+            storeRemoveAdsPrice = next;
+            updateRemoveAdsPriceUI();
+        }
+
+        function updateRemoveAdsPriceUI() {
+            const price = getRemoveAdsPriceText();
+            const gatePriceEl = document.querySelector('#play-gate-noads-btn .play-gate-price');
+            if (gatePriceEl) {
+                gatePriceEl.textContent = '';
+                gatePriceEl.append(document.createTextNode(`${price} `));
+                const arrow = document.createElement('span');
+                arrow.setAttribute('aria-hidden', 'true');
+                arrow.textContent = '›';
+                gatePriceEl.append(arrow);
+            }
+            const resultPriceEl = document.querySelector('#result-noads-btn strong');
+            if (resultPriceEl) resultPriceEl.textContent = price;
+            const dialogPriceEl = document.querySelector('#game-dialog-offer strong');
+            if (dialogPriceEl) dialogPriceEl.textContent = price;
+        }
+
+        async function syncRemoveAdsStorePrice() {
+            if (typeof window.fetchInfinitePitcherRemoveAdsPrice === 'function') {
+                try {
+                    const price = await window.fetchInfinitePitcherRemoveAdsPrice();
+                    if (price) setRemoveAdsStorePrice(price);
+                } catch (e) {}
+            } else {
+                updateRemoveAdsPriceUI();
+            }
+        }
+
+        window.setInfinitePitcherRemoveAdsPrice = setRemoveAdsStorePrice;
+        syncRemoveAdsStorePrice();
+
         async function completeRemoveAdsPurchase() {
             setNoAdsPurchased(true);
             const cb = pendingPlayGateCallback;
@@ -9598,6 +9648,7 @@
             }
 
             // 웹/프리뷰에서 사용하는 구매 확인
+            updateRemoveAdsPriceUI();
             if (await showGameDialog('confirm', textFor('confirmBuyNoAds').split('\n').at(-1), { purchase: true })) {
                 await completeRemoveAdsPurchase();
             }
