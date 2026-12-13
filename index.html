@@ -4653,19 +4653,25 @@
         }
         loadSelectedPitcherAtlas();
 
+        let lastPlayedPitcherId = titlePitcher;
+
         function pitcherArtUrl(key) {
             return getPitcherArtUrl(titlePitcher, key);
         }
 
         function loadPitcherIllustrations() {
             const wrapper = document.getElementById('game-wrapper');
+            const goEl = document.getElementById('game-over-screen');
+            const brEl = document.getElementById('battle-result-screen');
+            const resultShowing = (goEl && !goEl.classList.contains('hidden')) || (brEl && !brEl.classList.contains('hidden'));
+            const resultPitcher = resultShowing ? lastPlayedPitcherId : titlePitcher;
             for (const key of ['solo', 'record', 'world8', 'friend-result']) {
-                const src = pitcherArtUrl(key);
+                const src = getPitcherArtUrl(resultPitcher, key);
                 wrapper.style.setProperty(`--pitcher-${key}-art`, `url('${src}')`);
                 if (titlePitcher !== '1') {
                     const preload = new Image();
                     preload.fetchPriority = 'low';
-                    preload.src = src;
+                    preload.src = getPitcherArtUrl(titlePitcher, key);
                 }
             }
             updatePitcherImages(titlePitcher);
@@ -8495,6 +8501,8 @@
 
         function startCountdown() {
             gameSessionId++;
+            lastPlayedPitcherId = titlePitcher;
+            loadPitcherIllustrations();
             if (typeof hideDeathFreezeBanner === 'function') hideDeathFreezeBanner();
             consumePlayTicket(battleMode ? 'battle' : 'solo');
             justUnlockedFireballThisRun = false;
