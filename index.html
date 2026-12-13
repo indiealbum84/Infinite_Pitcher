@@ -8543,6 +8543,9 @@
                 if (vignette) vignette.classList.remove('active');
             }
             initBlocks();
+            const firstBlock = blocks.find(b => b.num === 1);
+            const startX = firstBlock ? (firstBlock.x + firstBlock.w / 2) : (width / 2);
+            player.x = Math.max(scalePx(16), Math.min(width - scalePx(16), startX));
             document.getElementById('intro-screen').classList.add('hidden');
             document.getElementById('game-over-screen').classList.add('hidden');
             document.getElementById('battle-result-screen').classList.add('hidden');
