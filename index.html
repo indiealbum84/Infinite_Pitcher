@@ -9392,8 +9392,17 @@
         }
 
         function closePlayGateModal() {
+            const wasUnlock = pendingPlayGateMode === 'unlock';
             pendingPlayGateCallback = null;
+            if (wasUnlock) pendingPlayGateMode = 'solo';
             hideComicPopup('play-gate-screen');
+            if (wasUnlock && typeof flushPendingPitcherUnlockModal === 'function') {
+                setTimeout(() => {
+                    if (isVisibleScreen('game-over-screen') || isVisibleScreen('intro-screen')) {
+                        flushPendingPitcherUnlockModal();
+                    }
+                }, 120);
+            }
         }
 
         // Capacitor AdMob 리워드 광고 연동 (APP_CONFIG.adMobTestingMode 및 광고 단위 ID 참조)
