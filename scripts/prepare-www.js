@@ -4,11 +4,6 @@ const path = require('path');
 const root = path.resolve(__dirname, '..');
 const outDir = path.join(root, 'www');
 
-const envArg = process.argv.find(a => a.startsWith('--env='));
-const targetEnv = (envArg ? envArg.split('=')[1] : process.env.APP_ENV || 'dev').toLowerCase() === 'release'
-  ? 'release'
-  : 'dev';
-
 const copyRecursive = (src, dest) => {
   const stat = fs.statSync(src);
   if (stat.isDirectory()) {
@@ -34,8 +29,4 @@ for (const item of items) {
   }
 }
 
-const configSrc = path.join(root, `app-config.${targetEnv}.js`);
-const fallbackConfigSrc = path.join(root, 'app-config.js');
-fs.copyFileSync(fs.existsSync(configSrc) ? configSrc : fallbackConfigSrc, path.join(outDir, 'app-config.js'));
-
-console.log(`Prepared www/ with runtime assets (env: ${targetEnv}).`);
+console.log('Prepared www/ with runtime assets.');
