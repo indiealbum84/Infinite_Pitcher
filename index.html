@@ -5292,8 +5292,8 @@
                 settingsClose: '閉じる',
                 introBubbleGuideSolo: 'まずはひとり特訓で練習しよう！<br>31球目に到達すると対戦が解放されるよ！',
                 introBubbleGuideBattle: '世界8人バトルは1000Pからスタートし、結果次第でポイントが上下するよ。<br>世界一を目指そう！',
-                leagueStandard: '一般リーグ',
-                leagueMaster: 'マスターリーグ',
+                leagueStandard: 'マイナーリーグ',
+                leagueMaster: 'メジャーリーグ',
                 leagueStandardDesc: '1500 PT以下',
                 leagueMasterDesc: '1500 PT超過',
                 skinModalTitle: '🏆 コレクション',
@@ -5417,8 +5417,8 @@
                 settingsClose: 'Close',
                 introBubbleGuideSolo: 'Practice in Solo Training first!<br>Reach ball #31 to unlock World Battle!',
                 introBubbleGuideBattle: 'World 8P Battle starts at 1000P—win to climb, lose to drop.<br>Aim to become the world’s best!',
-                leagueStandard: 'Standard League',
-                leagueMaster: 'Master League',
+                leagueStandard: 'Minor League',
+                leagueMaster: 'Major League',
                 leagueStandardDesc: '1500 PT & Under',
                 leagueMasterDesc: 'Over 1500 PT',
                 skinModalTitle: '🏆 Collection',
@@ -5542,8 +5542,8 @@
                 settingsClose: '확인',
                 introBubbleGuideSolo: '나홀로 특훈에서 먼저 연습하자!<br>31번 공까지 가면 대전이 열릴 거야!',
                 introBubbleGuideBattle: '세계 8인 배틀은 1000P부터 시작해 결과에 따라 점수가 오르내려.<br>세계 최고가 돼 보자!',
-                leagueStandard: '일반 리그',
-                leagueMaster: '마스터 리그',
+                leagueStandard: '마이너 리그',
+                leagueMaster: '메이저 리그',
                 leagueStandardDesc: '1500 PT 이하',
                 leagueMasterDesc: '1500 PT 초과',
                 skinModalTitle: '🏆 컬렉션',
@@ -5667,8 +5667,8 @@
                 settingsClose: '確認',
                 introBubbleGuideSolo: '先在單人特訓練習吧！<br>投到第31球就會解鎖世界對戰！',
                 introBubbleGuideBattle: '世界8人對戰從 1000P 開始，依比賽結果升降積分。<br>朝世界第一邁進吧！',
-                leagueStandard: '一般聯賽',
-                leagueMaster: '大師聯賽',
+                leagueStandard: '小聯盟',
+                leagueMaster: '大聯盟',
                 leagueStandardDesc: '1500 PT 以下',
                 leagueMasterDesc: '超過 1500 PT',
                 skinModalTitle: '🏆 收藏館',
@@ -5792,8 +5792,8 @@
                 settingsClose: 'Listo',
                 introBubbleGuideSolo: '¡Practica primero en Entrenar Solo!<br>¡Llega a la bola 31 para desbloquear la Batalla!',
                 introBubbleGuideBattle: 'Batalla Mundial 8P empieza con 1000P y subes o bajas según el resultado.<br>¡Sé el mejor del mundo!',
-                leagueStandard: 'Liga Estándar',
-                leagueMaster: 'Liga Maestra',
+                leagueStandard: 'Liga Menor',
+                leagueMaster: 'Liga Mayor',
                 leagueStandardDesc: '1500 PT o menos',
                 leagueMasterDesc: 'Más de 1500 PT',
                 skinModalTitle: '🏆 Colección',
@@ -9512,18 +9512,39 @@
             };
         }
 
-        // Capacitor 네이티브 Google 로그인 브릿지 (@capgo/capacitor-social-login)
-        // Firebase 콘솔 또는 Google Cloud Console의 '웹 애플리케이션' OAuth 2.0 클라이언트 ID를 입력해야 동작합니다.
+        // Capacitor 네이티브 Google / Apple 로그인 브릿지 (@capgo/capacitor-social-login)
+        // Google: Firebase 콘솔 또는 Google Cloud Console의 '웹 애플리케이션' OAuth 2.0 클라이언트 ID
+        // Apple: iOS에서는 네이티브 Sign in with Apple 사용 (Android/웹에서 Apple 로그인 사용 시 APPLE_SERVICE_ID 입력)
         const GOOGLE_WEB_CLIENT_ID = '134868428008-eg6scbu9m9p1rlifv40g80s1pvihmgc8.apps.googleusercontent.com';
-        let socialLoginGoogleInitialized = false;
+        const APPLE_SERVICE_ID = APP_CFG.appleServiceId || '';
+        const APPLE_REDIRECT_URL = APP_CFG.appleRedirectUrl || '';
+        let socialLoginInitialized = false;
 
         function getSocialLoginPlugin() {
             return window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins.SocialLogin : null;
         }
 
+        async function ensureSocialLoginInitialized(SocialLogin) {
+            if (socialLoginInitialized) return;
+            const initConfig = {
+                google: {
+                    webClientId: GOOGLE_WEB_CLIENT_ID,
+                    mode: 'online'
+                },
+                apple: {
+                    redirectUrl: APPLE_REDIRECT_URL
+                }
+            };
+            if (APPLE_SERVICE_ID) {
+                initConfig.apple.clientId = APPLE_SERVICE_ID;
+            }
+            await SocialLogin.initialize(initConfig);
+            socialLoginInitialized = true;
+        }
+
         if (getSocialLoginPlugin() && GOOGLE_WEB_CLIENT_ID) {
             window.signInInfinitePitcherAccount = async function(provider, onSuccess, onError) {
-                if (provider !== 'google') {
+                if (provider !== 'google' && provider !== 'apple') {
                     if (typeof onError === 'function') onError('unsupported_provider');
                     return;
                 }
@@ -9533,29 +9554,30 @@
                     return;
                 }
                 try {
-                    if (!socialLoginGoogleInitialized) {
-                        await SocialLogin.initialize({
-                            google: {
-                                webClientId: GOOGLE_WEB_CLIENT_ID,
-                                mode: 'online'
+                    await ensureSocialLoginInitialized(SocialLogin);
+                    const res = provider === 'apple'
+                        ? await SocialLogin.login({
+                            provider: 'apple',
+                            options: {
+                                scopes: ['email', 'name']
+                            }
+                        })
+                        : await SocialLogin.login({
+                            provider: 'google',
+                            options: {
+                                filterByAuthorizedAccounts: false
                             }
                         });
-                        socialLoginGoogleInitialized = true;
-                    }
-                    const res = await SocialLogin.login({
-                        provider: 'google',
-                        options: {
-                            filterByAuthorizedAccounts: false
-                        }
-                    });
                     const result = (res && res.result) || {};
                     const idToken = result.idToken || '';
                     const profile = result.profile || {};
-                    let rawId = profile.email || profile.id || '';
+                    let rawId = profile.email || profile.user || profile.id || '';
 
                     if (firebase.auth && idToken) {
                         try {
-                            const credential = firebase.auth.GoogleAuthProvider.credential(idToken);
+                            const credential = provider === 'apple'
+                                ? new firebase.auth.OAuthProvider('apple.com').credential({ idToken })
+                                : firebase.auth.GoogleAuthProvider.credential(idToken);
                             const authResult = await firebase.auth().signInWithCredential(credential);
                             const fbUser = authResult && authResult.user;
                             if (fbUser && (fbUser.email || fbUser.uid)) {
@@ -9572,7 +9594,7 @@
                         if (typeof onError === 'function') onError('no_account_id');
                     }
                 } catch (err) {
-                    console.warn('[SocialLogin] Native Google login failed/cancelled:', err);
+                    console.warn(`[SocialLogin] Native ${provider} login failed/cancelled:`, err);
                     if (typeof onError === 'function') onError(err);
                 }
             };
@@ -9644,6 +9666,82 @@
             if (resultPriceEl) resultPriceEl.textContent = price;
             const dialogPriceEl = document.querySelector('#game-dialog-offer strong');
             if (dialogPriceEl) dialogPriceEl.textContent = price;
+        }
+
+        const IAP_REMOVE_ADS_PRODUCT_ID = APP_CFG.iapRemoveAdsProductId || 'games.project108.infinitepitch.remove_ads';
+
+        function getNativePurchasesPlugin() {
+            const isNative = window.Capacitor
+                && typeof window.Capacitor.isNativePlatform === 'function'
+                && window.Capacitor.isNativePlatform();
+            if (!isNative) return null;
+            return window.Capacitor.Plugins ? window.Capacitor.Plugins.NativePurchases : null;
+        }
+
+        if (getNativePurchasesPlugin()) {
+            window.fetchInfinitePitcherRemoveAdsPrice = async function() {
+                const NativePurchases = getNativePurchasesPlugin();
+                if (!NativePurchases) return null;
+                try {
+                    const { isBillingSupported } = await NativePurchases.isBillingSupported();
+                    if (!isBillingSupported) return null;
+                    const res = await NativePurchases.getProduct({
+                        productIdentifier: IAP_REMOVE_ADS_PRODUCT_ID,
+                        productType: 'inapp'
+                    });
+                    return res && res.product && res.product.priceString ? res.product.priceString : null;
+                } catch (e) {
+                    console.warn('[IAP] getProduct failed:', e);
+                    return null;
+                }
+            };
+
+            window.purchaseInfinitePitcherRemoveAds = async function(onSuccess, onFailed) {
+                const NativePurchases = getNativePurchasesPlugin();
+                if (!NativePurchases) {
+                    if (typeof onFailed === 'function') onFailed();
+                    return;
+                }
+                try {
+                    const { isBillingSupported } = await NativePurchases.isBillingSupported();
+                    if (!isBillingSupported) {
+                        if (typeof onFailed === 'function') onFailed();
+                        return;
+                    }
+                    const tx = await NativePurchases.purchaseProduct({
+                        productIdentifier: IAP_REMOVE_ADS_PRODUCT_ID,
+                        productType: 'inapp',
+                        isConsumable: false,
+                        autoAcknowledgePurchases: true
+                    });
+                    if (tx && (tx.transactionId || tx.productIdentifier)) {
+                        if (typeof onSuccess === 'function') await onSuccess();
+                    } else if (typeof onFailed === 'function') {
+                        onFailed();
+                    }
+                } catch (e) {
+                    console.warn('[IAP] purchaseProduct failed or cancelled:', e);
+                    if (typeof onFailed === 'function') onFailed();
+                }
+            };
+
+            window.restoreInfinitePitcherPurchases = async function(onDone, onError) {
+                const NativePurchases = getNativePurchasesPlugin();
+                if (!NativePurchases) {
+                    if (typeof onError === 'function') onError();
+                    return;
+                }
+                try {
+                    await NativePurchases.restorePurchases();
+                    const res = await NativePurchases.getPurchases({ productType: 'inapp' });
+                    const purchases = res && Array.isArray(res.purchases) ? res.purchases : [];
+                    const restored = purchases.some(p => p && p.productIdentifier === IAP_REMOVE_ADS_PRODUCT_ID);
+                    if (typeof onDone === 'function') onDone(restored, null);
+                } catch (e) {
+                    console.warn('[IAP] restorePurchases failed:', e);
+                    if (typeof onError === 'function') onError();
+                }
+            };
         }
 
         async function syncRemoveAdsStorePrice() {
@@ -11642,7 +11740,7 @@
             const rating = typeof getBattleRating === 'function' ? getBattleRating() : DEFAULT_BATTLE_RATING;
             const isMaster = rating > MASTER_LEAGUE_THRESHOLD;
             const leagueBadge = isMaster ? '👑' : '🥈';
-            const leagueName = isMaster ? (t?.leagueMaster || 'Master League') : (t?.leagueStandard || 'Standard League');
+            const leagueName = isMaster ? (t?.leagueMaster || 'Major League') : (t?.leagueStandard || 'Minor League');
             const streak = typeof getBattleStreak === 'function' ? getBattleStreak() : 0;
             const streakLabelMap = {
                 ko: `${streak}연승`,
@@ -12996,7 +13094,7 @@
             if (l === 'master') {
                 return {
                     id: 'master',
-                    name: { ko: '마스터 리그', en: 'Master League', ja: 'マスターリーグ', 'zh-TW': '大師聯賽', es: 'Liga Maestra' },
+                    name: { ko: '메이저 리그', en: 'Major League', ja: 'メジャーリーグ', 'zh-TW': '大聯盟', es: 'Liga Mayor' },
                     badge: '👑',
                     color: '#ffb300',
                     queueKey: QUICK_MATCH_QUEUE_MASTER,
@@ -13005,7 +13103,7 @@
             }
             return {
                 id: 'standard',
-                name: { ko: '일반 리그', en: 'Standard League', ja: '一般リーグ', 'zh-TW': '一般聯賽', es: 'Liga Estándar' },
+                name: { ko: '마이너 리그', en: 'Minor League', ja: 'マイナーリーグ', 'zh-TW': '小聯盟', es: 'Liga Menor' },
                 badge: '🥈',
                 color: '#94a3b8',
                 queueKey: QUICK_MATCH_QUEUE_STANDARD,
@@ -13120,7 +13218,7 @@
                 id: 'prism',
                 name: { ko: '다이아 프리즘', ja: 'ダイヤプリズム', en: 'Diamond Prism', 'zh-TW': '鑽石稜鏡', es: 'Prisma Diamante' },
                 desc: { ko: '눈부신 다이아 광채<br>+ 프리즘 이펙트', ja: '眩しいダイヤの輝き<br>＋ プリズム効果', en: 'Diamond prism glints<br>& crystalline aura', 'zh-TW': '閃耀鑽石光芒<br>＋ 稜鏡特效', es: 'Destellos prisma diamante<br>y aura cristal' },
-                condition: { ko: '마스터 리그 1,500 PT 달성', ja: 'マスターリーグ1,500 PT達成', en: 'Reach 1,500+ PT in Master League', 'zh-TW': '大師聯賽達成 1,500 PT', es: 'Alcanza 1,500 PT en Liga Maestra' },
+                condition: { ko: '메이저 리그 1,500 PT 달성', ja: 'メジャーリーグ1,500 PT達成', en: 'Reach 1,500+ PT in Major League', 'zh-TW': '大聯盟達成 1,500 PT', es: 'Alcanza 1,500 PT en Liga Mayor' },
                 checkUnlock: (stats, bestScore, maxStreak, rating) => rating >= 1500
             },
             {
@@ -13136,7 +13234,7 @@
                 hidden: true,
                 name: { ko: '레전드 드래곤', ja: 'レジェンドドラゴン', en: 'Legend Dragon', 'zh-TW': '傳說神龍', es: 'Dragón Legendario' },
                 desc: { ko: '푸른 용염·비취빛 궤적<br>+ 승천 용오라', ja: '蒼き龍炎・翡翠の軌跡<br>＋ 昇龍オーラ', en: 'Azure dragonfire trail<br>& rising dragon aura', 'zh-TW': '蒼藍龍炎軌跡<br>＋ 騰龍光環', es: 'Estela fuego dragón<br>y aura mística' },
-                condition: { ko: '마스터 리그 2,000 PT 달성', ja: 'マスターリーグ2,000 PT達成', en: 'Reach 2,000+ PT in Master League', 'zh-TW': '大師聯賽達成 2,000 PT', es: 'Alcanza 2,000 PT en Liga Maestra' },
+                condition: { ko: '메이저 리그 2,000 PT 달성', ja: 'メジャーリーグ2,000 PT達成', en: 'Reach 2,000+ PT in Major League', 'zh-TW': '大聯盟達成 2,000 PT', es: 'Alcanza 2,000 PT en Liga Mayor' },
                 checkUnlock: (stats, bestScore, maxStreak, rating) => rating >= 2000
             }
         ];

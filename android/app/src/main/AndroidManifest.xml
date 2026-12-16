@@ -24,10 +24,10 @@
 
         </activity>
 
-        <!-- AdMob App ID (현재 Google 공식 테스트 ID — 실제 출시 전 본인 AdMob App ID로 교체) -->
+        <!-- AdMob App ID -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-7811169982578208~5955124430" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

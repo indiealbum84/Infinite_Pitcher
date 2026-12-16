@@ -9,6 +9,8 @@ window.APP_CONFIG = {
     allowWebTestPurchase: false,
     disableServerWrites: false,
     adMobTestingMode: false,
-    adMobRewardedIdAndroid: 'ca-app-pub-3940256099942544/5224354917', // 출시 전 실제 Android 리워드 광고 단위 ID로 교체
-    adMobRewardedIdIos: 'ca-app-pub-3940256099942544/1712485313'      // 출시 전 실제 iOS 리워드 광고 단위 ID로 교체
+    adMobRewardedIdAndroid: 'ca-app-pub-7811169982578208/4246456947',
+    adMobRewardedIdIos: 'ca-app-pub-7811169982578208/1483873870',
+    // iOS AdMob App ID (추후 ios/ Info.plist GADApplicationIdentifier에 적용): ca-app-pub-7811169982578208~2698405701
+    iapRemoveAdsProductId: 'games.project108.infinitepitch.remove_ads'
 };
