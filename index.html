@@ -4624,7 +4624,7 @@
         const cartImg = loadGameArt('cart-side');
         const pitcherImg = loadGameArt('pitcher-rear-right-ready');
         const pitcherReleaseImg = loadGameArt('pitcher-upfield-throw');
-        const pitcherFollowThroughImg = loadGameArt('pitcher-follow-through');
+        const pitcherFollowThroughImg = loadGameArt('pitcher-follow-through-hires');
         const pitcherRecoveryImg = loadGameArt('pitcher-recovery');
         const pitcherStepLeftImg = loadGameArt('pitcher-step-left');
         const pitcherStepRightImg = loadGameArt('pitcher-step-right');
@@ -11045,8 +11045,9 @@
                     const atlasX = index % PITCHER_ATLAS_COLUMNS * PITCHER_ATLAS_TILE_WIDTH;
                     const atlasY = Math.floor(index / PITCHER_ATLAS_COLUMNS) * PITCHER_ATLAS_TILE_HEIGHT;
                     // Each pose is registered to the original foot pivot within a wider tile.
-                    const atlasWidth = pitcherH * PITCHER_ATLAS_TILE_WIDTH / sprite.naturalHeight;
-                    ctx.drawImage(shapedPitcherAtlas || pitcherAtlas, atlasX, atlasY, PITCHER_ATLAS_TILE_WIDTH, sprite.naturalHeight,
+                    const atlasSourceHeight = Math.min(sprite.naturalHeight, PITCHER_ATLAS_TILE_HEIGHT);
+                    const atlasWidth = pitcherH * PITCHER_ATLAS_TILE_WIDTH / atlasSourceHeight;
+                    ctx.drawImage(shapedPitcherAtlas || pitcherAtlas, atlasX, atlasY, PITCHER_ATLAS_TILE_WIDTH, atlasSourceHeight,
                         left + (pitcherW - atlasWidth) / 2, top, atlasWidth, pitcherH);
                 } else if (!pitcherAtlas || pitcherAtlas.complete) {
                     ctx.drawImage(sprite, left, top, pitcherW, pitcherH);
