@@ -99,6 +99,10 @@ function shapePitcherMotionAtlas(image, id, columns, tileWidth, tileHeight) {
 }
 
 function getPitcherArtUrl(id, key) {
+    if (key === 'friend-cover' || key === 'friend-result') {
+        const pitcherId = TITLE_PITCHER_IDS.includes(id) ? id : '1';
+        return `./images/pitcher-illustrations/${pitcherId}-${key}-fixed.webp`;
+    }
     if (key === 'portrait') {
         const portraitId = TITLE_PITCHER_IDS.includes(id) ? id : '1';
         return `./images/pitcher-portraits/${portraitId}.webp?v=dedicated-v1`;

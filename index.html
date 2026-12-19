@@ -3824,7 +3824,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=static-pitcher-unlock-status">
+    <link rel="stylesheet" href="./game-art.css?v=friend-art-fixed-v1">
 
 </head>
 
@@ -3956,7 +3956,7 @@
         </div>
         <div id="title-scenery" aria-hidden="true"><div class="title-baseball"></div></div>
         <script src="./app-config.js?v=1"></script>
-        <script src="./pitcher-art.js?v=motion-builds-v3"></script>
+        <script src="./pitcher-art.js?v=friend-art-fixed-v1"></script>
         <script>
             let titlePitcher = getSavedPitcher();
 
@@ -9483,6 +9483,7 @@
         // Google: Firebase 콘솔 또는 Google Cloud Console의 '웹 애플리케이션' OAuth 2.0 클라이언트 ID
         // Apple: iOS에서는 네이티브 Sign in with Apple 사용 (Android/웹에서 Apple 로그인 사용 시 APPLE_SERVICE_ID 입력)
         const GOOGLE_WEB_CLIENT_ID = '134868428008-eg6scbu9m9p1rlifv40g80s1pvihmgc8.apps.googleusercontent.com';
+        const APP_CFG = window.APP_CONFIG || {};
         const APPLE_SERVICE_ID = APP_CFG.appleServiceId || '';
         const APPLE_REDIRECT_URL = APP_CFG.appleRedirectUrl || '';
         let socialLoginInitialized = false;
