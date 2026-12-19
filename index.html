@@ -4625,7 +4625,7 @@
         const cartImg = loadGameArt('cart-side');
         const pitcherImg = loadGameArt('pitcher-rear-right-ready');
         const pitcherReleaseImg = loadGameArt('pitcher-upfield-throw');
-        const pitcherFollowThroughImg = loadGameArt('pitcher-follow-through');
+        const pitcherFollowThroughImg = loadGameArt('pitcher-follow-through-hires');
         const pitcherRecoveryImg = loadGameArt('pitcher-recovery');
         const pitcherStepLeftImg = loadGameArt('pitcher-step-left');
         const pitcherStepRightImg = loadGameArt('pitcher-step-right');
@@ -4653,25 +4653,19 @@
         }
         loadSelectedPitcherAtlas();
 
-        let lastPlayedPitcherId = titlePitcher;
-
         function pitcherArtUrl(key) {
             return getPitcherArtUrl(titlePitcher, key);
         }
 
         function loadPitcherIllustrations() {
             const wrapper = document.getElementById('game-wrapper');
-            const goEl = document.getElementById('game-over-screen');
-            const brEl = document.getElementById('battle-result-screen');
-            const resultShowing = (goEl && !goEl.classList.contains('hidden')) || (brEl && !brEl.classList.contains('hidden'));
-            const resultPitcher = resultShowing ? lastPlayedPitcherId : titlePitcher;
             for (const key of ['solo', 'record', 'world8', 'friend-result']) {
-                const src = getPitcherArtUrl(resultPitcher, key);
+                const src = pitcherArtUrl(key);
                 wrapper.style.setProperty(`--pitcher-${key}-art`, `url('${src}')`);
                 if (titlePitcher !== '1') {
                     const preload = new Image();
                     preload.fetchPriority = 'low';
-                    preload.src = getPitcherArtUrl(titlePitcher, key);
+                    preload.src = src;
                 }
             }
             updatePitcherImages(titlePitcher);
@@ -5213,7 +5207,7 @@
                 leaderboardRetryButton: 'もう一度読み込む',
                 leaderboardLoginHelp: 'ログイン後、この画面に戻って再読み込みしてください。',
                 initialLanguageTitle: "言語を選択",
-                prePitch: { title: "投球のしかた", move: "左右に動かす", aim: "ドラッグまたはクリックで移動しよう。", throw: "自動で投球", order: "1、2、3の順に当てよう。", start: "特訓開始" },
+                prePitch: { title: "投球のしかた", move: "左右に動かす", aim: "ドラッグして次の数字に狙いを合わせよう。", throw: "自動で投球", order: "1、2、3の順に当てよう。", start: "特訓開始" },
                 battleScreenTitle: '最大8人で対戦',
                 battleWaiting: '相手を待っています...',
                 battleCancel: 'メインへ',
@@ -5251,10 +5245,10 @@
                 fireballUnlockTitle: '🔥 FIREBALL UNLOCK!',
                 playGateRestoreBtn: '購入を復元',
                 rewardAdMsg: '広告視聴後に次のゲームが始まります...',
-                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 個人:無制限(31番前) · 対戦:${battleRem}/${battleMax}回  |  🚫 広告削除 ${getRemoveAdsPriceText()}`,
-                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 無料 個人:${soloRem}/${soloMax} · 対戦:${battleRem}/${battleMax}  |  🚫 広告削除 ${getRemoveAdsPriceText()}`,
-                confirmBuyNoAds: '広告削除・無制限プレイパス ({price}) を購入しますか？\n(テスト環境では即時適用されます)',
-                alertNoAdsActivated: '👑 広告削除パス({price})が適用されました！無制限にプレイできます。',
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 個人:無制限(31番前) · 対戦:${battleRem}/${battleMax}回  |  🚫 広告削除 $2.99`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 無料 個人:${soloRem}/${soloMax} · 対戦:${battleRem}/${battleMax}  |  🚫 広告削除 $2.99`,
+                confirmBuyNoAds: '広告削除・無制限プレイパス ($2.99) を購入しますか？\n(テスト環境では即時適用されます)',
+                alertNoAdsActivated: '👑 広告削除パス($2.99)が適用されました！無制限にプレイできます。',
                 alertRestoreNone: '復元できる購入履歴が見つかりませんでした。',
                 loadingRanks: '読み込み中...',
                 emptyRanks: 'まだ記録がありません',
@@ -5338,7 +5332,7 @@
                 leaderboardRetryButton: 'Try again',
                 leaderboardLoginHelp: 'After signing in, return here and reload the ranking.',
                 initialLanguageTitle: "Select language",
-                prePitch: { title: "How to pitch", move: "Move left or right", aim: "Drag or click to move.", throw: "Auto pitch", order: "Hit the numbers in order: 1, 2, 3.", start: "Start practice" },
+                prePitch: { title: "How to pitch", move: "Move left or right", aim: "Drag to line up with the next number.", throw: "Auto pitch", order: "Hit the numbers in order: 1, 2, 3.", start: "Start practice" },
                 battleScreenTitle: 'Battle with up to 8',
                 battleWaiting: 'Waiting for players...',
                 battleCancel: 'Main menu',
@@ -5376,10 +5370,10 @@
                 fireballUnlockTitle: '🔥 FIREBALL UNLOCK!',
                 playGateRestoreBtn: 'Restore Purchases',
                 rewardAdMsg: 'Next game starts right after the ad...',
-                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ Solo:Unlimited(<#31) · Battle:${battleRem}/${battleMax}  |  🚫 Remove Ads ${getRemoveAdsPriceText()}`,
-                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ Free Solo:${soloRem}/${soloMax} · Battle:${battleRem}/${battleMax}  |  🚫 Remove Ads ${getRemoveAdsPriceText()}`,
-                confirmBuyNoAds: 'Purchase Remove Ads + Unlimited Play Pass ({price})?\n(Activated immediately in test/preview mode)',
-                alertNoAdsActivated: '👑 Remove Ads Pass ({price}) activated! Enjoy unlimited play.',
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ Solo:Unlimited(<#31) · Battle:${battleRem}/${battleMax}  |  🚫 Remove Ads $2.99`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ Free Solo:${soloRem}/${soloMax} · Battle:${battleRem}/${battleMax}  |  🚫 Remove Ads $2.99`,
+                confirmBuyNoAds: 'Purchase Remove Ads + Unlimited Play Pass ($2.99)?\n(Activated immediately in test/preview mode)',
+                alertNoAdsActivated: '👑 Remove Ads Pass ($2.99) activated! Enjoy unlimited play.',
                 alertRestoreNone: 'No previous purchase found to restore.',
                 loadingRanks: 'Loading...',
                 emptyRanks: 'No records yet',
@@ -5463,7 +5457,7 @@
                 leaderboardRetryButton: '다시 불러오기',
                 leaderboardLoginHelp: '로그인 후 이 화면으로 돌아와 랭킹을 다시 불러오세요.',
                 initialLanguageTitle: "언어 선택",
-                prePitch: { title: "투구 방법", move: "좌우로 이동", aim: "드래그 또는 클릭하여 이동하세요.", throw: "자동 투구", order: "1, 2, 3 순서대로 맞히세요.", start: "특훈 시작" },
+                prePitch: { title: "투구 방법", move: "좌우로 이동", aim: "드래그해 다음 숫자에 맞추세요.", throw: "자동 투구", order: "1, 2, 3 순서대로 맞히세요.", start: "특훈 시작" },
                 battleScreenTitle: '최대 8인 대전',
                 battleWaiting: '상대방을 기다리는 중...',
                 battleCancel: '메인메뉴',
@@ -5501,10 +5495,10 @@
                 fireballUnlockTitle: '🔥 파이어볼 콘텐츠 언락!',
                 playGateRestoreBtn: '구매 복원',
                 rewardAdMsg: '광고 시청 후 다음 게임이 시작됩니다...',
-                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 개인:무제한(31번 전) · 대전:${battleRem}/${battleMax}판  |  🚫 광고 제거 ${getRemoveAdsPriceText()}`,
-                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 무료 개인:${soloRem}/${soloMax}판 · 대전:${battleRem}/${battleMax}판  |  🚫 광고 제거 ${getRemoveAdsPriceText()}`,
-                confirmBuyNoAds: '광고 제거 + 무제한 플레이 패스({price})를 구매하시겠습니까?\n(현재 테스트 모드에서는 즉시 적용됩니다)',
-                alertNoAdsActivated: '👑 광고 제거 패스({price})가 적용되었습니다! 무제한으로 플레이하세요.',
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 개인:무제한(31번 전) · 대전:${battleRem}/${battleMax}판  |  🚫 광고 제거 $2.99`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 무료 개인:${soloRem}/${soloMax}판 · 대전:${battleRem}/${battleMax}판  |  🚫 광고 제거 $2.99`,
+                confirmBuyNoAds: '광고 제거 + 무제한 플레이 패스($2.99)를 구매하시겠습니까?\n(현재 테스트 모드에서는 즉시 적용됩니다)',
+                alertNoAdsActivated: '👑 광고 제거 패스($2.99)가 적용되었습니다! 무제한으로 플레이하세요.',
                 alertRestoreNone: '복원할 구매 내역이 없습니다.',
                 loadingRanks: '불러오는 중...',
                 emptyRanks: '아직 기록이 없습니다',
@@ -5588,7 +5582,7 @@
                 leaderboardRetryButton: '重新載入',
                 leaderboardLoginHelp: '登入後請回到此畫面重新載入排行榜。',
                 initialLanguageTitle: "選擇語言",
-                prePitch: { title: "投球方式", move: "左右移動", aim: "拖曳或點擊來移動。", throw: "自動投球", order: "依照 1、2、3 的順序擊中目標。", start: "開始特訓" },
+                prePitch: { title: "投球方式", move: "左右移動", aim: "拖曳角色，對準下一個數字。", throw: "自動投球", order: "依照 1、2、3 的順序擊中目標。", start: "開始特訓" },
                 battleScreenTitle: '最多8人對戰',
                 battleWaiting: '正在等待對手...',
                 battleCancel: '回主畫面',
@@ -5626,10 +5620,10 @@
                 fireballUnlockTitle: '🔥 火球模式解鎖！',
                 playGateRestoreBtn: '恢復購買',
                 rewardAdMsg: '廣告播放結束後將立即開始下一局...',
-                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 單人:無限(31球前) · 對戰:${battleRem}/${battleMax}場  |  🚫 去廣告 ${getRemoveAdsPriceText()}`,
-                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 免費 單人:${soloRem}/${soloMax} · 對戰:${battleRem}/${battleMax}  |  🚫 去廣告 ${getRemoveAdsPriceText()}`,
-                confirmBuyNoAds: '確定要購買 移除廣告 + 無限暢玩通行證 ({price}) 嗎？\n(測試模式中將立即套用)',
-                alertNoAdsActivated: '👑 已啟用去廣告通行證 ({price})！祝您無限暢玩！',
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ 單人:無限(31球前) · 對戰:${battleRem}/${battleMax}場  |  🚫 去廣告 $2.99`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ 免費 單人:${soloRem}/${soloMax} · 對戰:${battleRem}/${battleMax}  |  🚫 去廣告 $2.99`,
+                confirmBuyNoAds: '確定要購買 移除廣告 + 無限暢玩通行證 ($2.99) 嗎？\n(測試模式中將立即套用)',
+                alertNoAdsActivated: '👑 已啟用去廣告通行證 ($2.99)！祝您無限暢玩！',
                 alertRestoreNone: '找不到可恢復的購買紀錄。',
                 loadingRanks: '載入中...',
                 emptyRanks: '尚無紀錄',
@@ -5713,7 +5707,7 @@
                 leaderboardRetryButton: 'Recargar',
                 leaderboardLoginHelp: 'Vuelve aquí y recarga después de iniciar sesión.',
                 initialLanguageTitle: "Elige un idioma",
-                prePitch: { title: "Cómo lanzar", move: "Muévete a los lados", aim: "Arrastra o haz clic para moverte.", throw: "Lanzamiento automático", order: "Acierta en orden: 1, 2, 3.", start: "Empezar práctica" },
+                prePitch: { title: "Cómo lanzar", move: "Muévete a los lados", aim: "Arrastra para apuntar al siguiente número.", throw: "Lanzamiento automático", order: "Acierta en orden: 1, 2, 3.", start: "Empezar práctica" },
                 battleScreenTitle: 'Batalla hasta 8P',
                 battleWaiting: 'Esperando rivales...',
                 battleCancel: 'Menú',
@@ -5751,10 +5745,10 @@
                 fireballUnlockTitle: '🔥 ¡Modo Bola de Fuego!',
                 playGateRestoreBtn: 'Restaurar compra',
                 rewardAdMsg: 'La siguiente partida iniciará tras el anuncio...',
-                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ Solo:Ilimitado(pre-#31) · Batalla:${battleRem}/${battleMax}  |  🚫 Sin Ads ${getRemoveAdsPriceText()}`,
-                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ Gratis Solo:${soloRem}/${soloMax} · Batalla:${battleRem}/${battleMax}  |  🚫 Sin Ads ${getRemoveAdsPriceText()}`,
-                confirmBuyNoAds: '¿Comprar Pase Sin Anuncios + Ilimitado ({price})?\n(En modo prueba se activa al instante)',
-                alertNoAdsActivated: '👑 ¡Pase Sin Anuncios ({price}) activado! Disfruta sin límites.',
+                ticketPillPreUnlock: (battleRem, battleMax = 10) => `⚾ Solo:Ilimitado(pre-#31) · Batalla:${battleRem}/${battleMax}  |  🚫 Sin Ads $2.99`,
+                ticketPillPostUnlock: (soloRem, battleRem, soloMax = 5, battleMax = 10) => `⚾ Gratis Solo:${soloRem}/${soloMax} · Batalla:${battleRem}/${battleMax}  |  🚫 Sin Ads $2.99`,
+                confirmBuyNoAds: '¿Comprar Pase Sin Anuncios + Ilimitado ($2.99)?\n(En modo prueba se activa al instante)',
+                alertNoAdsActivated: '👑 ¡Pase Sin Anuncios ($2.99) activado! Disfruta sin límites.',
                 alertRestoreNone: 'No se encontraron compras previas.',
                 loadingRanks: 'Cargando...',
                 emptyRanks: 'Sin récords aún',
@@ -5825,11 +5819,7 @@
         }
 
         function textFor(key) {
-            const val = TEXTS[currentLang][key];
-            if (typeof val === 'string' && val.includes('{price}')) {
-                return val.replace(/\{price\}/g, getRemoveAdsPriceText());
-            }
-            return val;
+            return TEXTS[currentLang][key];
         }
 
         const gameDialog = document.getElementById('game-dialog');
@@ -6088,7 +6078,6 @@
         }
 
         function isPitcherUnlocked(id) {
-            if (window.APP_CONFIG && window.APP_CONFIG.unlockAllPitchers === true) return true;
             if (id === '1') return true;
             if (id !== '7' && id !== '8') return false;
             const saved = getSavedUnlockedPitchers();
@@ -7215,16 +7204,9 @@
         const scoreEl = document.getElementById('score');
         const finalScoreEl = document.getElementById('final-score-val');
 
-        const APP_CFG = window.APP_CONFIG || {};
-        const IS_RELEASE_BUILD = APP_CFG.env === 'release';
-        const UNLOCK_ALL_PITCHERS = typeof APP_CFG.unlockAllPitchers === 'boolean' ? APP_CFG.unlockAllPitchers : true;
-        const DISABLE_SERVER_WRITES = APP_CFG.disableServerWrites === true;
-
         // 8인 배틀 랭킹(TOP 1000)에 봇 점수 노출 여부
-        // (app-config.dev.js: false / app-config.release.js: true → 안정기: false로 변경)
-        const SHOW_BOTS_IN_BATTLE_RANKING = typeof APP_CFG.showBotsInBattleRanking === 'boolean'
-            ? APP_CFG.showBotsInBattleRanking
-            : false;
+        // (현재 테스트 단계: false로 숨김 → 출시 직후 초반: true로 켜서 랭킹 활성화 → 실제 유저 충분히 확보 후: 다시 false로 변경)
+        const SHOW_BOTS_IN_BATTLE_RANKING = false;
 
         function startSoloPractice() {
             if (gameState !== 'INTRO') return;
@@ -7817,35 +7799,35 @@
                 free: '오늘 남은 무료 플레이', reset: (h, m) => `${h}시간 ${m}분 뒤 무료 충전`, balls: (count, max) => `무료 ${max}판 중 ${count}판 남음`,
                 adSolo: '광고 보고 특훈 계속하기', adBattle: '광고 보고 배틀 참가하기', adDetail: '광고 1회로 1판', adFree: '광고 제거',
                 offer: '나홀로 특훈·8인 배틀 무제한', active: '광고 제거 적용 중', activeDetail: '광고 없이 계속 플레이', unlimited: '무제한',
-                trial: '무제한 무료', trialNote: '31점 돌파 전', battleLocked: '출전 불가', alternate: '세계 8인 배틀로 이동', stamp: '31점 돌파', unlock: '이제 세계 8인 배틀에 출전할 수 있어요.'
+                trial: '무제한 무료', trialNote: '31점 돌파 전', alternate: '세계 8인 배틀로 이동', stamp: '31점 돌파', unlock: '메인 로비에서 출전할 수 있어요.'
             },
             en: {
                 info: 'Play & Purchases', soloEnd: 'Free Solo Training Used', battleEnd: 'Free Battles Used', solo: 'Solo Training', battle: 'World 8P Battle',
                 free: 'Free Plays Today', reset: (h, m) => `Refills in ${h}h ${m}m`, balls: (count, max) => `${count} of ${max} free plays left`,
                 adSolo: 'Watch Ad to Play Solo', adBattle: 'Watch Ad to Join Battle', adDetail: '1 ad for 1 game', adFree: 'Remove Ads',
                 offer: 'Unlimited Solo Training & 8P Battle', active: 'Ad-Free Pass Active', activeDetail: 'Play without ads', unlimited: 'Unlimited',
-                trial: 'Unlimited Free', trialNote: 'Until you reach 31 points', battleLocked: 'Locked', alternate: 'Go to World 8P Battle', stamp: '31 Points!', unlock: 'You can now enter the World 8P Battle.'
+                trial: 'Unlimited Free', trialNote: 'Until you reach 31 points', alternate: 'Go to World 8P Battle', stamp: '31 Points!', unlock: 'Join from the main lobby.'
             },
             ja: {
                 info: 'プレイ・購入情報', soloEnd: 'ひとり特訓の無料回数終了', battleEnd: 'バトルの無料回数終了', solo: 'ひとり特訓', battle: '世界8人バトル',
                 free: '今日の残り無料プレイ', reset: (h, m) => `無料回復まで ${h}時間${m}分`, balls: (count, max) => `無料${max}回のうち残り${count}回`,
                 adSolo: '広告を見て特訓する', adBattle: '広告を見てバトルに参加', adDetail: '広告1回で1試合', adFree: '広告削除',
                 offer: 'ひとり特訓・8人バトルが遊び放題', active: '広告削除パス適用中', activeDetail: '広告なしでプレイ', unlimited: '無制限',
-                trial: '無料で無制限', trialNote: '31点を達成するまで', battleLocked: '出場不可', alternate: '世界8人バトルへ', stamp: '31点突破', unlock: 'これから世界8人バトルに参戦できます。'
+                trial: '無料で無制限', trialNote: '31点を達成するまで', alternate: '世界8人バトルへ', stamp: '31点突破', unlock: 'メインロビーから参加できます。'
             },
             'zh-TW': {
                 info: '遊玩與購買資訊', soloEnd: '單人特訓免費次數用完', battleEnd: '對戰免費次數用完', solo: '單人特訓', battle: '世界8人對戰',
                 free: '今日剩餘免費次數', reset: (h, m) => `${h}小時${m}分鐘後恢復`, balls: (count, max) => `免費${max}場剩餘${count}場`,
                 adSolo: '看廣告繼續特訓', adBattle: '看廣告參加對戰', adDetail: '看1次廣告玩1場', adFree: '移除廣告',
                 offer: '單人特訓與8人對戰無限暢玩', active: '已啟用去廣告通行證', activeDetail: '無廣告暢玩', unlimited: '無限',
-                trial: '免費無限次', trialNote: '突破31分前', battleLocked: '無法參賽', alternate: '前往世界8人對戰', stamp: '突破31分', unlock: '現在可以參加世界8人對戰了。'
+                trial: '免費無限次', trialNote: '突破31分前', alternate: '前往世界8人對戰', stamp: '突破31分', unlock: '可從主大廳參加。'
             },
             es: {
                 info: 'Juego y compras', soloEnd: 'Sin partidas gratis de Entrenar Solo', battleEnd: 'Sin batallas gratis', solo: 'Entrenar Solo', battle: 'Batalla mundial 8P',
                 free: 'Partidas gratis de hoy', reset: (h, m) => `Se recargan en ${h} h ${m} min`, balls: (count, max) => `Quedan ${count} de ${max} partidas gratis`,
                 adSolo: 'Ver anuncio y jugar Solo', adBattle: 'Ver anuncio y entrar a batalla', adDetail: '1 anuncio por partida', adFree: 'Quitar anuncios',
                 offer: 'Entrenar Solo y batalla 8P sin límites', active: 'Pase sin anuncios activo', activeDetail: 'Juega sin anuncios', unlimited: 'Ilimitado',
-                trial: 'Gratis sin límites', trialNote: 'Hasta llegar a 31 puntos', battleLocked: 'No disponible', alternate: 'Ir a la batalla mundial 8P', stamp: '¡31 puntos!', unlock: 'Ya puedes participar en la Batalla mundial 8P.'
+                trial: 'Gratis sin límites', trialNote: 'Hasta llegar a 31 puntos', alternate: 'Ir a la batalla mundial 8P', stamp: '¡31 puntos!', unlock: 'Entra desde el lobby principal.'
             }
         };
 
@@ -8505,8 +8487,6 @@
 
         function startCountdown() {
             gameSessionId++;
-            lastPlayedPitcherId = titlePitcher;
-            loadPitcherIllustrations();
             if (typeof hideDeathFreezeBanner === 'function') hideDeathFreezeBanner();
             consumePlayTicket(battleMode ? 'battle' : 'solo');
             justUnlockedFireballThisRun = false;
@@ -8555,9 +8535,6 @@
                 if (vignette) vignette.classList.remove('active');
             }
             initBlocks();
-            const firstBlock = blocks.find(b => b.num === 1);
-            const startX = firstBlock ? (firstBlock.x + firstBlock.size / 2) : (width / 2);
-            player.x = Math.max(scalePx(16), Math.min(width - scalePx(16), startX));
             document.getElementById('intro-screen').classList.add('hidden');
             document.getElementById('game-over-screen').classList.add('hidden');
             document.getElementById('battle-result-screen').classList.add('hidden');
@@ -9354,11 +9331,7 @@
                 const solo = purchased ? playGateUnlimited() : isSoloFireballUnlocked()
                     ? playGateBalls(getRemainingDailyFreePlays('solo'), 'solo')
                     : `<span class="play-gate-trial">${playGateUnlimited(copy.trial)}<small>${copy.trialNote}</small></span>`;
-                const battle = purchased
-                    ? playGateUnlimited()
-                    : (isWorld8BattleUnlocked()
-                        ? playGateBalls(battleRemaining, 'battle')
-                        : `<span class="play-gate-trial"><span class="play-gate-unlimited"><span>${copy.battleLocked}</span></span><small>${copy.trialNote}</small></span>`);
+                const battle = purchased ? playGateUnlimited() : playGateBalls(battleRemaining, 'battle');
                 status.innerHTML = `${purchased ? `<div class="play-gate-active"><strong>${copy.active}</strong><small>${copy.activeDetail}</small></div>`
                     : `<h3 class="play-gate-status-label">${copy.free}</h3>`}
                     <dl class="play-gate-modes">
@@ -9375,7 +9348,6 @@
             buy.hidden = !canOffer;
             buy.querySelector('strong').textContent = copy.adFree;
             buy.querySelector('small').textContent = copy.offer;
-            updateRemoveAdsPriceUI();
             const alternate = panel.querySelector('#play-gate-go-battle-btn');
             alternate.hidden = !(state === 'solo' && isWorld8BattleUnlocked() && battleRemaining > 0);
             alternate.firstElementChild.textContent = copy.alternate;
@@ -9408,23 +9380,14 @@
         }
 
         function closePlayGateModal() {
-            const wasUnlock = pendingPlayGateMode === 'unlock';
             pendingPlayGateCallback = null;
-            if (wasUnlock) pendingPlayGateMode = 'solo';
             hideComicPopup('play-gate-screen');
-            if (wasUnlock && typeof flushPendingPitcherUnlockModal === 'function') {
-                setTimeout(() => {
-                    if (isVisibleScreen('game-over-screen') || isVisibleScreen('intro-screen')) {
-                        flushPendingPitcherUnlockModal();
-                    }
-                }, 120);
-            }
         }
 
-        // Capacitor AdMob 리워드 광고 연동 (APP_CONFIG.adMobTestingMode 및 광고 단위 ID 참조)
-        const ADMOB_TESTING_MODE = typeof APP_CFG.adMobTestingMode === 'boolean' ? APP_CFG.adMobTestingMode : true;
-        const ADMOB_REWARDED_ID_ANDROID = APP_CFG.adMobRewardedIdAndroid || 'ca-app-pub-3940256099942544/5224354917';
-        const ADMOB_REWARDED_ID_IOS = APP_CFG.adMobRewardedIdIos || 'ca-app-pub-3940256099942544/1712485313';
+        // Capacitor AdMob 리워드 광고 연동 (현재 Google 공식 테스트 ID — 출시 전 본인 광고 단위 ID로 교체)
+        const ADMOB_TESTING_MODE = true;
+        const ADMOB_REWARDED_ID_ANDROID = 'ca-app-pub-3940256099942544/5224354917';
+        const ADMOB_REWARDED_ID_IOS = 'ca-app-pub-3940256099942544/1712485313';
         let adMobInitialized = false;
         let adMobRewardedReady = false;
 
@@ -9782,10 +9745,7 @@
                 return;
             }
 
-            if (APP_CFG.allowWebTestPurchase === false) return;
-
             // 웹/프리뷰에서 사용하는 구매 확인
-            updateRemoveAdsPriceUI();
             if (await showGameDialog('confirm', textFor('confirmBuyNoAds').split('\n').at(-1), { purchase: true })) {
                 await completeRemoveAdsPurchase();
             }
@@ -11233,8 +11193,9 @@
                     const atlasX = index % PITCHER_ATLAS_COLUMNS * PITCHER_ATLAS_TILE_WIDTH;
                     const atlasY = Math.floor(index / PITCHER_ATLAS_COLUMNS) * PITCHER_ATLAS_TILE_HEIGHT;
                     // Each pose is registered to the original foot pivot within a wider tile.
-                    const atlasWidth = pitcherH * PITCHER_ATLAS_TILE_WIDTH / sprite.naturalHeight;
-                    ctx.drawImage(shapedPitcherAtlas || pitcherAtlas, atlasX, atlasY, PITCHER_ATLAS_TILE_WIDTH, sprite.naturalHeight,
+                    const atlasSourceHeight = Math.min(sprite.naturalHeight, PITCHER_ATLAS_TILE_HEIGHT);
+                    const atlasWidth = pitcherH * PITCHER_ATLAS_TILE_WIDTH / atlasSourceHeight;
+                    ctx.drawImage(shapedPitcherAtlas || pitcherAtlas, atlasX, atlasY, PITCHER_ATLAS_TILE_WIDTH, atlasSourceHeight,
                         left + (pitcherW - atlasWidth) / 2, top, atlasWidth, pitcherH);
                 } else if (!pitcherAtlas || pitcherAtlas.complete) {
                     ctx.drawImage(sprite, left, top, pitcherW, pitcherH);
@@ -11825,7 +11786,6 @@
         }
 
         function syncProfileToCloud() {
-            if (DISABLE_SERVER_WRITES) return Promise.resolve(false);
             const savedName = getSavedPlayerName();
             if (!savedName) return Promise.resolve(false);
             const accountKey = getAccountKey();
@@ -12589,7 +12549,6 @@
         }
 
         function saveBattleRatingToServer(playerName, ratingVal) {
-            if (DISABLE_SERVER_WRITES) return Promise.resolve(false);
             const cleanName = clampBattleName(playerName || getSavedPlayerName() || '').trim();
             if (!cleanName) return Promise.resolve(false);
             const cleanRating = Math.max(MIN_BATTLE_RATING, Math.round(Number(ratingVal) || DEFAULT_BATTLE_RATING));
@@ -12686,8 +12645,6 @@
                 const merged = deduplicateRanksByPlayerName([...getCachedRanks(scope), newEntry], getLeaderboardLimit(scope));
                 setCachedRanks(merged, scope);
             });
-
-            if (DISABLE_SERVER_WRITES) return Promise.resolve(false);
 
             // 서버의 ranks/{accountKey} 및 ranks_country/{country}/{accountKey}에
             // 기존 점수보다 높을 때만 덮어쓰기 (유저당 단 1개의 최고 점수만 존재)
@@ -12954,9 +12911,7 @@
          */
         const battleRef = db.ref('battles');
         const MAX_BATTLE_PLAYERS = 8;
-        const QUICK_MATCH_WAIT_SECONDS = Number(APP_CFG.quickMatchWaitSeconds) > 0
-            ? Number(APP_CFG.quickMatchWaitSeconds)
-            : 3;
+        const QUICK_MATCH_WAIT_SECONDS = 3; // 임시 3초 (정식 출시 시 20초로 원상복귀)
         const ROOM_AUTO_CLOSE_SECONDS = 5;
 
         // 2개 리그 분리 매칭 큐 (Firebase 보안 규칙 $roomId.length === 4 충족: 4글자)
@@ -13244,9 +13199,6 @@
         ];
 
         function getUnlockedSkins() {
-            if (window.APP_CONFIG && window.APP_CONFIG.unlockAllSkins === true) {
-                return SKINS_CATALOG.map(skin => skin.id);
-            }
             try {
                 const raw = localStorage.getItem(UNLOCKED_SKINS_KEY);
                 const list = raw ? JSON.parse(raw) : ['classic'];
@@ -13994,7 +13946,7 @@
                 botUpdates[cur.botKey] = entry;
 
                 // 실전을 치른 봇의 8인 세계/국가별 랭킹 보드 반영 (SHOW_BOTS_IN_BATTLE_RANKING 토글에 따름)
-                if (!DISABLE_SERVER_WRITES && SHOW_BOTS_IN_BATTLE_RANKING && battleRole === 'host' && typeof db !== 'undefined' && db) {
+                if (SHOW_BOTS_IN_BATTLE_RANKING && battleRole === 'host' && typeof db !== 'undefined' && db) {
                     const rankEntryKey = 'bot_' + idx;
                     const rankPayload = {
                         name: cur.bareName.slice(0, 12),
@@ -14015,7 +13967,7 @@
             });
 
             persistSharedBotStatsLocal();
-            if (!DISABLE_SERVER_WRITES && battleRole === 'host' && typeof battleRef !== 'undefined' && battleRef && Object.keys(botUpdates).length > 0) {
+            if (battleRole === 'host' && typeof battleRef !== 'undefined' && battleRef && Object.keys(botUpdates).length > 0) {
                 try {
                     battleRef.child(SHARED_BOT_FIREBASE_ROOM_KEY).update(botUpdates).catch(() => {});
                 } catch (e) {}
@@ -14483,11 +14435,6 @@
             const candidateHostId = genBattlePlayerId();
             const attempt = quickMatchAttempt;
 
-            if (DISABLE_SERVER_WRITES) {
-                hostPublicQuickMatchRoom(candidateCode, candidateHostId, nickname);
-                return;
-            }
-
             queueRef.transaction(current => {
                 // 현재 대기 중인 유효한 공개 방이 있는가? (생성 후 30초 이내, 대기 상태, 인원 8명 미만)
                 if (current && current.roomId && current.status === 'waiting') {
@@ -14753,35 +14700,33 @@
                 maxPlayers: MAX_BATTLE_PLAYERS,
                 players: battlePlayers,
                 status: 'waiting',
-                isPublic: !DISABLE_SERVER_WRITES,
-                isPublicWaiting: !DISABLE_SERVER_WRITES,
-                joinLocked: DISABLE_SERVER_WRITES,
+                isPublic: true,
+                isPublicWaiting: true,
+                joinLocked: false,
                 league: myLeague,
                 createdAt: now,
                 quickMatchDeadline: deadline
             }).then(() => {
                 if (attempt !== quickMatchAttempt) return battleRef.child(code).remove();
                 registerBattleDisconnectHandler(code, playerId, 'host');
-                if (!DISABLE_SERVER_WRITES) {
-                    // 호스트 대기방을 해당 리그 큐(activeQueueKey)에 등록
-                    battleRef.child(activeQueueKey).transaction(curr => {
-                        if (!curr || !curr.roomId || curr.status !== 'waiting' || (now - (curr.createdAt || 0) >= 30000)) {
-                            return {
-                                roomId: code,
-                                hostId: playerId,
-                                league: myLeague,
-                                createdAt: now,
-                                count: 1,
-                                status: 'waiting'
-                            };
-                        }
-                        if (curr.roomId === code) return curr;
-                        return curr;
-                    });
-                    try {
-                        battleRef.child(activeQueueKey).onDisconnect().remove();
-                    } catch (e) {}
-                }
+                // 호스트 대기방을 해당 리그 큐(activeQueueKey)에 등록
+                battleRef.child(activeQueueKey).transaction(curr => {
+                    if (!curr || !curr.roomId || curr.status !== 'waiting' || (now - (curr.createdAt || 0) >= 30000)) {
+                        return {
+                            roomId: code,
+                            hostId: playerId,
+                            league: myLeague,
+                            createdAt: now,
+                            count: 1,
+                            status: 'waiting'
+                        };
+                    }
+                    if (curr.roomId === code) return curr;
+                    return curr;
+                });
+                try {
+                    battleRef.child(activeQueueKey).onDisconnect().remove();
+                } catch (e) {}
                 listenBattleRoom(code);
             }).catch(() => {
                 if (attempt === quickMatchAttempt) cancelBattleAfterMatchError();

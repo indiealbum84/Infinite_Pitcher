@@ -10,13 +10,13 @@ function getSavedPitcher() {
 }
 
 const defaultPitcherArt = {
-    'guide-ready': 'showa-pitcher-ready.webp',
+    'guide-ready': 'showa-pitcher-ready-hires.webp',
     'guide-throw': 'showa-pitcher-upfield-throw.webp',
     solo: 'showa-comic-results/determined-ink-bubble.webp',
     record: 'showa-comic-results/celebrate-ink-bubble.webp',
     world8: 'showa-battle-result-panel.webp',
     'friend-result': 'showa-friend-result-panel.webp?v=lobby-characters',
-    'friend-cover': 'showa-friend-cover.webp',
+    'friend-cover': 'showa-friend-cover-showa.webp',
     fireball: 'showa-cutin-fireball.webp',
     mirrorball: 'showa-cutin-mirrorball.webp',
     stripeball: 'showa-cutin-stripeball.webp',

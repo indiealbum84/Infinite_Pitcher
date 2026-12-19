@@ -3684,13 +3684,13 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
 }
 #friend-create-btn {
     top: 0;
-    background-image: url('./images/showa-friend-create.webp');
+    background-image: url('./images/showa-friend-create-showa.webp');
     background-position: 53% 48%;
     clip-path: polygon(0 0, 100% 0, 100% 79%, 0 97%);
 }
 #friend-join-open {
     bottom: 0;
-    background-image: url('./images/showa-friend-join.webp?v=standard-fielding');
+    background-image: url('./images/showa-friend-join-showa.webp?v=standard-fielding');
     background-position: 50% 44%;
     clip-path: polygon(0 17%, 100% 0, 100% 100%, 0 100%);
 }
