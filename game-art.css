@@ -4546,7 +4546,7 @@ html[lang="zh-TW"] #battle-result-screen .battle-score-card.first {
     --battle-caption-paper: #fff1cdc9;
 }
 #game-wrapper[data-battle-view="friend"] #battle-result-screen {
-    --battle-metric-art: var(--pitcher-friend-result-art, url('./images/showa-friend-result-panel.webp?v=lobby-characters'));
+    --battle-metric-art: var(--pitcher-friend-result-art, url('./images/pitcher-illustrations/1-friend-result-fixed.webp'));
     --battle-caption-paper: #e7f4e6dc;
 }
 #game-wrapper[data-battle-view="friend"] #battle-result-screen .battle-result-metrics {
