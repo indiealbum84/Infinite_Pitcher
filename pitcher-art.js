@@ -101,7 +101,8 @@ function shapePitcherMotionAtlas(image, id, columns, tileWidth, tileHeight) {
 function getPitcherArtUrl(id, key) {
     if (key === 'friend-cover' || key === 'friend-result') {
         const pitcherId = TITLE_PITCHER_IDS.includes(id) ? id : '1';
-        return `./images/pitcher-illustrations/${pitcherId}-${key}-fixed.webp`;
+        const variant = key === 'friend-result' ? 'centered' : 'fixed';
+        return `./images/pitcher-illustrations/${pitcherId}-${key}-${variant}.webp`;
     }
     if (key === 'portrait') {
         const portraitId = TITLE_PITCHER_IDS.includes(id) ? id : '1';
