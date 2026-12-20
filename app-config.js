@@ -1,7 +1,7 @@
 window.APP_CONFIG = {
     env: 'dev',
     quickMatchWaitSeconds: 3,
-    unlockAllPitchers: false,
+    unlockAllPitchers: true,
     unlockAllSkins: false,
     showBotsInBattleRanking: false,
     activeStandardBots: 100,

@@ -6078,6 +6078,7 @@
         }
 
         function isPitcherUnlocked(id) {
+            if (window.APP_CONFIG && window.APP_CONFIG.unlockAllPitchers === true) return true;
             if (id === '1') return true;
             if (id !== '7' && id !== '8') return false;
             const saved = getSavedUnlockedPitchers();
