@@ -2893,21 +2893,28 @@ html[lang="ko"] .pre-pitch-panel { word-break: keep-all; }
     color: var(--showa-ink);
     cursor: pointer;
 }
+.title-pitcher-card-button::before,
 .title-pitcher-card-button::after {
     content: '';
     position: absolute;
     box-sizing: border-box;
     top: 29px;
     left: 50%;
-    transform: translateX(-50%);
     width: 42px;
     height: 50px;
     border-radius: 5px;
+    border: 3px solid currentColor;
+    background-color: var(--showa-paper);
+    opacity: .95;
+}
+.title-pitcher-card-button::before {
+    transform: translate(-60%, -3px) rotate(-12deg);
+}
+.title-pitcher-card-button::after {
+    transform: translateX(-35%);
     background: radial-gradient(circle at center, currentColor 0 5px, transparent 6px) center 32% / 16px 17px no-repeat,
         linear-gradient(currentColor, currentColor) center 69% / 17px 3px no-repeat,
         var(--showa-paper);
-    filter: drop-shadow(1px 3px 0 currentColor);
-    opacity: .9;
 }
 #pitcher-unlock-modal:is([data-card-mode="earned"], [data-card-mode="view"]) {
     z-index: 1200;
@@ -4542,7 +4549,7 @@ html[lang="zh-TW"] #battle-result-screen .battle-score-card.first {
     text-shadow: 3px 4px var(--friend-ink);
 }
 #battle-result-screen {
-    --battle-metric-art: var(--pitcher-world8-art, url('./images/showa-battle-result-panel.webp'));
+    --battle-metric-art: var(--pitcher-world8-art, url('./images/pitcher-illustrations/1-world8-showa-ink.webp?v=1'));
     --battle-caption-paper: #fff1cdc9;
 }
 #game-wrapper[data-battle-view="friend"] #battle-result-screen {
