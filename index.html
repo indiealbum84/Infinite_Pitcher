@@ -11,7 +11,7 @@
     <link rel="manifest" href="./manifest.json?v=infinite-pitching">
     <link rel="icon" type="image/png" href="./images/showa-app-icon-192.png">
     <link rel="apple-touch-icon" href="./images/showa-app-icon-192.png">
-    <link rel="preload" as="image" href="./images/title-pitch-follow-through-v6.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="./images/title-pitchers/1-showa-ink.webp?v=1" fetchpriority="high">
     <title>INFINITE PITCHING</title>
     <link rel="stylesheet" href="./fonts/fonts.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -154,7 +154,7 @@
             position: absolute;
             inset: 0;
             z-index: 9;
-            background: #f9edcf url('./images/title-pitch-follow-through-v6.webp') center / cover no-repeat;
+            background: #f9edcf url('./images/title-pitchers/1-showa-ink.webp?v=1') center / cover no-repeat;
             pointer-events: none;
         }
 
@@ -3824,7 +3824,7 @@
         }
     </style>
     <link rel="stylesheet" href="./images/country-flags/flags.css">
-    <link rel="stylesheet" href="./game-art.css?v=friend-result-centered-v1">
+    <link rel="stylesheet" href="./game-art.css?v=showa-art-cards-v1">
 
 </head>
 
@@ -3956,7 +3956,7 @@
         </div>
         <div id="title-scenery" aria-hidden="true"><div class="title-baseball"></div></div>
         <script src="./app-config.js?v=1"></script>
-        <script src="./pitcher-art.js?v=friend-result-centered-v1"></script>
+        <script src="./pitcher-art.js?v=showa-art-cards-v1"></script>
         <script>
             let titlePitcher = getSavedPitcher();
 
@@ -6051,9 +6051,10 @@
                 '1': 'on-the-mound',
                 '2': 'card-details-v2',
                 '3': 'dugout-watch',
-                '4': 'card-details-v2'
+                '4': 'card-details-v2',
+                '5': 'malik-body-v2'
             };
-            const version = versions[id] ? `?v=${versions[id]}` : '';
+            const version = `?v=${versions[id] || 'card'}-showa-ink-v1`;
             return `./images/pitcher-cards/${id === '8' ? 'ariana' : id}.webp${version}`;
         }
 
